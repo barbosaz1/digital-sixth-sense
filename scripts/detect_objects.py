@@ -8,7 +8,9 @@ OWLv2 pads every image to a square (bottom/right), so predicted boxes are relati
 square; we convert them back to the real frame and normalise to [0, 1].
 
 Usage: .venv/bin/python scripts/detect_objects.py --video P08_14 [--fps 10 --threshold 0.25]
-Output: demo/media/{video}_objects.json (git-ignored)
+       .venv/bin/python scripts/detect_objects.py --video Shoplifting001_x264 --source <file> \
+           --vocab configs/cctv_vocab.txt --out demo/media/cctv/Shoplifting001_x264_objects.json
+Output: demo/media/{video}_objects.json (git-ignored), or --out
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ import json
 import os
 import subprocess
 import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -119,6 +122,9 @@ def main() -> None:
     ap.add_argument("--max-boxes", type=int, default=12)
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--hand-threshold", type=float, default=0.35, help="hands are frequent: stricter threshold")
+    ap.add_argument("--vocab", default=None, help="text file, one label per line (default: the EPIC nouns)")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--width", type=int, default=960, help="frames are scaled to this width before detection")
     args = ap.parse_args()
     os.environ.setdefault("HF_HOME", str(paths.DATA_ROOT / "models" / "hf"))
     from transformers import Owlv2ForObjectDetection, Owlv2Processor
@@ -127,10 +133,14 @@ def main() -> None:
     proc = Owlv2Processor.from_pretrained(MODEL_ID)
     model = Owlv2ForObjectDetection.from_pretrained(MODEL_ID, torch_dtype=torch.float16).to(dev).eval()
 
-    nouns = pd.read_csv(paths.EPIC_ANNOTATIONS / "EPIC_100_noun_classes.csv").sort_values("id")
-    keep = nouns[~nouns.key.isin(NOT_BOXABLE)]
-    labels = [pretty(k) for k in keep.key]
-    noun_ids = keep.id.tolist()
+    if args.vocab:
+        labels = [l.strip() for l in open(args.vocab) if l.strip() and not l.startswith("#")]
+        noun_ids = [-1] * len(labels)
+    else:
+        nouns = pd.read_csv(paths.EPIC_ANNOTATIONS / "EPIC_100_noun_classes.csv").sort_values("id")
+        keep = nouns[~nouns.key.isin(NOT_BOXABLE)]
+        labels = [pretty(k) for k in keep.key]
+        noun_ids = keep.id.tolist()
 
     # text embeddings once (via the full forward on a dummy image, so they match exactly what forward uses)
     dummy = np.zeros((64, 64, 3), np.uint8)
@@ -173,7 +183,7 @@ def main() -> None:
             out_frames.append({"t": round(t, 3), "b": [[round(float(v), 4) for v in xy] + [int(l), round(float(c), 3)]
                                                         for xy, l, c in zip(xyxy, lab[keep_i], s[keep_i])]})
 
-    for t, im in frames(src, args.fps, 960):
+    for t, im in frames(src, args.fps, args.width):
         batch.append((t, im))
         if len(batch) == args.batch:
             flush(batch)
@@ -188,7 +198,7 @@ def main() -> None:
            "hand_threshold": args.hand_threshold, "labels": labels, "noun_ids": noun_ids, "frames": out_frames,
            "stats": {"frames": len(out_frames), "seconds": round(secs, 1), "fps_processed": round(len(out_frames) / secs, 1),
                      "mean_boxes_before_filter": raw_boxes, "mean_boxes": float(np.mean(n_boxes)), "peak_gpu_mem_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}}
-    dst = paths.REPO_ROOT / "demo" / "media" / f"{args.video}_objects.json"
+    dst = Path(args.out) if args.out else paths.REPO_ROOT / "demo" / "media" / f"{args.video}_objects.json"
     dst.write_text(json.dumps(out, separators=(",", ":")))
     counts = pd.Series([labels[b[4]] for f in out_frames for b in f["b"]]).value_counts()
     print(json.dumps(out["stats"]), "\nmost frequent:", counts.head(15).to_dict())

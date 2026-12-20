@@ -1,0 +1,22 @@
+# Open-vocabulary prompts for the CCTV demo (OWLv2). One label per line.
+# No weapons: at 320x240, "handgun" fired on phones, hands and car doors (checked by eye in 3 videos).
+# A false weapon drawn over an innocent person is worse than no box at all.
+person
+hand
+handbag
+backpack
+shopping bag
+box
+bottle
+cash register
+counter
+shelf
+shopping cart
+door
+window
+car
+motorcycle
+bicycle
+mobile phone
+wallet
+helmet
