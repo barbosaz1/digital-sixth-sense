@@ -1,0 +1,314 @@
+{
+  "criterion": "tune_la_action_mcr@5",
+  "baseline_cycle3": {
+    "d-model": 256,
+    "layers": 2,
+    "dropout": 0.3,
+    "input-dropout": 0.5,
+    "lr": 0.0005,
+    "epochs": 40,
+    "label-smoothing": 0.1,
+    "wd": 0.05
+  },
+  "runs": [
+    {
+      "tag": "hp00",
+      "config": {
+        "d-model": 256,
+        "layers": 2,
+        "dropout": 0.3,
+        "input-dropout": 0.5,
+        "lr": 0.0005,
+        "epochs": 80,
+        "label-smoothing": 0.1,
+        "wd": 0.05
+      },
+      "minutes": 10.7,
+      "best_epoch": 33,
+      "n_params": 4258633,
+      "tune_la_action_mcr@5": 21.12468866509147,
+      "la_tau": 0.75,
+      "val": {
+        "verb": 31.297876217586694,
+        "noun": 36.29234615924493,
+        "action": 15.799314702395268
+      }
+    },
+    {
+      "tag": "hp01",
+      "config": {
+        "d-model": 384,
+        "layers": 3,
+        "dropout": 0.2,
+        "input-dropout": 0.5,
+        "lr": 0.0008,
+        "epochs": 80,
+        "label-smoothing": 0.2,
+        "wd": 0.1
+      },
+      "minutes": 12.8,
+      "best_epoch": 20,
+      "n_params": 9338057,
+      "tune_la_action_mcr@5": 19.900223763358436,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 33.0901533961365,
+        "noun": 34.761298453859766,
+        "action": 15.795728036428166
+      }
+    },
+    {
+      "tag": "hp02",
+      "config": {
+        "d-model": 384,
+        "layers": 3,
+        "dropout": 0.4,
+        "input-dropout": 0.3,
+        "lr": 0.0008,
+        "epochs": 60,
+        "label-smoothing": 0.2,
+        "wd": 0.05
+      },
+      "minutes": 9.1,
+      "best_epoch": 24,
+      "n_params": 9338057,
+      "tune_la_action_mcr@5": 20.11979684665534,
+      "la_tau": 0.75,
+      "val": {
+        "verb": 21.25718451893222,
+        "noun": 33.363102274981465,
+        "action": 15.614148520154442
+      }
+    },
+    {
+      "tag": "hp03",
+      "config": {
+        "d-model": 256,
+        "layers": 4,
+        "dropout": 0.3,
+        "input-dropout": 0.6,
+        "lr": 0.0008,
+        "epochs": 60,
+        "label-smoothing": 0.2,
+        "wd": 0.05
+      },
+      "minutes": 7.4,
+      "best_epoch": 27,
+      "n_params": 5838153,
+      "tune_la_action_mcr@5": 20.435241486532117,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 31.15336078157162,
+        "noun": 37.0162615406669,
+        "action": 15.24317716224752
+      }
+    },
+    {
+      "tag": "hp04",
+      "config": {
+        "d-model": 512,
+        "layers": 2,
+        "dropout": 0.4,
+        "input-dropout": 0.5,
+        "lr": 0.0005,
+        "epochs": 60,
+        "label-smoothing": 0.2,
+        "wd": 0.1
+      },
+      "minutes": 8.3,
+      "best_epoch": 25,
+      "n_params": 11654985,
+      "tune_la_action_mcr@5": 21.00420562365456,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 32.003611339290536,
+        "noun": 35.982944327497094,
+        "action": 16.442474132363742
+      }
+    },
+    {
+      "tag": "hp05",
+      "config": {
+        "d-model": 384,
+        "layers": 4,
+        "dropout": 0.4,
+        "input-dropout": 0.3,
+        "lr": 0.0008,
+        "epochs": 80,
+        "label-smoothing": 0.2,
+        "wd": 0.1
+      },
+      "minutes": 12.6,
+      "best_epoch": 30,
+      "n_params": 11112521,
+      "tune_la_action_mcr@5": 19.234523580536163,
+      "la_tau": 0.75,
+      "val": {
+        "verb": 20.510882023375164,
+        "noun": 30.756822035261617,
+        "action": 15.2444493234492
+      }
+    },
+    {
+      "tag": "hp06",
+      "config": {
+        "d-model": 256,
+        "layers": 4,
+        "dropout": 0.2,
+        "input-dropout": 0.3,
+        "lr": 0.0008,
+        "epochs": 80,
+        "label-smoothing": 0.1,
+        "wd": 0.1
+      },
+      "minutes": 11.1,
+      "best_epoch": 22,
+      "n_params": 5838153,
+      "tune_la_action_mcr@5": 19.68515754427632,
+      "la_tau": 0.75,
+      "val": {
+        "verb": 28.272838750843537,
+        "noun": 33.419015800697,
+        "action": 15.44242319959408
+      }
+    },
+    {
+      "tag": "hp07",
+      "config": {
+        "d-model": 384,
+        "layers": 2,
+        "dropout": 0.4,
+        "input-dropout": 0.5,
+        "lr": 0.0008,
+        "epochs": 60,
+        "label-smoothing": 0.1,
+        "wd": 0.05
+      },
+      "minutes": 8.1,
+      "best_epoch": 16,
+      "n_params": 7563593,
+      "tune_la_action_mcr@5": 20.781255601686627,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 30.68341141927765,
+        "noun": 35.14911416156443,
+        "action": 15.375918904111579
+      }
+    },
+    {
+      "tag": "hp08",
+      "config": {
+        "d-model": 256,
+        "layers": 2,
+        "dropout": 0.4,
+        "input-dropout": 0.5,
+        "lr": 0.0003,
+        "epochs": 60,
+        "label-smoothing": 0.2,
+        "wd": 0.1
+      },
+      "minutes": 6.8,
+      "best_epoch": 42,
+      "n_params": 4258633,
+      "tune_la_action_mcr@5": 22.140297328025987,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 32.303728242348484,
+        "noun": 37.18625964654603,
+        "action": 16.425717411986138
+      }
+    },
+    {
+      "tag": "hp09",
+      "config": {
+        "d-model": 256,
+        "layers": 3,
+        "dropout": 0.4,
+        "input-dropout": 0.5,
+        "lr": 0.0008,
+        "epochs": 60,
+        "label-smoothing": 0.2,
+        "wd": 0.05
+      },
+      "minutes": 7.7,
+      "best_epoch": 44,
+      "n_params": 5048393,
+      "tune_la_action_mcr@5": 20.966064637344182,
+      "la_tau": 0.75,
+      "val": {
+        "verb": 20.712636973142203,
+        "noun": 32.55673539057946,
+        "action": 16.487358898992678
+      }
+    },
+    {
+      "tag": "hp10",
+      "config": {
+        "d-model": 512,
+        "layers": 4,
+        "dropout": 0.4,
+        "input-dropout": 0.5,
+        "lr": 0.0005,
+        "epochs": 60,
+        "label-smoothing": 0.2,
+        "wd": 0.1
+      },
+      "minutes": 13.1,
+      "best_epoch": 18,
+      "n_params": 17959753,
+      "tune_la_action_mcr@5": 20.503798799130504,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 29.583163709045397,
+        "noun": 36.764257346487774,
+        "action": 15.658550055722205
+      }
+    },
+    {
+      "tag": "hp11",
+      "config": {
+        "d-model": 512,
+        "layers": 2,
+        "dropout": 0.3,
+        "input-dropout": 0.3,
+        "lr": 0.0003,
+        "epochs": 60,
+        "label-smoothing": 0.1,
+        "wd": 0.1
+      },
+      "minutes": 9.4,
+      "best_epoch": 17,
+      "n_params": 11654985,
+      "tune_la_action_mcr@5": 21.42018967844013,
+      "la_tau": 0.5,
+      "val": {
+        "verb": 32.85276634569949,
+        "noun": 36.12717713311438,
+        "action": 16.109201874507026
+      }
+    }
+  ],
+  "best": {
+    "tag": "hp08",
+    "config": {
+      "d-model": 256,
+      "layers": 2,
+      "dropout": 0.4,
+      "input-dropout": 0.5,
+      "lr": 0.0003,
+      "epochs": 60,
+      "label-smoothing": 0.2,
+      "wd": 0.1
+    },
+    "minutes": 6.8,
+    "best_epoch": 42,
+    "n_params": 4258633,
+    "tune_la_action_mcr@5": 22.140297328025987,
+    "la_tau": 0.5,
+    "val": {
+      "verb": 32.303728242348484,
+      "noun": 37.18625964654603,
+      "action": 16.425717411986138
+    }
+  }
+}
