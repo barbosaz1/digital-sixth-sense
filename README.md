@@ -11,7 +11,7 @@ against what really happened and re-calibrates on the fly (adaptive conformal in
 Benchmark: EPIC-KITCHENS-100 action anticipation (100 h of kitchen video, 3806 verb–noun actions).
 Hardware: a single RTX 3060 (12 GB), 16 GB RAM.
 
-> Status: research prototype (cycles 1–7 done, 2026-12-20). All numbers below were produced by the code
+> Status: research prototype (cycles 1–11 done, 2026-12-20). All numbers below were produced by the code
 > in this repository on the author's machine; nothing is copied from papers except where labelled.
 > Full tables: [`docs/RESULTS.md`](docs/RESULTS.md).
 
@@ -27,6 +27,10 @@ Hardware: a single RTX 3060 (12 GB), 16 GB RAM.
 | Calibrated "what" | split conformal (LAC, APS) prediction sets + adaptive conformal inference over the video stream | `src/dss/uncertainty/conformal.py` |
 | Calibrated "when" | time-to-next-action as ordinal classification over 0.25 s bins with right-censoring, conformalised quantile intervals (CQR), imminence AUROC | `src/dss/models/when.py`, `scripts/train_when.py` |
 | Live demo | plays a held-out video beside what the system predicts every 0.25 s, from the past only: next action, imminence, conformal sets, the online validation loop | `scripts/export_demo.py`, `demo/index.html` |
+| Search & ensemble | random hyperparameter search chosen on the tune split only, seed ensembles (mean log-probabilities) | `scripts/hparam_search.py`, `scripts/ensemble_preds.py` |
+| Object boxes | open-vocabulary detection (OWLv2) drawn over the demo videos; objects the model expects next are highlighted | `scripts/detect_objects.py` |
+| CCTV anomaly & theft | causal TCN on UCF-Crime CLIP features (weak labels, MIL), conformal alarm threshold, opening-hours schedule | `src/dss/surveillance/`, `scripts/train_ucf.py` |
+| CCTV demo | real UCF-Crime test videos with the live score, alarm by hour of day, likely class and object boxes | `scripts/export_cctv_demo.py`, `demo/cctv.html` |
 
 ## Key findings so far
 
@@ -38,7 +42,8 @@ the analysis. EK-100 validation, τ_a = 1 s, mean top-5 recall (%), mean ± std 
 | Markov chain given the *true* previous action (no pixels) | 17.6 | 30.8 | 14.0 |
 | RU-LSTM (published) | 27.8 | 30.8 | 14.0 |
 | Causal multi-horizon transformer, rgb + flow + obj | 37.9 ± 2.2 | 37.6 ± 0.5 | 16.5 ± 0.2 |
-| **+ recognise-then-transition fusion** | **39.1 ± 1.3** | **37.8 ± 0.2** | **17.0 ± 0.0** |
+| + recognise-then-transition fusion | 39.1 ± 1.3 | 37.8 ± 0.2 | 17.0 ± 0.0 |
+| **+ 5-seed ensemble (config chosen on the tune split)** | **40.9** | **38.7** | **17.4** |
 
 1. **A large part of anticipation is recognising the present.** A count-based Markov chain that is
    given the true previous action (no pixels) matches RU-LSTM on nouns and actions. Shuffling the
@@ -57,6 +62,26 @@ the analysis. EK-100 validation, τ_a = 1 s, mean top-5 recall (%), mean ± std 
    ~14 % narrower than a marginal baseline. The video model does rank "an action starts within
    1 s" much better than an elapsed-time oracle (AUROC 0.73 vs 0.61).
 
+6. **Search barely helps; ensembling does.** A 12-configuration search moved a single model by +0.2
+   action (within seed noise). Averaging 5 seeds adds +0.4 action, +1.8 verb and +1.0 on unseen
+   actions.
+
+### Second scenario: theft and anomalies on security cameras (UCF-Crime, official test set, 3 seeds)
+
+| Causal model, past only | Frame AUC | Theft family AUC | AUC inside anomalous videos |
+|---|---|---|---|
+| TCN + MIL on VadCLIP CLIP features | 0.838 ± 0.012 | 0.922 ± 0.008 | 0.609 ± 0.022 |
+
+- The conformal alarm keeps false alarms near the chosen budget (0.02 → 0.030, 0.05 → 0.053, 0.20 →
+  0.179 of normal minutes), and the budget follows the store's opening hours.
+- **Scene bias, measured:** anomalous videos score high long before the event (AUC 0.93 against normal
+  videos), so "alarms before the event" are not reported as early warning. Compared within the same
+  video, theft scores do rise about 12 s before the annotated start; other classes do not. Only 21
+  videos: a lead, not a conclusion.
+- Offline methods with the same features reach 0.880 (VadCLIP); the gap is the price of running live.
+
+<p align="center"><img src="docs/figures/ucf_onset_profile.png" width="560" alt="Anomaly score minus the video median around the annotated start: theft videos rise about 12 seconds before the start, other anomalies only at the start"></p>
+
 <p align="center"><img src="docs/figures/aci_noun.png" width="560" alt="Rolling coverage of noun prediction sets: static calibration drops to 0.73 on hard stretches, adaptive conformal stays near 0.90 by enlarging sets"></p>
 <p align="center"><img src="docs/figures/horizon_curve.png" width="560" alt="Action mean top-5 recall versus anticipation time for each modality combination"></p>
 
@@ -71,7 +96,12 @@ what the system thinks at that instant, using only the last 3.5 s:
   starts
 
 A timeline shows the imminence curve against the real action starts and the official top-5 hits
-and misses. Keyboard: `space`, `h`/`l`, `j`/`k`, `t`, `z`.
+and misses. OWLv2 boxes label the objects in view, and objects the model expects to be used next turn
+yellow. Keyboard: `space`, `h`/`l`, `j`/`k`, `t`, `o`, `z`.
+
+A second page (`cctv.html`) plays real UCF-Crime test videos (44 theft/robbery, 6 normal) with the
+live anomaly score, the alarm for the chosen hour of the day, the likely class and object boxes.
+Keyboard: `a` next alarm, `,`/`.` hour, `n`/`p` video. See `docs/cycles/11-cctv-demo.md`.
 
 ```bash
 .venv/bin/python scripts/export_demo.py --video P08_14   # needs the cached features + the video (see docs/cycles/07-demo.md)

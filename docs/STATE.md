@@ -1,6 +1,6 @@
 # Estado do projeto — Digital Sixth Sense
 
-Última atualização: 2026-12-20, tarde (ciclo 7: demo)
+Última atualização: 2026-12-20, fim da tarde (ciclos 8–11)
 
 ## Desenvolvimento
 - Feito e verificado (ciclos 1–6):
@@ -11,15 +11,21 @@
   5. fusão reconhecer-depois-transitar
   6. conformal "o quê" com ACI e "quando" com CQR
   7. demo visual (`demo/`, `docs/cycles/07-demo.md`)
-- Testes: `.venv/bin/python -m pytest`, 31 verdes.
+  8. pesquisa de hiperparâmetros e ensemble de 5 seeds (issue #1)
+  9. caixas de objetos com OWLv2 na demo (issue #2)
+  10. furtos e anomalias em câmaras (UCF-Crime), alarme conformal por horário (issue #3)
+  11. demo de câmaras com vídeos reais (`demo/cctv.html`, issue #4)
+- Testes: `.venv/bin/python -m pytest`, 41 verdes.
 - Pipeline completo: `scripts/overnight.sh` (registo em `logs/overnight.log`).
 - Resultados: `docs/RESULTS.md`, gerado automaticamente. Figuras: `docs/figures/`.
 - Bugs conhecidos: nenhum aberto. Os bugs corrigidos estão nos documentos dos ciclos.
-- Sem git ainda (por decidir com o utilizador).
+- Git: repositório privado `barbosaz1/digital-sixth-sense`, conta do utilizador. Fluxo: issue → ramo →
+  PR → merge local (o merge pelo GitHub punha o email privado nos commits). Aberta: issue #5
+  (features Omnivore, bloqueada).
 - Dados: 223 GB de LMDB no NVMe. Podem ir para o SSD de arquivo (só mover, ~1,5 h por USB 2.0).
 
 ## Aprendizagem
-- Lições escritas: 01–07 (`docs/lessons/`). O utilizador ainda não leu as lições 02–07.
+- Lições escritas: 01–11 (`docs/lessons/`). O utilizador ainda não leu as lições 02–11.
 - Avaliação: um único exame final, secreto, com tempo, 0–200. Nenhuma pergunta foi escrita ou
   guardada.
 
@@ -30,11 +36,12 @@
   Ainda falta o Scholar e a leitura dos PDFs próximos antes de afirmar novidade.
 
 ## Próxima sessão (decisões do utilizador)
-1. Ler as lições 02–06 e os documentos dos ciclos. Perguntar o que não estiver claro.
-2. Ver a demo: `.venv/bin/python scripts/serve_demo.py` → http://127.0.0.1:8765
-3. Escolher a direção do próximo ciclo:
-   - (a) conformal por grupos para as classes raras
-   - (b) "quando" com features a mais fps
-   - (c) features melhores (por exemplo, um backbone de vídeo moderno), para nos aproximarmos do
-     estado da arte em verbos
-4. Decidir sobre o git e sobre mover os dados brutos para o SSD.
+1. Ler as lições 02–11 e os documentos dos ciclos. Perguntar o que não estiver claro.
+2. Ver as demos: `.venv/bin/python scripts/serve_demo.py` → http://127.0.0.1:8765 (cozinha) e
+   /cctv.html (câmaras).
+3. Escolher a direção seguinte:
+   - (a) reduzir o viés de cena no UCF-Crime (por exemplo, normalizar o score pela própria câmara)
+   - (b) features melhores para o EK-100 (issue #5, quando o servidor do KIT voltar)
+   - (c) conformal por grupos para as classes raras
+4. Decidir se as referências antigas dos PRs #6 e #7 no GitHub devem ser apagadas (pedido ao suporte
+   do GitHub).

@@ -1,0 +1,22 @@
+# Open-vocabulary prompts for the CCTV demo (OWLv2). One label per line.
+person
+hand
+handbag
+backpack
+shopping bag
+box
+bottle
+cash register
+counter
+shelf
+shopping cart
+door
+window
+car
+motorcycle
+bicycle
+knife
+handgun
+mobile phone
+wallet
+helmet

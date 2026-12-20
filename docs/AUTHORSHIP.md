@@ -16,6 +16,11 @@ investigação marcadas "utilizador" foram tomadas por ele.
 | 2026-12-20 | Leitura dos resultados nos documentos dos ciclos e pesquisa de novidade | IA (a rever pelo utilizador) |
 | 2026-12-20 | Escolha da demo visual, do download do vídeo P08_14 e do layout com painel lateral | **Utilizador** |
 | 2026-12-20 | Ciclo 7: exportação, servidor, página da demo, correção do quantil | IA |
+| 2026-12-20 | Pedir o máximo de exatidão, caixas de objetos, cenários de furto/assalto em câmaras e a hora do dia | **Utilizador** |
+| 2026-12-20 | Repositório privado, conta barbosaz1, fluxo issues/ramos/PRs, sem atribuição à IA | **Utilizador** |
+| 2026-12-20 | OWLv2 como detetor; features CLIP + alguns vídeos do UCF-Crime; hora como contexto configurável | **Utilizador** (entre opções propostas pela IA) |
+| 2026-12-20 | Download dos vídeos de teste do UCF-Crime (7,84 GB) | **Utilizador** (autorizou) |
+| 2026-12-20 | Ciclos 8–11: pesquisa, ensemble, deteção de objetos, modelo e demo de câmaras, análises | IA |
 
 Código escrito ou alterado pelo utilizador: nenhum até agora.
 Experiências corridas pelo utilizador: nenhuma até agora.

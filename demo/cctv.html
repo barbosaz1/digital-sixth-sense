@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Sixth Sense · CCTV</title>
+<style>
+  :root {
+    --bg: #0f1a2b; --surface: #16243c; --raised: #1a2a45; --line: #243a5c;
+    --text: #e8f4fb; --muted: #6f86a3; --sky: #89d0ef; --accent: #3f8fc8; --blue: #4a9ad0;
+    --red: #e5735e; --green: #8fc47a; --yellow: #f0c97a; --lilac: #c79ad8; --sel: #23466b;
+    --radius: 10px; --gap: 16px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
+  body { padding: 20px 24px 28px; max-width: 1480px; margin: 0 auto; }
+  button, select, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 6px; }
+  .num { font-variant-numeric: tabular-nums; }
+  a { color: var(--sky); }
+
+  /* header */
+  .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .top h1 { font-size: 20px; margin: 0; letter-spacing: .2px; }
+  .top h1 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sky);
+                 box-shadow: 0 0 0 4px rgba(137,208,239,.15); margin-right: 10px; vertical-align: 2px; }
+  .top .sub { color: var(--muted); margin: 0; flex: 1; min-width: 240px; }
+  .nav { display: inline-flex; gap: 4px; }
+  .nav a { text-decoration: none; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .nav a[aria-current="page"] { color: var(--text); background: var(--sel); border-color: var(--accent); }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; user-select: none; }
+  .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+  /* layout */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--gap); }
+  .timeline-wrap { grid-column: 1 / -1; }
+  @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } body { padding: 16px; } }
+
+  /* video */
+  .videobox { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; max-height: 70vh; margin: 0 auto; }
+  .videobox.alarm { box-shadow: 0 0 0 3px var(--red); }
+  video { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .boxes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .badge { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+           background: rgba(15,26,43,.78); color: var(--sky); border: 1px solid rgba(137,208,239,.35); }
+  .badge .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 6px; vertical-align: 1px; }
+  .flag { position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 8px; font-weight: 650; font-size: 13px;
+          background: var(--red); color: var(--bg); letter-spacing: .6px; }
+  .warm { position: absolute; inset: auto 12px 12px 12px; padding: 8px 12px; border-radius: 8px; font-size: 13px;
+          background: rgba(15,26,43,.85); color: var(--yellow); }
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .btn { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .btn:hover { background: var(--raised); }
+  .btn[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); }
+  .play { min-width: 76px; }
+  .seg { display: inline-flex; gap: 4px; }
+  .time { font-family: var(--mono); color: var(--muted); }
+  .keys { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .keys .sw { display: inline-block; width: 12px; height: 9px; border: 2px solid; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: -1px; }
+  kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; max-width: 100%; }
+
+  /* panel */
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .card > header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .9px; margin: 0; color: var(--sky); font-weight: 600; }
+  .hint { color: var(--muted); font-size: 12px; text-align: right; }
+
+  .imm { display: flex; align-items: center; gap: 14px; }
+  .big { font-size: 34px; font-weight: 650; line-height: 1; min-width: 92px; color: var(--text); }
+  .imm .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .imm > div:last-child { flex: 1; }
+  .meter { position: relative; height: 10px; border-radius: 999px; background: var(--raised); overflow: visible; width: 100%; }
+  .meter span { display: block; height: 100%; width: 0; background: var(--sky); border-radius: 999px; }
+  .meter span.over { background: var(--red); }
+  .meter .thr { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--text); border-radius: 1px; }
+  .state { margin: 10px 0 0; font-size: 13px; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .pill.ok { background: rgba(143,196,122,.15); color: var(--green); border: 1px solid rgba(143,196,122,.45); }
+  .pill.al { background: var(--red); color: var(--bg); }
+
+  .clock { display: flex; align-items: center; gap: 12px; }
+  .clock input[type=range] { flex: 1; accent-color: var(--accent); }
+  .clock .hh { font-family: var(--mono); font-size: 20px; min-width: 64px; }
+  .periods { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 5px; }
+  .periods li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 10px; padding: 4px 8px; border-radius: 6px; font-size: 13px; color: var(--muted); }
+  .periods li.on { background: var(--sel); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+  .periods .a { font-family: var(--mono); font-size: 12px; }
+
+  ol.cls { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .cls li { display: grid; grid-template-columns: minmax(0,1fr) 46px; gap: 8px; align-items: center; }
+  .cls .name { position: relative; padding: 4px 8px; border-radius: 6px; overflow: hidden; white-space: nowrap; }
+  .cls .name > span { position: relative; z-index: 1; }
+  .cls .bar { position: absolute; inset: 0 auto 0 0; background: var(--sel); border-radius: 6px; }
+  .cls li.theft .bar { background: rgba(229,115,94,.35); }
+  .cls li.truth .name { box-shadow: inset 0 0 0 1px var(--green); }
+  .cls .pct { text-align: right; color: var(--muted); font-size: 12px; }
+  .clsnote { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+  .clsnote b { color: var(--text); }
+  .dim { opacity: .45; }
+
+  /* timeline */
+  .timeline-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 10px; position: relative; }
+  .tlhead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tlhead h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .9px; margin: 0; color: var(--sky); font-weight: 600; }
+  .tlhead .hint { margin-left: auto; }
+  .btn.small { padding: 2px 10px; font-size: 12px; }
+  canvas#tl { width: 100%; display: block; cursor: pointer; touch-action: none; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+  .facts { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+  .fact .v { font-size: 20px; font-weight: 650; }
+  .fact .k { font-size: 12px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; max-width: 980px; }
+  .err { color: var(--red); padding: 20px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span class="dot" aria-hidden="true"></span>Digital Sixth Sense</h1>
+  <nav class="nav" aria-label="Demos"><a href="index.html">Kitchen</a><a href="cctv.html" aria-current="page">CCTV</a></nav>
+  <p class="sub" id="sub">Theft and anomaly alarms on security-camera video · loading…</p>
+  <label class="toggle" id="objToggle" hidden><input type="checkbox" id="objects" checked> Objects <kbd>o</kbd></label>
+  <label class="toggle"><input type="checkbox" id="truth" checked> Show ground truth <kbd>t</kbd></label>
+</header>
+
+<main class="layout">
+  <section aria-label="Video">
+    <div class="videobox" id="vbox">
+      <video id="video" playsinline preload="auto" muted></video>
+      <canvas class="boxes" id="boxes" aria-hidden="true"></canvas>
+      <div class="flag" id="flag" hidden>ALARM</div>
+      <div class="badge"><span class="live" aria-hidden="true"></span>model sees only the past</div>
+      <div class="warm" id="warm" hidden>Warming up: the first score comes after one 16-frame snippet.</div>
+    </div>
+    <div class="controls">
+      <button class="btn play" id="play" aria-label="Play">▶ Play</button>
+      <span class="time num" id="time">0:00.0</span>
+      <span class="seg" role="group" aria-label="Playback speed">
+        <button class="btn" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button class="btn" data-rate="1" aria-pressed="true">1×</button>
+        <button class="btn" data-rate="2" aria-pressed="false">2×</button>
+        <button class="btn" data-rate="4" aria-pressed="false">4×</button>
+      </span>
+      <label><span class="hint">Video </span><select id="pick" aria-label="Choose a video"></select></label>
+      <span class="keys" id="objLegend" hidden><i class="sw" style="border-color:var(--sky)"></i>person <i class="sw" style="border-color:rgba(137,208,239,.55)"></i>object <i class="sw" style="border-color:var(--red)"></i>weapon</span>
+      <span class="keys"><kbd>space</kbd> play · <kbd>h</kbd>/<kbd>l</kbd> ±1 s · <kbd>a</kbd> next alarm · <kbd>,</kbd>/<kbd>.</kbd> hour · <kbd>n</kbd>/<kbd>p</kbd> video</span>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Alarm state at this instant">
+    <section class="card">
+      <header><h2>Anomaly now</h2><span class="hint">score of the last 0.5 s, smoothed over 1.6 s</span></header>
+      <div class="imm">
+        <div class="big num" id="score">–</div>
+        <div><div class="label"><span>anomaly score</span><span id="thrLabel"></span></div><div class="meter"><span id="bar"></span><div class="thr" id="thrMark"></div></div></div>
+      </div>
+      <p class="state" id="state"></p>
+    </section>
+    <section class="card">
+      <header><h2>Store clock</h2><span class="hint">the hour sets the false-alarm budget</span></header>
+      <div class="clock"><span class="hh num" id="hh">10:00</span><input type="range" id="hour" min="0" max="23" step="1" value="10" aria-label="Hour of the day"></div>
+      <ul class="periods" id="periods"></ul>
+    </section>
+    <section class="card">
+      <header><h2>What kind</h2><span class="hint">last 5 s · read only when the score is high</span></header>
+      <ol class="cls" id="cls"></ol>
+      <p class="clsnote" id="clsnote"></p>
+    </section>
+  </aside>
+
+  <section class="timeline-wrap" aria-label="Timeline">
+    <div class="tlhead"><h2>Timeline</h2><span class="seg" role="group" aria-label="Timeline view"><button class="btn small" data-view="whole" aria-pressed="true">whole video</button><button class="btn small" data-view="window" aria-pressed="false">60 s window</button></span><span class="hint">click or drag to seek · <kbd>z</kbd> switch view</span></div>
+    <canvas id="tl" aria-label="Timeline: click or drag to seek"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--sky)"></i>anomaly score</span>
+      <span><i style="background:var(--text)"></i>threshold for the chosen hour</span>
+      <span><i style="background:var(--red)"></i>alarm on</span>
+      <span><i style="background:var(--yellow)"></i>annotated anomaly</span>
+    </div>
+  </section>
+</main>
+
+<section class="facts" id="facts" aria-label="Numbers for this video"></section>
+<p class="note" id="note"></p>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const video = $("video"), canvas = $("tl"), ctx = canvas.getContext("2d");
+const boxCanvas = $("boxes"), bctx = boxCanvas.getContext("2d");
+const css = getComputedStyle(document.documentElement);
+const C = Object.fromEntries(["bg","surface","raised","line","text","muted","sky","accent","blue","red","green","yellow","lilac","sel"]
+  .map((k) => [k, css.getPropertyValue("--" + k).trim()]));
+const fmtT = (t) => { const m = Math.floor(t / 60), s = t - 60 * m; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
+const pct = (p) => `${Math.round(p * 100)}%`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const WEAPONS = new Set(["knife", "handgun"]);
+const CLS_NAME = { RoadAccidents: "Road accident", Shoplifting: "Shoplifting", Stealing: "Stealing", Burglary: "Burglary", Robbery: "Robbery" };
+
+let IDX = null, D = null, OBJ = null, hour = 10, showTruth = true, showObjects = true, current = -2, viewMode = "whole", frozenView = null;
+let layout = null;
+
+const params = new URLSearchParams(location.search);
+hour = Math.max(0, Math.min(23, parseInt(params.get("hour") ?? "10", 10) || 0));
+$("hour").value = hour;
+
+fetch("media/cctv/index.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((idx) => {
+  IDX = idx;
+  const groups = [["Theft / robbery", idx.videos.filter((v) => v.theft)], ["Normal", idx.videos.filter((v) => !v.theft)]];
+  $("pick").innerHTML = groups.map(([g, vs]) => `<optgroup label="${esc(g)}">` +
+    vs.map((v) => `<option value="${esc(v.video)}">${esc(v.video.replace("_x264", ""))} · ${Math.round(v.duration)} s</option>`).join("") + "</optgroup>").join("");
+  const first = params.get("video") || idx.videos[0].video;
+  $("pick").value = first;
+  renderPeriods();
+  load(first);
+}).catch((e) => { document.querySelector(".layout").innerHTML = `<p class="err">Could not load media/cctv/index.json (${esc(e.message)}). Run scripts/export_cctv_demo.py and serve the demo folder over http.</p>`; });
+
+function load(name) {
+  fetch(`media/cctv/${name}.json`).then((r) => r.json()).then((d) => {
+    D = d; OBJ = null; current = -2;
+    video.src = `media/cctv/${name}.mp4`;
+    fetch(`media/cctv/${name}_objects.json`).then((r) => (r.ok ? r.json() : null)).then((o) => {
+      OBJ = o; $("objToggle").hidden = !o; $("objLegend").hidden = !o;
+    }).catch(() => {});
+    $("sub").textContent = `UCF-Crime test video ${name.replace("_x264", "")} · class ${D.label} · never seen in training, tuning or calibration · ${IDX.model}`;
+    const u = new URL(location); u.searchParams.set("video", name); history.replaceState(null, "", u);
+    facts(); resize();
+  });
+}
+$("pick").addEventListener("change", (e) => load(e.target.value));
+
+/* ---------- alarm logic ---------- */
+const period = () => IDX.schedule.find((p) => (p.start < p.end ? hour >= p.start && hour < p.end : hour >= p.start || hour < p.end));
+const thr = () => IDX.thresholds[period().name];
+// causal: snippet i (frames 16i .. 16i+15) only has a score once it is complete, at t = (i + 1) * snippet_s
+const snippetAt = (t) => Math.min(D.p.length - 1, Math.floor(t / D.snippet_s + 1e-6) - 1);
+const tOf = (i) => (i + 1) * D.snippet_s;
+
+function renderPeriods() {
+  const p = period();
+  $("hh").textContent = `${String(hour).padStart(2, "0")}:00`;
+  $("periods").innerHTML = IDX.schedule.map((q) =>
+    `<li class="${q.name === p.name ? "on" : ""}"><span>${esc(q.name)} · ${String(q.start).padStart(2, "0")}–${String(q.end).padStart(2, "0")} h</span>` +
+    `<span class="a">α ${q.alpha}</span><span class="a">thr ${IDX.thresholds[q.name].toFixed(2)}</span></li>`).join("");
+  $("thrLabel").textContent = `threshold ${thr().toFixed(2)} (${p.name})`;
+  $("thrMark").style.left = `calc(${(100 * thr()).toFixed(1)}% - 1px)`;
+}
+function setHour(h) {
+  hour = (h + 24) % 24; $("hour").value = hour; renderPeriods(); current = -2;
+  const u = new URL(location); u.searchParams.set("hour", hour); history.replaceState(null, "", u);
+  if (D) { facts(); tick(); }
+}
+$("hour").addEventListener("input", (e) => setHour(+e.target.value));
+
+function render(i) {
+  const on = i >= 0;
+  $("warm").hidden = on;
+  if (!on) { $("score").textContent = "–"; $("bar").style.width = "0"; $("state").textContent = ""; $("cls").innerHTML = ""; $("clsnote").textContent = "";
+    $("flag").hidden = true; $("vbox").classList.remove("alarm"); return; }
+  const p = D.p[i], q = thr(), al = p > q;
+  $("score").textContent = p.toFixed(2);
+  const b = $("bar"); b.style.width = `${(100 * p).toFixed(1)}%`; b.classList.toggle("over", al);
+  $("flag").hidden = !al; $("vbox").classList.toggle("alarm", al);
+  const per = period();
+  $("state").innerHTML = al
+    ? `<span class="pill al">ALARM</span>score above the ${esc(per.name)} threshold · a person should look at this camera`
+    : `<span class="pill ok">normal</span>below the ${esc(per.name)} threshold (budget: ${pct(per.alpha)} of normal minutes with an alarm)`;
+  // class: mean of the last ~5 s of class probabilities (past only)
+  const k = Math.max(1, Math.round(5 / D.snippet_s)), lo = Math.max(0, i - k + 1);
+  const mean = IDX.classes.map((_, c) => { let s = 0; for (let j = lo; j <= i; j++) s += D.cls[j][c]; return s / (i - lo + 1); });
+  const order = mean.map((v, c) => [c, v]).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const theftP = IDX.classes.reduce((s, n, c) => s + (IDX.theft_classes.includes(n) ? mean[c] : 0), 0);
+  const inEvent = D.segments.some(([a, b2]) => tOf(i) >= a && tOf(i) <= b2);
+  $("cls").innerHTML = order.map(([c, v]) => {
+    const n = IDX.classes[c], th = IDX.theft_classes.includes(n), tr = showTruth && n === D.label;
+    return `<li class="${th ? "theft" : ""} ${tr ? "truth" : ""}"><span class="name"><span class="bar" style="width:${(100 * v / Math.max(.4, order[0][1])).toFixed(1)}%"></span><span>${esc(CLS_NAME[n] || n)}${tr ? " ✓" : ""}</span></span><span class="pct num">${pct(v)}</span></li>`;
+  }).join("");
+  $("cls").classList.toggle("dim", !al);
+  $("clsnote").innerHTML = `Theft family (burglary, robbery, shoplifting, stealing): <b class="num">${pct(theftP)}</b>` +
+    (showTruth ? ` · truth: <b>${esc(D.label)}</b>${D.segments.length ? (inEvent ? " · <span style='color:var(--yellow)'>inside the annotated event</span>" : " · outside the annotated event") : ""}` : "");
+}
+
+/* ---------- facts ---------- */
+function facts() {
+  const q = thr(), p = D.p;
+  const first = p.findIndex((x) => x > q);
+  const inAlarm = p.filter((x) => x > q).length / p.length;
+  const onset = D.segments.length ? D.segments[0][0] : null;
+  let fa = "never";
+  if (first >= 0) fa = onset === null ? fmtT(tOf(first)) : `${(tOf(first) - onset >= 0 ? "+" : "")}${(tOf(first) - onset).toFixed(1)} s`;
+  const hit = D.segments.some(([a, b]) => p.some((x, i) => x > q && tOf(i) >= a && tOf(i) - D.snippet_s <= b));
+  const rows = [
+    [D.label, D.theft ? "theft family (annotated anomaly)" : D.label === "Normal" ? "normal video: every alarm here is a false alarm" : "anomaly class"],
+    [pct(inAlarm), `time in alarm at ${String(hour).padStart(2, "0")}:00 (${period().name})`],
+    [fa, onset === null ? "first alarm" : "first alarm, relative to the annotated start"],
+  ];
+  if (onset !== null) rows.push([hit ? "yes" : "no", "alarm during the annotated event"]);
+  rows.push(["0.84 · 0.92", "test-set frame AUC · theft family AUC (3 seeds, docs/cycles/10)"]);
+  $("facts").innerHTML = rows.map(([v, k]) => `<div class="fact"><div class="v num">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join("");
+  $("note").textContent = "Research demo on public UCF-Crime test videos. The model scores the scene, it does not identify anyone; " +
+    "an alarm is a request for a person to look, never a decision. Thresholds are calibrated on held-out normal training videos, " +
+    "one per period of configs/store_hours.json (conformal, 1-minute windows). The hour is simulated: UCF-Crime has no clock. " +
+    "Anomalous videos often score high before the event because the model partly recognises the scene (see docs/cycles/10).";
+}
+
+/* ---------- timeline ---------- */
+const TL = { pad: 8, sc: 86, gap: 8, gt: 12, axis: 18, win: 60 };
+function resize() {
+  if (!D) return;
+  const w = canvas.clientWidth, dpr = window.devicePixelRatio || 1, h = TL.sc + TL.gap + TL.gt + TL.axis;
+  canvas.style.height = h + "px"; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  layout = { w, h, dpr }; draw();
+}
+const dur = () => (video.duration && isFinite(video.duration) ? video.duration : D.duration);
+function currentView() {
+  if (frozenView) return frozenView;
+  if (viewMode === "whole" || dur() <= TL.win) return { t0: 0, t1: dur() };
+  const t0 = Math.max(0, Math.min(dur() - TL.win, video.currentTime - TL.win / 3));
+  return { t0, t1: t0 + TL.win };
+}
+let V = { t0: 0, t1: 1 };
+const X = (t) => TL.pad + (layout.w - 2 * TL.pad) * (t - V.t0) / (V.t1 - V.t0);
+const T = (px) => V.t0 + (px - TL.pad) / (layout.w - 2 * TL.pad) * (V.t1 - V.t0);
+function draw() {
+  if (!D || !layout || !layout.w) return;
+  V = currentView();
+  const c = ctx, W = layout.w, q = thr();
+  c.setTransform(layout.dpr, 0, 0, layout.dpr, 0, 0); c.clearRect(0, 0, W, layout.h);
+  c.save(); c.beginPath(); c.rect(TL.pad, 0, W - 2 * TL.pad, layout.h); c.clip();
+  const Y = (p) => TL.sc * (1 - p);
+  c.fillStyle = C.raised; c.fillRect(TL.pad, 0, W - 2 * TL.pad, TL.sc);
+  // annotated anomaly behind the curve
+  if (showTruth) for (const [a, b] of D.segments) { c.fillStyle = "rgba(240,201,122,.16)"; c.fillRect(X(a), 0, X(b) - X(a), TL.sc); }
+  // alarm spans
+  c.fillStyle = "rgba(229,115,94,.28)";
+  for (let i = 0; i < D.p.length; i++) if (D.p[i] > q) c.fillRect(X(tOf(i) - D.snippet_s / 2), 0, Math.max(1, X(tOf(i) + D.snippet_s / 2) - X(tOf(i) - D.snippet_s / 2)), TL.sc);
+  // score curve
+  const i0 = Math.max(0, Math.floor(V.t0 / D.snippet_s) - 2), i1 = Math.min(D.p.length - 1, Math.ceil(V.t1 / D.snippet_s) + 1);
+  c.beginPath(); c.moveTo(X(tOf(i0)), TL.sc);
+  for (let i = i0; i <= i1; i++) c.lineTo(X(tOf(i)), Y(D.p[i]));
+  c.lineTo(X(tOf(i1)), TL.sc); c.closePath(); c.fillStyle = "rgba(137,208,239,.25)"; c.fill();
+  c.beginPath(); for (let i = i0; i <= i1; i++) (i === i0 ? c.moveTo : c.lineTo).call(c, X(tOf(i)), Y(D.p[i]));
+  c.strokeStyle = C.sky; c.lineWidth = 1.5; c.stroke();
+  // threshold
+  c.setLineDash([5, 4]); c.strokeStyle = C.text; c.lineWidth = 1; c.beginPath(); c.moveTo(TL.pad, Y(q) + .5); c.lineTo(W - TL.pad, Y(q) + .5); c.stroke(); c.setLineDash([]);
+  c.fillStyle = C.muted; c.font = `11px ${css.getPropertyValue("--font")}`; c.fillText(`score · threshold ${q.toFixed(2)} (${period().name})`, TL.pad + 6, 13);
+  // ground-truth lane
+  const gy = TL.sc + TL.gap;
+  c.fillStyle = C.raised; c.fillRect(TL.pad, gy, W - 2 * TL.pad, TL.gt);
+  if (showTruth) for (const [a, b] of D.segments) { c.fillStyle = C.yellow; c.fillRect(X(a), gy + 2, Math.max(2, X(b) - X(a)), TL.gt - 4); }
+  // axis
+  const ay = gy + TL.gt, span = V.t1 - V.t0, every = span > 600 ? 120 : span > 240 ? 60 : span > 90 ? 15 : 5;
+  c.font = `11px ${css.getPropertyValue("--mono")}`;
+  for (let t = Math.ceil(V.t0 / every) * every; t <= V.t1; t += every) { const x = X(t); c.fillStyle = C.muted; c.fillRect(x, ay + 2, 1, 4); c.fillText(fmtT(t).replace(/\.0$/, ""), x + 3, ay + 15); }
+  // future dimmed + playhead
+  const px = X(video.currentTime);
+  c.fillStyle = "rgba(15,26,43,.5)"; c.fillRect(px, 0, W - TL.pad - px, ay);
+  c.fillStyle = C.text; c.fillRect(px - 1, 0, 2, ay + 4);
+  c.restore();
+}
+function seekFromEvent(e) { const r = canvas.getBoundingClientRect(); video.currentTime = Math.max(0, Math.min(dur() - 0.05, T(e.clientX - r.left))); }
+let dragging = false;
+canvas.addEventListener("pointerdown", (e) => { dragging = true; frozenView = currentView(); canvas.setPointerCapture(e.pointerId); seekFromEvent(e); });
+canvas.addEventListener("pointermove", (e) => { if (dragging) seekFromEvent(e); });
+const endDrag = () => { dragging = false; frozenView = null; };
+canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
+function setView(mode) { viewMode = mode; document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === mode))); draw(); }
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+/* ---------- boxes ---------- */
+function drawBoxes() {
+  const r = boxCanvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (boxCanvas.width !== Math.round(r.width * dpr) || boxCanvas.height !== Math.round(r.height * dpr)) { boxCanvas.width = Math.round(r.width * dpr); boxCanvas.height = Math.round(r.height * dpr); }
+  bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.clearRect(0, 0, r.width, r.height);
+  if (!OBJ || !showObjects || !video.videoWidth) return;
+  const i = Math.min(OBJ.frames.length - 1, Math.floor(video.currentTime * OBJ.fps + 1e-6));
+  if (i < 0) return;
+  // the video is letterboxed inside the box (object-fit: contain)
+  const s = Math.min(r.width / video.videoWidth, r.height / video.videoHeight), vw = video.videoWidth * s, vh = video.videoHeight * s;
+  const ox = (r.width - vw) / 2, oy = (r.height - vh) / 2;
+  bctx.font = `600 11px ${css.getPropertyValue("--font")}`; bctx.lineWidth = 2;
+  for (const [x0, y0, x1, y1, l, sc] of OBJ.frames[i].b) {
+    const name = OBJ.labels[l], col = WEAPONS.has(name) ? C.red : name === "person" ? C.sky : "rgba(137,208,239,.55)";
+    const X0 = ox + x0 * vw, Y0 = oy + y0 * vh, W = (x1 - x0) * vw, H = (y1 - y0) * vh;
+    bctx.strokeStyle = col; bctx.strokeRect(X0, Y0, W, H);
+    const text = `${name} ${Math.round(sc * 100)}%`, tw = bctx.measureText(text).width + 10, ty = Y0 >= 18 ? Y0 - 18 : Y0;
+    bctx.fillStyle = WEAPONS.has(name) ? C.red : "rgba(15,26,43,.85)"; bctx.fillRect(X0 - 1, ty, tw, 18);
+    bctx.fillStyle = WEAPONS.has(name) ? C.bg : C.text; bctx.fillText(text, X0 + 4, ty + 13);
+  }
+}
+
+/* ---------- playback ---------- */
+function tick() {
+  if (!D) return;
+  const i = snippetAt(video.currentTime);
+  if (i !== current) { current = i; render(i); }
+  $("time").textContent = `${fmtT(video.currentTime)} / ${fmtT(dur())}`;
+  draw(); drawBoxes();
+}
+function loop() { tick(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+const rates = [0.5, 1, 2, 4];
+const setRate = (r) => { video.playbackRate = r; document.querySelectorAll("[data-rate]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.rate === r))); };
+const toggle = () => (video.paused ? video.play() : video.pause());
+video.addEventListener("play", () => { $("play").textContent = "❚❚ Pause"; $("play").setAttribute("aria-label", "Pause"); });
+video.addEventListener("pause", () => { $("play").textContent = "▶ Play"; $("play").setAttribute("aria-label", "Play"); });
+video.addEventListener("loadedmetadata", () => { current = -2; resize(); });
+$("play").addEventListener("click", toggle);
+video.addEventListener("click", toggle);
+document.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", () => setRate(+b.dataset.rate)));
+$("truth").addEventListener("change", (e) => { showTruth = e.target.checked; current = -2; tick(); });
+$("objects").addEventListener("change", (e) => { showObjects = e.target.checked; tick(); });
+window.addEventListener("resize", resize);
+function step(dir) { const o = [...$("pick").options], k = o.findIndex((x) => x.value === $("pick").value); const n = o[(k + dir + o.length) % o.length]; $("pick").value = n.value; load(n.value); }
+document.addEventListener("keydown", (e) => {
+  if (!D || e.target.matches("input[type=text], textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = video.currentTime;
+  switch (e.key) {
+    case " ": e.preventDefault(); toggle(); break;
+    case "h": video.currentTime = Math.max(0, t - 1); break;
+    case "l": video.currentTime = Math.min(dur() - 0.05, t + 1); break;
+    case "a": { const q = thr(); const i = D.p.findIndex((x, j) => x > q && tOf(j) > t + 0.5 && !(D.p[j - 1] > q)); if (i >= 0) video.currentTime = Math.max(0, tOf(i) - 3); break; }
+    case ",": setHour(hour - 1); break;
+    case ".": setHour(hour + 1); break;
+    case "n": step(1); break;
+    case "p": step(-1); break;
+    case "[": setRate(rates[Math.max(0, rates.indexOf(video.playbackRate) - 1)] ?? 1); break;
+    case "]": setRate(rates[Math.min(rates.length - 1, rates.indexOf(video.playbackRate) + 1)] ?? 1); break;
+    case "t": $("truth").click(); break;
+    case "o": if (OBJ) $("objects").click(); break;
+    case "z": setView(viewMode === "window" ? "whole" : "window"); break;
+    default: return;
+  }
+});
+</script>
+</body>
+</html>

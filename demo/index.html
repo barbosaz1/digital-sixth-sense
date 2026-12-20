@@ -15,6 +15,7 @@
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
   body { padding: 20px 24px 28px; max-width: 1480px; margin: 0 auto; }
   button { font: inherit; color: inherit; }
@@ -27,6 +28,9 @@
   .top h1 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sky);
                  box-shadow: 0 0 0 4px rgba(137,208,239,.15); margin-right: 10px; vertical-align: 2px; }
   .top .sub { color: var(--muted); margin: 0; flex: 1; min-width: 240px; }
+  .nav { display: inline-flex; gap: 4px; }
+  .nav a { text-decoration: none; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .nav a[aria-current="page"] { color: var(--text); background: var(--sel); border-color: var(--accent); }
   .toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; user-select: none; }
   .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
 
@@ -127,6 +131,7 @@
 <body>
 <header class="top">
   <h1><span class="dot" aria-hidden="true"></span>Digital Sixth Sense</h1>
+  <nav class="nav" aria-label="Demos"><a href="index.html" aria-current="page">Kitchen</a><a href="cctv.html">CCTV</a></nav>
   <p class="sub" id="sub">Anticipating the next action in egocentric video · loading…</p>
   <label class="toggle" id="objToggle" hidden><input type="checkbox" id="objects" checked> Objects <kbd>o</kbd></label>
   <label class="toggle"><input type="checkbox" id="truth" checked> Show ground truth <kbd>t</kbd></label>

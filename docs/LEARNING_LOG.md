@@ -26,9 +26,13 @@ Ponto de partida declarado: já usou scikit-learn (regressão, classificação, 
 | 2026-12-20 | 3 | Adaptive Conformal Inference (o "passo 5": validar e recalibrar online) | `conformal.adaptive_conformal` |
 | 2026-12-20 | 3 | Tempo até ao evento, censura à direita, classificação ordinal, CQR, AUROC e Brier | `src/dss/models/when.py`, `scripts/train_when.py` |
 | 2026-12-20 | 4 | Previsão causal em streaming, ACI com feedback atrasado, previsões correlacionadas | `scripts/export_demo.py`, `demo/index.html` |
+| 2026-12-20 | 4 | Pesquisa aleatória vs grelha, escolher na afinação, ensembles (média de log-probabilidades) | `scripts/hparam_search.py`, `scripts/ensemble_preds.py` |
+| 2026-12-20 | 4 | Deteção de vocabulário aberto (OWLv2), NMS, filtro temporal | `scripts/detect_objects.py` |
+| 2026-12-20 | 4 | Supervisão fraca e MIL, modelos causais (TCN), alarme conformal por janelas, viés de cena | `src/dss/surveillance/`, `scripts/analyze_ucf.py` |
+| 2026-12-20 | 4 | Do modelo ao operador: tempo causal na interface, limiar por período, mostrar limites | `demo/cctv.html` |
 
 ## Perguntas que fiz / temas pouco claros
-- (nenhuma ainda; o utilizador ainda não leu as lições 02–07)
+- (nenhuma ainda; o utilizador ainda não leu as lições 02–11)
 
 ## Exame final
 - Por fazer.
