@@ -11,7 +11,7 @@ against what really happened and re-calibrates on the fly (adaptive conformal in
 Benchmark: EPIC-KITCHENS-100 action anticipation (100 h of kitchen video, 3806 verb–noun actions).
 Hardware: a single RTX 3060 (12 GB), 16 GB RAM.
 
-> Status: research prototype (cycles 1–11 done, 2026-12-20). All numbers below were produced by the code
+> Status: research prototype (cycles 1–12 done, 2026-12-20). All numbers below were produced by the code
 > in this repository on the author's machine; nothing is copied from papers except where labelled.
 > Full tables: [`docs/RESULTS.md`](docs/RESULTS.md).
 
@@ -31,6 +31,7 @@ Hardware: a single RTX 3060 (12 GB), 16 GB RAM.
 | Object boxes | open-vocabulary detection (OWLv2) drawn over the demo videos; objects the model expects next are highlighted | `scripts/detect_objects.py` |
 | CCTV anomaly & theft | causal TCN on UCF-Crime CLIP features (weak labels, MIL), conformal alarm threshold, opening-hours schedule | `src/dss/surveillance/`, `scripts/train_ucf.py` |
 | CCTV demo | real UCF-Crime test videos with the live score, alarm by hour of day, likely class and object boxes | `scripts/export_cctv_demo.py`, `demo/cctv.html` |
+| CCTV app | local web app for anyone: upload a video, use this device's camera, or connect IP / USB / phone cameras; live alarms, event log, schedule (PT/EN) | `src/dss/app/`, `start_app.sh`, [`docs/APP.md`](docs/APP.md) |
 
 ## Key findings so far
 
@@ -107,6 +108,37 @@ Keyboard: `a` next alarm, `,`/`.` hour, `n`/`p` video. See `docs/cycles/11-cctv-
 .venv/bin/python scripts/export_demo.py --video P08_14   # needs the cached features + the video (see docs/cycles/07-demo.md)
 .venv/bin/python scripts/serve_demo.py                   # http://127.0.0.1:8765
 ```
+
+## CCTV app
+
+A local app turns the CCTV model into something anyone can use, in a dark control-room interface:
+- upload a video file
+- use this device's camera
+- connect IP cameras (RTSP/HTTP/HLS, with a helper for common brands), USB or phone cameras
+
+It shows:
+- the live anomaly score and the alarm for the current period of the day
+- the likely type and the trend
+- an event log with snapshots
+
+Everything stays on the machine (127.0.0.1 by default; `--lan` adds an access token).
+
+```bash
+.venv/bin/python scripts/build_app_model.py   # once: the 3 cycle-10 models + their conformal calibration
+./start_app.sh                                # http://127.0.0.1:8770
+```
+
+**Before trusting it, we checked that the app rebuilds the model's input from raw video.** On 50 test
+videos:
+- **features:** mean cosine 0.989 with VadCLIP's released features
+- **scores:** median correlation 0.969
+- **alarms:** the same as with the released features, within noise
+
+Getting there exposed two traps: the official test list uses the *mirrored* crop, and ffmpeg's `fps`
+filter sometimes picks the neighbouring frame.
+
+One live step takes 31 ms on the RTX 3060 (~17 cameras in real time) and 521 ms on 4 CPU threads.
+Guide: [`docs/APP.md`](docs/APP.md). Details: [`docs/cycles/12-cctv-app.md`](docs/cycles/12-cctv-app.md).
 
 ## Reproduce
 

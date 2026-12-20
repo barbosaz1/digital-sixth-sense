@@ -30,6 +30,7 @@ Ponto de partida declarado: já usou scikit-learn (regressão, classificação, 
 | 2026-12-20 | 4 | Deteção de vocabulário aberto (OWLv2), NMS, filtro temporal | `scripts/detect_objects.py` |
 | 2026-12-20 | 4 | Supervisão fraca e MIL, modelos causais (TCN), alarme conformal por janelas, viés de cena | `src/dss/surveillance/`, `scripts/analyze_ucf.py` |
 | 2026-12-20 | 4 | Do modelo ao operador: tempo causal na interface, limiar por período, mostrar limites | `demo/cctv.html` |
+| 2026-12-20 | 4 | Diferença treino/produção, validar features, streaming causal = vídeo inteiro, modelo de ameaça de uma app de câmaras | `src/dss/app/`, `scripts/validate_app_features.py` |
 
 ## Perguntas que fiz / temas pouco claros
 - (nenhuma ainda; o utilizador ainda não leu as lições 02–11)
