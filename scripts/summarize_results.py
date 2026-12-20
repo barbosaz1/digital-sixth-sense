@@ -11,8 +11,16 @@ import numpy as np
 from dss import paths
 
 
+def _search_best() -> str | None:
+    f = paths.RESULTS / "cycle8_hparam_search.json"
+    return json.loads(f.read_text())["best"]["tag"] if f.exists() else None
+
+
 def load(pattern):
-    return [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(paths.RESULTS / pattern)))]
+    """Result files, without the hyperparameter-search runs (hp*) except the one the search chose."""
+    best = _search_best()
+    out = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(paths.RESULTS / pattern)))]
+    return [d for d in out if not str(d.get("tag", "")).startswith("hp") or d.get("tag") == best]
 
 
 def f1(x):
@@ -76,6 +84,22 @@ def main() -> None:
         for tag, runs in sorted(groups.items()):
             h = runs[0]["horizon_action_mcr@5"]
             L.append(f"| {tag} | " + " | ".join(f1(h[t]) for t in taus) + " |")
+        L.append("")
+
+    # ---- hyperparameter search (cycle 8) ----
+    hs = paths.RESULTS / "cycle8_hparam_search.json"
+    if hs.exists():
+        h = json.loads(hs.read_text())
+        L += ["## Pesquisa de hiperparâmetros (ciclo 8, seed 0)", "",
+              "Escolha só pela ação MCR@5 (com logit adjustment) nos vídeos de afinação. A validação fica ao lado "
+              "para leitura, nunca para escolher.", "",
+              "| Run | d | camadas | dropout | input drop. | lr | épocas | smoothing | wd | afinação ação | val verbo | val nome | val ação |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for r in sorted([r for r in h["runs"] if not r.get("failed")], key=lambda r: -r["tune_la_action_mcr@5"]):
+            c = r["config"]
+            L.append(f"| {r['tag']}{' ★' if r['tag'] == h['best']['tag'] else ''} | {c['d-model']} | {c['layers']} | {c['dropout']} | "
+                     f"{c['input-dropout']} | {c['lr']} | {c['epochs']} | {c['label-smoothing']} | {c['wd']} | "
+                     f"{f1(r['tune_la_action_mcr@5'])} | {f1(r['val']['verb'])} | {f1(r['val']['noun'])} | {f1(r['val']['action'])} |")
         L.append("")
 
     # ---- conformal what ----

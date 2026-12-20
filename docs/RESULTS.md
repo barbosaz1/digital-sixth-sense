@@ -10,12 +10,21 @@ Todos os números vêm de `results/*.json`, produzidos pelos scripts na máquina
 | Markov, ação anterior verdadeira (oráculo, sem visão) | 17.6 | 30.8 | 14.0 | 15.3 | 10.6 | – |
 | Markov com contexto baralhado (controlo) | 6.3 | 2.5 | 0.4 | 1.1 | 0.1 | – |
 | Transformer causal [flow] + logit adj. (verbo/nome das cabeças próprias) | 24.2 | 20.1 | 8.2 | 8.5 | 7.0 | 1 |
+| Transformer causal [hp08] + logit adj. (verbo/nome das cabeças próprias) | 22.0 ± 5.2 | 34.7 ± 1.3 | 16.8 ± 0.3 | 13.1 ± 0.9 | 16.0 ± 0.5 | 5 |
 | Transformer causal [obj] + logit adj. (verbo/nome das cabeças próprias) | 22.2 | 30.0 | 10.6 | 10.6 | 9.4 | 1 |
 | Transformer causal [rgb] + logit adj. (verbo/nome das cabeças próprias) | 25.9 | 31.9 | 14.3 | 10.3 | 13.7 | 1 |
 | Transformer causal [rgb_flow_obj] + logit adj. (verbo/nome das cabeças próprias) | 31.7 ± 0.8 | 36.8 ± 0.4 | 16.5 ± 0.2 | 13.0 ± 1.0 | 15.6 ± 0.4 | 3 |
 | Transformer causal [rgb_obj] + logit adj. (verbo/nome das cabeças próprias) | 30.5 | 36.0 | 16.5 | 12.9 | 15.3 | 1 |
+| [ens_all8] direto (verbo/nome = soma das ações) | 40.5 | 39.0 | 17.3 | 14.1 | 16.5 | 1 |
+| [ens_all8] **+ reconhecer-depois-transitar (fusão)** | 39.4 | 38.9 | 17.7 | 13.7 | 16.7 | 1 |
+| [ens_base3] direto (verbo/nome = soma das ações) | 35.8 | 37.7 | 16.8 | 14.6 | 15.3 | 1 |
+| [ens_base3] **+ reconhecer-depois-transitar (fusão)** | 39.3 | 38.7 | 17.5 | 13.3 | 16.4 | 1 |
+| [ens_hp08x5] direto (verbo/nome = soma das ações) | 40.2 | 39.1 | 17.5 | 13.7 | 16.6 | 1 |
+| [ens_hp08x5] **+ reconhecer-depois-transitar (fusão)** | 40.9 | 38.7 | 17.4 | 13.9 | 16.4 | 1 |
 | [flow] direto (verbo/nome = soma das ações) | 26.5 | 21.1 | 8.2 | 8.5 | 7.0 | 1 |
 | [flow] **+ reconhecer-depois-transitar (fusão)** | 26.5 | 20.3 | 7.9 | 8.7 | 6.8 | 1 |
+| [hp08] direto (verbo/nome = soma das ações) | 38.9 ± 1.8 | 37.7 ± 0.4 | 16.8 ± 0.3 | 13.1 ± 0.9 | 16.0 ± 0.5 | 5 |
+| [hp08] **+ reconhecer-depois-transitar (fusão)** | 39.2 ± 0.9 | 37.6 ± 0.7 | 17.2 ± 0.3 | 13.3 ± 0.5 | 16.2 ± 0.3 | 5 |
 | [obj] direto (verbo/nome = soma das ações) | 22.5 | 29.6 | 10.6 | 10.6 | 9.4 | 1 |
 | [obj] **+ reconhecer-depois-transitar (fusão)** | 21.7 | 29.7 | 10.9 | 11.6 | 9.1 | 1 |
 | [rgb] direto (verbo/nome = soma das ações) | 37.6 | 34.3 | 14.3 | 10.3 | 13.7 | 1 |
@@ -28,7 +37,15 @@ Todos os números vêm de `results/*.json`, produzidos pelos scripts na máquina
 
 Nota: as linhas "cabeças próprias" usam as saídas de verbo e nome do modelo. As linhas "direto" e "fusão" obtêm verbo e nome somando as probabilidades das ações (como o RU-LSTM). As ações são iguais nas duas; a soma dá verbos bastante melhores. Os hiperparâmetros (época, τ, λ) foram escolhidos nos vídeos de afinação, nunca na validação.
 
+Fusão [ens_all8] seed 0: melhor = poe, λ = 0.2, τ = 0.75; reconhecimento do contexto na validação: top-1 26.8%, top-5 49.7%.
+
+Fusão [ens_base3] seed 0: melhor = poe, λ = 0.2, τ = 0.75; reconhecimento do contexto na validação: top-1 26.9%, top-5 49.6%.
+
+Fusão [ens_hp08x5] seed 0: melhor = poe, λ = 0.1, τ = 0.75; reconhecimento do contexto na validação: top-1 26.8%, top-5 49.6%.
+
 Fusão [flow] seed 0: melhor = poe, λ = 0.6, τ = 0.75; reconhecimento do contexto na validação: top-1 18.6%, top-5 37.2%.
+
+Fusão [hp08] seed 0: melhor = poe, λ = 0.3, τ = 0.75; reconhecimento do contexto na validação: top-1 26.0%, top-5 48.3%.
 
 Fusão [obj] seed 0: melhor = poe, λ = 0.3, τ = 0.5; reconhecimento do contexto na validação: top-1 14.9%, top-5 36.3%.
 
@@ -43,10 +60,30 @@ Fusão [rgb_obj] seed 0: melhor = poe, λ = 0.2, τ = 0.75; reconhecimento do co
 | Modelo | 0.25 s | 0.5 s | 1.0 s | 1.5 s | 2.0 s | 2.5 s | 3.0 s | 3.5 s |
 |---|---|---|---|---|---|---|---|---|
 | flow | 8.8 | 8.7 | 8.2 | 7.5 | 6.4 | 5.6 | 4.5 | 3.2 |
+| hp08 | 18.0 | 17.7 | 16.4 | 15.6 | 13.9 | 12.7 | 11.5 | 10.0 |
 | obj | 11.4 | 11.4 | 10.6 | 9.7 | 9.3 | 7.8 | 7.1 | 6.1 |
 | rgb | 15.7 | 15.0 | 14.3 | 13.2 | 11.8 | 10.4 | 9.8 | 8.7 |
 | rgb_flow_obj | 18.1 | 17.5 | 16.8 | 15.2 | 13.9 | 12.5 | 11.5 | 10.2 |
 | rgb_obj | 18.4 | 17.5 | 16.5 | 15.5 | 14.2 | 12.9 | 11.3 | 10.0 |
+
+## Pesquisa de hiperparâmetros (ciclo 8, seed 0)
+
+Escolha só pela ação MCR@5 (com logit adjustment) nos vídeos de afinação. A validação fica ao lado para leitura, nunca para escolher.
+
+| Run | d | camadas | dropout | input drop. | lr | épocas | smoothing | wd | afinação ação | val verbo | val nome | val ação |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| hp08 ★ | 256 | 2 | 0.4 | 0.5 | 0.0003 | 60 | 0.2 | 0.1 | 22.1 | 32.3 | 37.2 | 16.4 |
+| hp11 | 512 | 2 | 0.3 | 0.3 | 0.0003 | 60 | 0.1 | 0.1 | 21.4 | 32.9 | 36.1 | 16.1 |
+| hp00 | 256 | 2 | 0.3 | 0.5 | 0.0005 | 80 | 0.1 | 0.05 | 21.1 | 31.3 | 36.3 | 15.8 |
+| hp04 | 512 | 2 | 0.4 | 0.5 | 0.0005 | 60 | 0.2 | 0.1 | 21.0 | 32.0 | 36.0 | 16.4 |
+| hp09 | 256 | 3 | 0.4 | 0.5 | 0.0008 | 60 | 0.2 | 0.05 | 21.0 | 20.7 | 32.6 | 16.5 |
+| hp07 | 384 | 2 | 0.4 | 0.5 | 0.0008 | 60 | 0.1 | 0.05 | 20.8 | 30.7 | 35.1 | 15.4 |
+| hp10 | 512 | 4 | 0.4 | 0.5 | 0.0005 | 60 | 0.2 | 0.1 | 20.5 | 29.6 | 36.8 | 15.7 |
+| hp03 | 256 | 4 | 0.3 | 0.6 | 0.0008 | 60 | 0.2 | 0.05 | 20.4 | 31.2 | 37.0 | 15.2 |
+| hp02 | 384 | 3 | 0.4 | 0.3 | 0.0008 | 60 | 0.2 | 0.05 | 20.1 | 21.3 | 33.4 | 15.6 |
+| hp01 | 384 | 3 | 0.2 | 0.5 | 0.0008 | 80 | 0.2 | 0.1 | 19.9 | 33.1 | 34.8 | 15.8 |
+| hp06 | 256 | 4 | 0.2 | 0.3 | 0.0008 | 80 | 0.1 | 0.1 | 19.7 | 28.3 | 33.4 | 15.4 |
+| hp05 | 384 | 4 | 0.4 | 0.3 | 0.0008 | 80 | 0.2 | 0.1 | 19.2 | 20.5 | 30.8 | 15.2 |
 
 ## Conformal "o quê" [obj] — calibração permutável (20 divisões por vídeo)
 

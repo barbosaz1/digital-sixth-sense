@@ -1,0 +1,751 @@
+{
+  "tag": "hp08",
+  "best": {
+    "kind": "poe",
+    "lambda": 0.3,
+    "tau": 0.75,
+    "tune_action_mcr@5": 23.043374264924342
+  },
+  "best_direct": {
+    "kind": "mixture",
+    "lambda": 0.0,
+    "tau": 0.5,
+    "tune_action_mcr@5": 22.140297328025987
+  },
+  "context_recognition_val": {
+    "top1": 25.961740592810596,
+    "top5": 48.34980029430313
+  },
+  "results": {
+    "direct": {
+      "verb": {
+        "overall": 35.38496594167205,
+        "unseen": 35.177367251831896,
+        "tail": 29.58648630762552,
+        "top5": 72.32105916425321
+      },
+      "noun": {
+        "overall": 37.804054737633805,
+        "unseen": 28.662626491679983,
+        "tail": 33.68637309395076,
+        "top5": 51.09640049648324
+      },
+      "action": {
+        "overall": 16.425717411986138,
+        "unseen": 14.835185730705378,
+        "tail": 15.079956745385644,
+        "top5": 30.86470831609433
+      }
+    },
+    "factorised_only": {
+      "verb": {
+        "overall": 23.252704179625198,
+        "unseen": 30.842811717546837,
+        "tail": 16.768465663562726,
+        "top5": 67.87339677285892
+      },
+      "noun": {
+        "overall": 28.471774312032526,
+        "unseen": 26.825595406915937,
+        "tail": 22.118473794453035,
+        "top5": 45.29375258585023
+      },
+      "action": {
+        "overall": 10.144637051288933,
+        "unseen": 11.036639850483324,
+        "tail": 8.388953617424109,
+        "top5": 23.14853123707075
+      }
+    },
+    "oracle_context_markov": {
+      "verb": {
+        "overall": 17.137461937760097,
+        "unseen": 26.332398635355318,
+        "tail": 8.754873019624068,
+        "top5": 72.56930078609847
+      },
+      "noun": {
+        "overall": 30.41287365762874,
+        "unseen": 31.222527946674706,
+        "tail": 23.50915480803777,
+        "top5": 50.74472486553579
+      },
+      "action": {
+        "overall": 13.8857942648697,
+        "unseen": 14.511362102067713,
+        "tail": 10.515946240599751,
+        "top5": 33.88498138187836
+      }
+    },
+    "fused_best": {
+      "verb": {
+        "overall": 37.91369735711319,
+        "unseen": 35.58681095426572,
+        "tail": 34.70776986906451,
+        "top5": 55.89573851882499
+      },
+      "noun": {
+        "overall": 37.1724699251981,
+        "unseen": 25.23563745716467,
+        "tail": 35.33907803223908,
+        "top5": 44.61108812577576
+      },
+      "action": {
+        "overall": 17.043872701966038,
+        "unseen": 13.667080827610375,
+        "tail": 16.012569270064706,
+        "top5": 27.44104261481175
+      }
+    }
+  },
+  "grid": [
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.54055857183671
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.304394959007823
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.140297328025987
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 21.872124914737267
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 20.983685577312585
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 18.054580109645723
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.778499387378407
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.25882992663435
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.274308129985755
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.75,
+      "tune_action_mcr@5": 21.964973211048974
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 1.0,
+      "tune_action_mcr@5": 21.130779226839145
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 1.25,
+      "tune_action_mcr@5": 17.967373074480182
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.62642607387771
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.26782962298701
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.06695582538786
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.124903719864257
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 1.0,
+      "tune_action_mcr@5": 21.21978722108322
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 1.25,
+      "tune_action_mcr@5": 17.55084475511788
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.31272184101924
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.31783799821279
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.09683198591907
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.21190731014012
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 1.0,
+      "tune_action_mcr@5": 20.832713836931
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 1.25,
+      "tune_action_mcr@5": 17.27913317368068
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.390386955790063
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.44272924602196
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.223916188756764
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.210571920100993
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 1.0,
+      "tune_action_mcr@5": 20.120142932756167
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 1.25,
+      "tune_action_mcr@5": 16.21054001331697
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.155154123252576
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.32024349095182
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.5,
+      "tune_action_mcr@5": 21.93853788831829
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.75,
+      "tune_action_mcr@5": 21.677226894716103
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 1.0,
+      "tune_action_mcr@5": 19.27902885806414
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 1.25,
+      "tune_action_mcr@5": 15.551481082485411
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.0,
+      "tune_action_mcr@5": 17.351424432406922
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.242005782404497
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.5,
+      "tune_action_mcr@5": 21.50296425669491
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.75,
+      "tune_action_mcr@5": 21.353030720280337
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 1.0,
+      "tune_action_mcr@5": 18.111861657364795
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 1.25,
+      "tune_action_mcr@5": 14.128118884536365
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.0,
+      "tune_action_mcr@5": 15.793735840667168
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.25,
+      "tune_action_mcr@5": 19.21054096160591
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.5,
+      "tune_action_mcr@5": 20.582892757144307
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.75,
+      "tune_action_mcr@5": 18.58766742729957
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 1.0,
+      "tune_action_mcr@5": 14.608852790352387
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 1.25,
+      "tune_action_mcr@5": 11.402360500102125
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 11.899747815864854
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 13.995093529122936
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 14.395778735020096
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.764751547877172
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 8.415693867711282
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 6.59359629697304
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.54055857183671
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.304394959007823
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.140297328025987
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 21.872124914737267
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 20.983685577312585
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 18.054580109645723
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.0,
+      "tune_action_mcr@5": 18.574695174402233
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.259521823777863
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.275112383879495
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.318722102344502
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 1.0,
+      "tune_action_mcr@5": 21.604123890842587
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 1.25,
+      "tune_action_mcr@5": 18.013138768828334
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.0,
+      "tune_action_mcr@5": 17.964127503136385
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.278044668012114
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.5111174719277
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.626585258741514
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 1.0,
+      "tune_action_mcr@5": 21.391713270487607
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 1.25,
+      "tune_action_mcr@5": 18.040945983996735
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.0,
+      "tune_action_mcr@5": 17.611579091318582
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.25,
+      "tune_action_mcr@5": 20.332673012834086
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.14573097851255
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.75,
+      "tune_action_mcr@5": 23.043374264924342
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 1.0,
+      "tune_action_mcr@5": 21.656788560555757
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 1.25,
+      "tune_action_mcr@5": 18.295065314594776
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.0,
+      "tune_action_mcr@5": 16.669997913774992
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.25,
+      "tune_action_mcr@5": 19.897938038817465
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.5,
+      "tune_action_mcr@5": 22.395408906022393
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.497464581656597
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 1.0,
+      "tune_action_mcr@5": 20.971323818262768
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 1.25,
+      "tune_action_mcr@5": 17.246867905572003
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.0,
+      "tune_action_mcr@5": 16.119780538035034
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.25,
+      "tune_action_mcr@5": 19.231336956189594
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.5,
+      "tune_action_mcr@5": 21.774864955524922
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.75,
+      "tune_action_mcr@5": 22.20207626666511
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 1.0,
+      "tune_action_mcr@5": 19.90341295492315
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 1.25,
+      "tune_action_mcr@5": 15.984301826297816
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.0,
+      "tune_action_mcr@5": 15.715566042821152
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.25,
+      "tune_action_mcr@5": 19.057106967531197
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.5,
+      "tune_action_mcr@5": 20.834180999787712
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.75,
+      "tune_action_mcr@5": 20.857938608771757
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 1.0,
+      "tune_action_mcr@5": 17.755913724911352
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 1.25,
+      "tune_action_mcr@5": 14.332849697087111
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.0,
+      "tune_action_mcr@5": 14.026031230482461
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.25,
+      "tune_action_mcr@5": 17.027942003601822
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.5,
+      "tune_action_mcr@5": 18.37290478582164
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.75,
+      "tune_action_mcr@5": 17.259587780940993
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 1.0,
+      "tune_action_mcr@5": 13.486845000238393
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 1.25,
+      "tune_action_mcr@5": 10.12120072152986
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 11.899747815864854
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 13.995093529122936
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 14.395778735020096
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.764751547877172
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 8.415693867711282
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 6.59359629697304
+    }
+  ]
+}
