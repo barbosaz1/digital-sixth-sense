@@ -38,7 +38,8 @@
   /* video */
   .videobox { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; }
   video { width: 100%; height: 100%; display: block; object-fit: contain; }
-  .badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+  .boxes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .badge { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px;
            background: rgba(15,26,43,.78); color: var(--sky); border: 1px solid rgba(137,208,239,.35); }
   .badge .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 6px; vertical-align: 1px; }
   .warm { position: absolute; inset: auto 12px 12px 12px; padding: 8px 12px; border-radius: 8px; font-size: 13px;
@@ -51,6 +52,7 @@
   .seg { display: inline-flex; gap: 4px; }
   .time { font-family: var(--mono); color: var(--muted); }
   .keys { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .keys .sw { display: inline-block; width: 12px; height: 9px; border: 2px solid; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: -1px; }
   kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 
   /* panel */
@@ -126,6 +128,7 @@
 <header class="top">
   <h1><span class="dot" aria-hidden="true"></span>Digital Sixth Sense</h1>
   <p class="sub" id="sub">Anticipating the next action in egocentric video · loading…</p>
+  <label class="toggle" id="objToggle" hidden><input type="checkbox" id="objects" checked> Objects <kbd>o</kbd></label>
   <label class="toggle"><input type="checkbox" id="truth" checked> Show ground truth <kbd>t</kbd></label>
 </header>
 
@@ -133,6 +136,7 @@
   <section aria-label="Video">
     <div class="videobox">
       <video id="video" src="media/P08_14_540p.mp4" playsinline preload="auto"></video>
+      <canvas class="boxes" id="boxes" aria-hidden="true"></canvas>
       <div class="badge"><span class="live" aria-hidden="true"></span>model sees only the last 3.5 s</div>
       <div class="warm" id="warm" hidden>Warming up: the model needs 3.5 s of history before its first prediction.</div>
     </div>
@@ -144,6 +148,7 @@
         <button class="btn" data-rate="1" aria-pressed="true">1×</button>
         <button class="btn" data-rate="2" aria-pressed="false">2×</button>
       </span>
+      <span class="keys" id="objLegend" hidden><i class="sw" style="border-color:var(--sky)"></i>detected object <i class="sw" style="border-color:var(--yellow)"></i>predicted to be used next</span>
       <span class="keys"><kbd>space</kbd> play · <kbd>h</kbd>/<kbd>l</kbd> ±0.25 s · <kbd>j</kbd>/<kbd>k</kbd> previous/next action · <kbd>[</kbd>/<kbd>]</kbd> speed</span>
     </div>
   </section>
@@ -197,9 +202,11 @@ const video = $("video"), canvas = $("tl"), ctx = canvas.getContext("2d");
 const css = getComputedStyle(document.documentElement);
 const C = Object.fromEntries(["bg","surface","raised","line","text","muted","sky","accent","blue","red","green","yellow","lilac","sel"]
   .map((k) => [k, css.getPropertyValue("--" + k).trim()]));
-let D = null, current = -2, showTruth = true, lanes = [], layout = null;
+let D = null, current = -2, showTruth = true, lanes = [], layout = null, OBJ = null, showObjects = true;
+const boxCanvas = $("boxes"), bctx = boxCanvas.getContext("2d");
 
-const pretty = (s) => s.split(" ").map((w) => w.includes(":") ? w.split(":").reverse().join(" ") : w).join(" ");
+const prettyNoun = (w) => { if (w === "scotch:egg") return "scotch egg"; const [head, ...mods] = w.split(":"); return [...mods, head].join(" "); };
+const pretty = (s) => s.split(" ").map((w) => (w.includes(":") ? prettyNoun(w) : w)).join(" ");
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - 60 * m; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
 const pct = (p) => `${Math.round(p * 100)}%`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -209,6 +216,10 @@ fetch(`media/${VIDEO_ID}.json`).then((r) => { if (!r.ok) throw new Error(r.statu
 
 function init(data) {
   D = data;
+  fetch(`media/${VIDEO_ID}_objects.json`).then((r) => (r.ok ? r.json() : null)).then((o) => {
+    if (!o) return;
+    OBJ = o; $("objToggle").hidden = false; $("objLegend").hidden = false;
+  }).catch(() => {});
   if (VIDEO_ID !== "P08_14") video.src = `media/${VIDEO_ID}_540p.mp4`;
   $("sub").textContent = `EPIC-KITCHENS-100 validation video ${D.video} · participant ${D.participant} · never seen in training or tuning · model ${D.tag.replaceAll("_", " + ")}`;
   // pack ground-truth segments into lanes (they overlap in EK-100)
@@ -430,12 +441,35 @@ function hover(e) {
 }
 
 /* ---------- playback ---------- */
+function drawBoxes() {
+  const r = boxCanvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (boxCanvas.width !== Math.round(r.width * dpr) || boxCanvas.height !== Math.round(r.height * dpr)) {
+    boxCanvas.width = Math.round(r.width * dpr); boxCanvas.height = Math.round(r.height * dpr); }
+  bctx.setTransform(dpr, 0, 0, dpr, 0, 0); bctx.clearRect(0, 0, r.width, r.height);
+  if (!OBJ || !showObjects) return;
+  const i = Math.min(OBJ.frames.length - 1, Math.floor(video.currentTime * OBJ.fps + 1e-6));
+  if (i < 0) return;
+  const step = current >= 0 ? D.steps[Math.min(current, D.steps.length - 1)] : null;
+  const expected = new Set(step ? step.ns.slice(0, 3) : []);
+  bctx.font = `600 11px ${css.getPropertyValue("--font")}`; bctx.lineWidth = 2;
+  for (const [x0, y0, x1, y1, l, sc] of OBJ.frames[i].b) {
+    const X0 = x0 * r.width, Y0 = y0 * r.height, W = (x1 - x0) * r.width, H = (y1 - y0) * r.height;
+    const hot = expected.has(OBJ.noun_ids[l]);
+    bctx.strokeStyle = hot ? C.yellow : "rgba(137,208,239,.9)";
+    bctx.strokeRect(X0, Y0, W, H);
+    const text = `${OBJ.labels[l]} ${Math.round(sc * 100)}%${hot ? " · next?" : ""}`;
+    const tw = bctx.measureText(text).width + 10, ty = Y0 >= 18 ? Y0 - 18 : Y0;
+    bctx.fillStyle = hot ? C.yellow : "rgba(15,26,43,.85)"; bctx.fillRect(X0 - 1, ty, tw, 18);
+    bctx.fillStyle = hot ? C.bg : C.text; bctx.fillText(text, X0 + 4, ty + 13);
+  }
+}
 function tick() {
   if (!D) return;
   const i = stepIndex(video.currentTime);
   if (i !== current) { current = i; render(i); }
   $("time").textContent = `${fmtT(video.currentTime)} / ${fmtT(dur())}`;
   draw();
+  drawBoxes();
 }
 function loop() { tick(); requestAnimationFrame(loop); }
 const setRate = (r) => { video.playbackRate = r; document.querySelectorAll("[data-rate]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.rate === r))); };
@@ -446,6 +480,7 @@ $("play").addEventListener("click", toggle);
 video.addEventListener("click", toggle);
 document.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", () => setRate(+b.dataset.rate)));
 $("truth").addEventListener("change", (e) => { showTruth = e.target.checked; current = -2; tick(); });
+$("objects").addEventListener("change", (e) => { showObjects = e.target.checked; tick(); });
 window.addEventListener("resize", resize);
 document.addEventListener("keydown", (e) => {
   if (!D || e.target.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -461,6 +496,7 @@ document.addEventListener("keydown", (e) => {
     case "[": setRate(rates[Math.max(0, rates.indexOf(video.playbackRate) - 1)] ?? 1); break;
     case "]": setRate(rates[Math.min(2, rates.indexOf(video.playbackRate) + 1)] ?? 1); break;
     case "t": $("truth").click(); break;
+    case "o": if (OBJ) $("objects").click(); break;
     case "z": setView(viewMode === "window" ? "whole" : "window"); break;
     default: return;
   }
