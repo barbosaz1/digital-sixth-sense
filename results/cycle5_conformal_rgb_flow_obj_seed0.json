@@ -1,0 +1,428 @@
+{
+  "tag": "rgb_flow_obj",
+  "splits": 20,
+  "exchangeable": [
+    {
+      "level": "verb",
+      "method": "lac",
+      "alpha": 0.1,
+      "coverage": [
+        0.8992490746785455,
+        0.010130632014076763
+      ],
+      "size": [
+        9.391035969762946,
+        0.34869711839089035
+      ],
+      "median_size": [
+        9.25,
+        0.4330127018922193
+      ],
+      "cov_unseen": [
+        0.901071002722575,
+        0.014576744630506384
+      ],
+      "cov_tail": [
+        0.544236242832018,
+        0.026385621938450524
+      ]
+    },
+    {
+      "level": "verb",
+      "method": "lac",
+      "alpha": 0.2,
+      "coverage": [
+        0.803934787039873,
+        0.018326438470475288
+      ],
+      "size": [
+        5.031600931145258,
+        0.1886347841111275
+      ],
+      "median_size": [
+        5.0,
+        0.0
+      ],
+      "cov_unseen": [
+        0.7949089344857716,
+        0.021637734288251824
+      ],
+      "cov_tail": [
+        0.3476524554844095,
+        0.030830566596124417
+      ]
+    },
+    {
+      "level": "verb",
+      "method": "aps",
+      "alpha": 0.1,
+      "coverage": [
+        0.9025174026363209,
+        0.013239462640846774
+      ],
+      "size": [
+        10.677924831458272,
+        0.7368777447025185
+      ],
+      "median_size": [
+        9.55,
+        0.8046738469715539
+      ],
+      "cov_unseen": [
+        0.9035120127711528,
+        0.012897422245603666
+      ],
+      "cov_tail": [
+        0.596819665021692,
+        0.042989953177968734
+      ]
+    },
+    {
+      "level": "verb",
+      "method": "aps",
+      "alpha": 0.2,
+      "coverage": [
+        0.7990360687915928,
+        0.011480204357213497
+      ],
+      "size": [
+        5.794318023950646,
+        0.22037068692983433
+      ],
+      "median_size": [
+        5.05,
+        0.21794494717703367
+      ],
+      "cov_unseen": [
+        0.7868216628989679,
+        0.013108526546801086
+      ],
+      "cov_tail": [
+        0.3927651832170197,
+        0.02773542367363087
+      ]
+    },
+    {
+      "level": "noun",
+      "method": "lac",
+      "alpha": 0.1,
+      "coverage": [
+        0.8965103692037877,
+        0.016475413480601834
+      ],
+      "size": [
+        40.87907437750597,
+        2.362936856402706
+      ],
+      "median_size": [
+        40.45,
+        2.2688102609076854
+      ],
+      "cov_unseen": [
+        0.8646789566527533,
+        0.021798841384111756
+      ],
+      "cov_tail": [
+        0.6686097888575789,
+        0.0439317090215988
+      ]
+    },
+    {
+      "level": "noun",
+      "method": "lac",
+      "alpha": 0.2,
+      "coverage": [
+        0.7971064345164889,
+        0.02202850836904233
+      ],
+      "size": [
+        19.483716841646412,
+        1.1579968149454056
+      ],
+      "median_size": [
+        19.35,
+        1.2359207094308275
+      ],
+      "cov_unseen": [
+        0.7451416990515346,
+        0.027939828593290666
+      ],
+      "cov_tail": [
+        0.4936840643419581,
+        0.039433045132697284
+      ]
+    },
+    {
+      "level": "noun",
+      "method": "aps",
+      "alpha": 0.1,
+      "coverage": [
+        0.8972864268523628,
+        0.01298991625386316
+      ],
+      "size": [
+        47.11105776435913,
+        2.5792003848928595
+      ],
+      "median_size": [
+        45.575,
+        2.8340562803162537
+      ],
+      "cov_unseen": [
+        0.8679975966306317,
+        0.01582211055696723
+      ],
+      "cov_tail": [
+        0.7033290563891758,
+        0.034029592096045634
+      ]
+    },
+    {
+      "level": "noun",
+      "method": "aps",
+      "alpha": 0.2,
+      "coverage": [
+        0.7930765864447686,
+        0.014526906352990471
+      ],
+      "size": [
+        24.27334704936939,
+        1.2905178834409425
+      ],
+      "median_size": [
+        21.45,
+        1.7168284713389395
+      ],
+      "cov_unseen": [
+        0.7553645260428291,
+        0.020127518311346307
+      ],
+      "cov_tail": [
+        0.5539362978278752,
+        0.04241347789383613
+      ]
+    },
+    {
+      "level": "action",
+      "method": "lac",
+      "alpha": 0.1,
+      "coverage": [
+        0.893370215825773,
+        0.01749225277659739
+      ],
+      "size": [
+        604.9654373817293,
+        77.79445439800898
+      ],
+      "median_size": [
+        539.125,
+        57.42688285985928
+      ],
+      "cov_unseen": [
+        0.8757620682566793,
+        0.017006332807432297
+      ],
+      "cov_tail": [
+        0.7373917288894964,
+        0.033750742712397794
+      ]
+    },
+    {
+      "level": "action",
+      "method": "lac",
+      "alpha": 0.2,
+      "coverage": [
+        0.8004544888262638,
+        0.035837510498049244
+      ],
+      "size": [
+        145.37048590526797,
+        23.57838673633352
+      ],
+      "median_size": [
+        141.75,
+        20.91620185406519
+      ],
+      "cov_unseen": [
+        0.7545416650995833,
+        0.031526730709345335
+      ],
+      "cov_tail": [
+        0.5575905463769255,
+        0.04915329280985527
+      ]
+    },
+    {
+      "level": "action",
+      "method": "aps",
+      "alpha": 0.1,
+      "coverage": [
+        0.8927925684931124,
+        0.011657038499668182
+      ],
+      "size": [
+        662.4976393946475,
+        45.56657098926201
+      ],
+      "median_size": [
+        594.675,
+        56.417700015154814
+      ],
+      "cov_unseen": [
+        0.8670822552564983,
+        0.01460293849530168
+      ],
+      "cov_tail": [
+        0.742062288986962,
+        0.02943508149844383
+      ]
+    },
+    {
+      "level": "action",
+      "method": "aps",
+      "alpha": 0.2,
+      "coverage": [
+        0.8097756602909726,
+        0.02102771279149865
+      ],
+      "size": [
+        239.06365679150736,
+        24.63478193785283
+      ],
+      "median_size": [
+        154.85,
+        20.372223737235952
+      ],
+      "cov_unseen": [
+        0.7727664628987505,
+        0.019064775102076173
+      ],
+      "cov_tail": [
+        0.6025501692543598,
+        0.03599539258681222
+      ]
+    }
+  ],
+  "shift_online": [
+    {
+      "level": "verb",
+      "alpha": 0.1,
+      "method": "lac",
+      "static_coverage": 0.9181836988001655,
+      "static_coverage_unseen": 0.9220657276995305,
+      "aci_g0.005_fixed_coverage": 0.9003930492345883,
+      "aci_g0.005_fixed_coverage_unseen": 0.8967136150234741,
+      "aci_g0.005_fixed_mean_size": 9.983036822507241,
+      "aci_g0.005_update_coverage": 0.9001861812163839,
+      "aci_g0.005_update_coverage_unseen": 0.8976525821596244,
+      "aci_g0.005_update_mean_size": 10.01137774100124,
+      "aci_g0.02_fixed_coverage": 0.8999793131981796,
+      "aci_g0.02_fixed_coverage_unseen": 0.8985915492957747,
+      "aci_g0.02_fixed_mean_size": 10.64004964832437,
+      "aci_g0.02_update_coverage": 0.8998758791890774,
+      "aci_g0.02_update_coverage_unseen": 0.8976525821596244,
+      "aci_g0.02_update_mean_size": 10.53920148944973,
+      "static_mean_size": 10.99431112949938
+    },
+    {
+      "level": "verb",
+      "alpha": 0.2,
+      "method": "lac",
+      "static_coverage": 0.8207488622258998,
+      "static_coverage_unseen": 0.8093896713615023,
+      "aci_g0.005_fixed_coverage": 0.8007860984691767,
+      "aci_g0.005_fixed_coverage_unseen": 0.8056338028169014,
+      "aci_g0.005_fixed_mean_size": 5.390980554406289,
+      "aci_g0.005_update_coverage": 0.8006826644600744,
+      "aci_g0.005_update_coverage_unseen": 0.8046948356807512,
+      "aci_g0.005_update_mean_size": 5.393256102606537,
+      "aci_g0.02_fixed_coverage": 0.8000620604054614,
+      "aci_g0.02_fixed_coverage_unseen": 0.8028169014084507,
+      "aci_g0.02_fixed_mean_size": 5.86698386429458,
+      "aci_g0.02_update_coverage": 0.7999586263963592,
+      "aci_g0.02_update_coverage_unseen": 0.8009389671361502,
+      "aci_g0.02_update_mean_size": 5.873810508895325,
+      "static_mean_size": 5.526685974348366
+    },
+    {
+      "level": "noun",
+      "alpha": 0.1,
+      "method": "lac",
+      "static_coverage": 0.8654323541580472,
+      "static_coverage_unseen": 0.8234741784037558,
+      "aci_g0.005_fixed_coverage": 0.8991518411253621,
+      "aci_g0.005_fixed_coverage_unseen": 0.8938967136150234,
+      "aci_g0.005_fixed_mean_size": 44.63239553165081,
+      "aci_g0.005_update_coverage": 0.8991518411253621,
+      "aci_g0.005_update_coverage_unseen": 0.892018779342723,
+      "aci_g0.005_update_mean_size": 44.285995035167566,
+      "aci_g0.02_fixed_coverage": 0.8998758791890774,
+      "aci_g0.02_fixed_coverage_unseen": 0.8995305164319249,
+      "aci_g0.02_fixed_mean_size": 47.86667356226727,
+      "aci_g0.02_update_coverage": 0.8998758791890774,
+      "aci_g0.02_update_coverage_unseen": 0.8976525821596244,
+      "aci_g0.02_update_mean_size": 47.34960695076541,
+      "static_mean_size": 31.008688456764585
+    },
+    {
+      "level": "noun",
+      "alpha": 0.2,
+      "method": "lac",
+      "static_coverage": 0.7321059164253206,
+      "static_coverage_unseen": 0.6516431924882629,
+      "aci_g0.005_fixed_coverage": 0.7980968142325197,
+      "aci_g0.005_fixed_coverage_unseen": 0.7830985915492958,
+      "aci_g0.005_fixed_mean_size": 21.729002896152256,
+      "aci_g0.005_update_coverage": 0.7984071162598263,
+      "aci_g0.005_update_coverage_unseen": 0.7830985915492958,
+      "aci_g0.005_update_mean_size": 21.778651220521308,
+      "aci_g0.02_fixed_coverage": 0.7995448903599504,
+      "aci_g0.02_fixed_coverage_unseen": 0.7971830985915493,
+      "aci_g0.02_fixed_mean_size": 24.60281340504758,
+      "aci_g0.02_update_coverage": 0.7996483243690525,
+      "aci_g0.02_update_coverage_unseen": 0.7962441314553991,
+      "aci_g0.02_update_mean_size": 24.62453454695904,
+      "static_mean_size": 13.307923045097228
+    },
+    {
+      "level": "action",
+      "alpha": 0.1,
+      "method": "lac",
+      "static_coverage": 0.9016342573438146,
+      "static_coverage_unseen": 0.8816901408450705,
+      "aci_g0.005_fixed_coverage": 0.8999793131981796,
+      "aci_g0.005_fixed_coverage_unseen": 0.8873239436619719,
+      "aci_g0.005_fixed_mean_size": 609.5750930906082,
+      "aci_g0.005_update_coverage": 0.8999793131981796,
+      "aci_g0.005_update_coverage_unseen": 0.8863849765258216,
+      "aci_g0.005_update_mean_size": 606.3869466280513,
+      "aci_g0.02_fixed_coverage": 0.8999793131981796,
+      "aci_g0.02_fixed_coverage_unseen": 0.8985915492957747,
+      "aci_g0.02_fixed_mean_size": 661.4732105916426,
+      "aci_g0.02_update_coverage": 0.8999793131981796,
+      "aci_g0.02_update_coverage_unseen": 0.8985915492957747,
+      "aci_g0.02_update_mean_size": 664.9020479933803,
+      "static_mean_size": 645.8820852296235
+    },
+    {
+      "level": "action",
+      "alpha": 0.2,
+      "method": "lac",
+      "static_coverage": 0.780616466694249,
+      "static_coverage_unseen": 0.727699530516432,
+      "aci_g0.005_fixed_coverage": 0.7995448903599504,
+      "aci_g0.005_fixed_coverage_unseen": 0.7896713615023474,
+      "aci_g0.005_fixed_mean_size": 235.2595159288374,
+      "aci_g0.005_update_coverage": 0.7997517583781547,
+      "aci_g0.005_update_coverage_unseen": 0.7896713615023474,
+      "aci_g0.005_update_mean_size": 237.94993793959455,
+      "aci_g0.02_fixed_coverage": 0.799855192387257,
+      "aci_g0.02_fixed_coverage_unseen": 0.7981220657276995,
+      "aci_g0.02_fixed_mean_size": 278.7372776168804,
+      "aci_g0.02_update_coverage": 0.7999586263963592,
+      "aci_g0.02_update_coverage_unseen": 0.7990610328638498,
+      "aci_g0.02_update_mean_size": 269.806681836988,
+      "static_mean_size": 116.09278030616467
+    }
+  ]
+}

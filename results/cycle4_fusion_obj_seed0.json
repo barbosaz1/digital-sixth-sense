@@ -1,0 +1,751 @@
+{
+  "tag": "obj",
+  "best": {
+    "kind": "poe",
+    "lambda": 0.3,
+    "tau": 0.5,
+    "tune_action_mcr@5": 12.439274860511224
+  },
+  "best_direct": {
+    "kind": "mixture",
+    "lambda": 0.0,
+    "tau": 0.5,
+    "tune_action_mcr@5": 11.758118414651092
+  },
+  "context_recognition_val": {
+    "top1": 14.914862308177423,
+    "top5": 36.32541517763296
+  },
+  "results": {
+    "direct": {
+      "verb": {
+        "overall": 22.541392071514245,
+        "unseen": 26.007956220902383,
+        "tail": 16.350863477330176,
+        "top5": 65.07033512618949
+      },
+      "noun": {
+        "overall": 29.590330717299285,
+        "unseen": 24.12826294276872,
+        "tail": 24.12622944361442,
+        "top5": 44.24906909391808
+      },
+      "action": {
+        "overall": 10.619306039760845,
+        "unseen": 10.613432097113606,
+        "tail": 9.384700025133485,
+        "top5": 20.81092263136119
+      }
+    },
+    "factorised_only": {
+      "verb": {
+        "overall": 19.101325816180974,
+        "unseen": 27.06742610267342,
+        "tail": 12.284629987386534,
+        "top5": 67.57343814646256
+      },
+      "noun": {
+        "overall": 24.738331648223188,
+        "unseen": 24.403220466344518,
+        "tail": 17.275440178790543,
+        "top5": 43.60777823748448
+      },
+      "action": {
+        "overall": 8.108852230586756,
+        "unseen": 9.401740112081374,
+        "tail": 5.970462223235838,
+        "top5": 21.069507654116673
+      }
+    },
+    "oracle_context_markov": {
+      "verb": {
+        "overall": 17.137461937760097,
+        "unseen": 26.332398635355318,
+        "tail": 8.754873019624068,
+        "top5": 72.56930078609847
+      },
+      "noun": {
+        "overall": 30.42697374281887,
+        "unseen": 31.222527946674706,
+        "tail": 23.54177059407822,
+        "top5": 50.734381464625564
+      },
+      "action": {
+        "overall": 13.8857942648697,
+        "unseen": 14.511362102067713,
+        "tail": 10.515946240599751,
+        "top5": 33.88498138187836
+      }
+    },
+    "fused_best": {
+      "verb": {
+        "overall": 21.7181714174982,
+        "unseen": 26.84090120694976,
+        "tail": 14.869701694160392,
+        "top5": 68.42159702110054
+      },
+      "noun": {
+        "overall": 29.680400742986468,
+        "unseen": 24.63043586099925,
+        "tail": 23.607273772443914,
+        "top5": 45.94538684319404
+      },
+      "action": {
+        "overall": 10.85379016855638,
+        "unseen": 11.649204825458048,
+        "tail": 9.125395898916427,
+        "top5": 23.14853123707075
+      }
+    }
+  },
+  "grid": [
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.813792276148655
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.18253364307431
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.758118414651092
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 10.995043061306902
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.183889502263721
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.327884763586394
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.73811216251978
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.181888250989523
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.719853730071302
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.16665863110282
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.231202764935738
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.1,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.322390242563761
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.58901026982239
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.336633294412795
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.906662688140958
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.390443281667961
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.310555937234707
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.2,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.399143015116251
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.475834985718965
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.201684744496447
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.104939616856539
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.449852700847071
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.389337529495608
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.3,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.42784093800256
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.331118652443582
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.29596070849286
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.195590430548457
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.56717842536232
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.637566369814158
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.4,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.297496933678747
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.39024968834829
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.166291297290046
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.226969132091574
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.4482735236772
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.686397095394842
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.5,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.289770227529576
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.194741468414962
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.126767807834907
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.933227643536394
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.356531655860918
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.494936872746788
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.6,
+      "tau": 1.25,
+      "tune_action_mcr@5": 6.906620299541744
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.0,
+      "tune_action_mcr@5": 8.694538351741695
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.25,
+      "tune_action_mcr@5": 10.53752104499313
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.815244951958277
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 0.75,
+      "tune_action_mcr@5": 10.989271416643852
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 1.0,
+      "tune_action_mcr@5": 8.102708732652737
+    },
+    {
+      "kind": "mixture",
+      "lambda": 0.8,
+      "tau": 1.25,
+      "tune_action_mcr@5": 5.5061533507467235
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 7.001246019364311
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 9.072845181789427
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 9.642268397590609
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 8.13263432339022
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 5.414012216682705
+    },
+    {
+      "kind": "mixture",
+      "lambda": 1.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 3.7644451357031317
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.813792276148655
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.18253364307431
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.758118414651092
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 10.995043061306902
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.183889502263721
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.327884763586394
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.667735995616985
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.12746154601482
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.02566966370176
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.37361060615117
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.514023623153458
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.1,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.4030321125384715
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.612914280061442
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.25,
+      "tune_action_mcr@5": 11.199783735026763
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.420607680012536
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.554232333084498
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 1.0,
+      "tune_action_mcr@5": 10.058540747041999
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.2,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.232208285072493
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.0,
+      "tune_action_mcr@5": 9.292589231993874
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.25,
+      "tune_action_mcr@5": 10.994060314607193
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.439274860511224
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.79287747430958
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 1.0,
+      "tune_action_mcr@5": 10.05764903745087
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.3,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.224999454459871
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.0,
+      "tune_action_mcr@5": 8.793642329660942
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.25,
+      "tune_action_mcr@5": 10.736533756659774
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.5,
+      "tune_action_mcr@5": 12.133693943198908
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.787801292424732
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 1.0,
+      "tune_action_mcr@5": 10.242822548965735
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.4,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.373264595459481
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.0,
+      "tune_action_mcr@5": 8.711638301053714
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.25,
+      "tune_action_mcr@5": 10.388711427722521
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.84886551727314
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 0.75,
+      "tune_action_mcr@5": 12.006648065792474
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 1.0,
+      "tune_action_mcr@5": 10.327265599141775
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.5,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.260057948962071
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.0,
+      "tune_action_mcr@5": 8.450759742074517
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.25,
+      "tune_action_mcr@5": 10.24190004491967
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.5,
+      "tune_action_mcr@5": 11.713558977789317
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 0.75,
+      "tune_action_mcr@5": 11.866614349292231
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 1.0,
+      "tune_action_mcr@5": 9.751355261492915
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.6,
+      "tau": 1.25,
+      "tune_action_mcr@5": 7.2500440465610385
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.0,
+      "tune_action_mcr@5": 7.780575756212482
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.25,
+      "tune_action_mcr@5": 9.66978770928246
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.5,
+      "tune_action_mcr@5": 10.852101761492893
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 0.75,
+      "tune_action_mcr@5": 10.72145650846043
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 1.0,
+      "tune_action_mcr@5": 8.212089515116531
+    },
+    {
+      "kind": "poe",
+      "lambda": 0.8,
+      "tau": 1.25,
+      "tune_action_mcr@5": 5.718976500648269
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.0,
+      "tune_action_mcr@5": 7.001246019364311
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.25,
+      "tune_action_mcr@5": 9.072845181789427
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.5,
+      "tune_action_mcr@5": 9.642268397590609
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 0.75,
+      "tune_action_mcr@5": 8.13263432339022
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 1.0,
+      "tune_action_mcr@5": 5.414012216682705
+    },
+    {
+      "kind": "poe",
+      "lambda": 1.0,
+      "tau": 1.25,
+      "tune_action_mcr@5": 3.7644451357031317
+    }
+  ]
+}

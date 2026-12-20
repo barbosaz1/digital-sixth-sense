@@ -1,0 +1,166 @@
+{
+  "tau_a": 1.0,
+  "seed": 0,
+  "n_actions": 3806,
+  "stats": {
+    "train_segments": 67217,
+    "val_segments": 9668,
+    "train_videos": 495,
+    "val_videos": 138,
+    "train_participants": 32,
+    "train_unique_actions": 3568,
+    "val_actions_never_seen_in_train_pct": 3.847745138601572,
+    "train_overlap_pct": 28.498742877545858,
+    "inter_start_gap_s": {
+      "p10": 0.6999999999999886,
+      "median": 2.1100000000000136,
+      "p90": 8.390000000000091,
+      "p99": 29.043699999999863
+    },
+    "val_without_previous_action_pct": 1.5928837401737692,
+    "val_prev_age_median_s": 2.1299999999999955,
+    "top10_train_actions_share_pct": 15.777258729190532
+  },
+  "markov_tuning": {
+    "best": {
+      "smoothing": "laplace",
+      "alpha": 0.01,
+      "tune_action_mcr@5": 13.55981383301616,
+      "tune_nll": 6.0670976638793945
+    },
+    "grid": [
+      {
+        "smoothing": "laplace",
+        "alpha": 0.001,
+        "tune_action_mcr@5": 13.55981383301616,
+        "tune_nll": 6.465604782104492
+      },
+      {
+        "smoothing": "laplace",
+        "alpha": 0.01,
+        "tune_action_mcr@5": 13.55981383301616,
+        "tune_nll": 6.0670976638793945
+      },
+      {
+        "smoothing": "laplace",
+        "alpha": 0.1,
+        "tune_action_mcr@5": 13.55981383301616,
+        "tune_nll": 6.310814380645752
+      },
+      {
+        "smoothing": "laplace",
+        "alpha": 1.0,
+        "tune_action_mcr@5": 13.55981383301616,
+        "tune_nll": 7.1084303855896
+      },
+      {
+        "smoothing": "prior",
+        "alpha": 0.3,
+        "tune_action_mcr@5": 12.898313280857,
+        "tune_nll": 7.144145488739014
+      },
+      {
+        "smoothing": "prior",
+        "alpha": 1,
+        "tune_action_mcr@5": 12.898313280857,
+        "tune_nll": 6.716161727905273
+      },
+      {
+        "smoothing": "prior",
+        "alpha": 3,
+        "tune_action_mcr@5": 12.898313280857,
+        "tune_nll": 6.3664164543151855
+      },
+      {
+        "smoothing": "prior",
+        "alpha": 10,
+        "tune_action_mcr@5": 12.898313280857,
+        "tune_nll": 6.0642805099487305
+      },
+      {
+        "smoothing": "prior",
+        "alpha": 30,
+        "tune_action_mcr@5": 12.898313280857,
+        "tune_nll": 5.898820400238037
+      },
+      {
+        "smoothing": "prior",
+        "alpha": 100,
+        "tune_action_mcr@5": 10.466949660642602,
+        "tune_nll": 5.864993572235107
+      }
+    ]
+  },
+  "results": {
+    "prior": {
+      "overall": {
+        "verb_mcr@5": 6.41025641025641,
+        "verb_top5": 63.208522962350024,
+        "noun_mcr@5": 2.3696682464454977,
+        "noun_top5": 18.81464625568887,
+        "action_mcr@5": 0.3698224852071006,
+        "action_top5": 8.9056681836988
+      },
+      "unseen": {
+        "verb_mcr@5": 15.625,
+        "verb_top5": 64.97652582159624,
+        "noun_mcr@5": 6.25,
+        "noun_top5": 22.816901408450704,
+        "action_mcr@5": 1.7301038062283738,
+        "action_top5": 11.830985915492958
+      },
+      "tail": {
+        "verb_mcr@5": 0.0,
+        "noun_mcr@5": 0.0,
+        "action_mcr@5": 0.0
+      }
+    },
+    "markov": {
+      "overall": {
+        "verb_mcr@5": 17.582653353015704,
+        "verb_top5": 72.56930078609847,
+        "noun_mcr@5": 30.774498267932017,
+        "noun_top5": 50.879189077368636,
+        "action_mcr@5": 14.028736246892748,
+        "action_top5": 33.9056681836988
+      },
+      "unseen": {
+        "verb_mcr@5": 26.159034610269906,
+        "verb_top5": 71.54929577464789,
+        "noun_mcr@5": 30.725799765435653,
+        "noun_top5": 45.352112676056336,
+        "action_mcr@5": 15.310252466163018,
+        "action_top5": 27.981220657276996
+      },
+      "tail": {
+        "verb_mcr@5": 9.197335248293674,
+        "noun_mcr@5": 23.93231086621867,
+        "action_mcr@5": 10.59475921705011
+      }
+    },
+    "markov_shuffled_context": {
+      "overall": {
+        "verb_mcr@5": 6.3493820971548764,
+        "verb_top5": 54.99586263963592,
+        "noun_mcr@5": 2.490917466123602,
+        "noun_top5": 11.708729830368226,
+        "action_mcr@5": 0.3669398860567673,
+        "action_top5": 4.116673562267273
+      },
+      "unseen": {
+        "verb_mcr@5": 14.937422081076186,
+        "verb_top5": 56.8075117370892,
+        "noun_mcr@5": 5.295624575908192,
+        "noun_top5": 11.924882629107982,
+        "action_mcr@5": 1.1412892104537082,
+        "action_top5": 4.694835680751173
+      },
+      "tail": {
+        "verb_mcr@5": 0.7315400162000772,
+        "noun_mcr@5": 0.33491951441001533,
+        "action_mcr@5": 0.1057335430943212
+      }
+    }
+  },
+  "runtime_s": 30.4
+}

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Sixth Sense · demo</title>
+<style>
+  :root {
+    --bg: #0f1a2b; --surface: #16243c; --raised: #1a2a45; --line: #243a5c;
+    --text: #e8f4fb; --muted: #6f86a3; --sky: #89d0ef; --accent: #3f8fc8; --blue: #4a9ad0;
+    --red: #e5735e; --green: #8fc47a; --yellow: #f0c97a; --lilac: #c79ad8; --sel: #23466b;
+    --radius: 10px; --gap: 16px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
+  body { padding: 20px 24px 28px; max-width: 1480px; margin: 0 auto; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; border-radius: 6px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* header */
+  .top { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .top h1 { font-size: 20px; margin: 0; letter-spacing: .2px; }
+  .top h1 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sky);
+                 box-shadow: 0 0 0 4px rgba(137,208,239,.15); margin-right: 10px; vertical-align: 2px; }
+  .top .sub { color: var(--muted); margin: 0; flex: 1; min-width: 240px; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; user-select: none; }
+  .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+  /* layout */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--gap); }
+  .timeline-wrap { grid-column: 1 / -1; }
+  @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } body { padding: 16px; } }
+
+  /* video */
+  .videobox { position: relative; background: #000; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; }
+  video { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .badge { position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px;
+           background: rgba(15,26,43,.78); color: var(--sky); border: 1px solid rgba(137,208,239,.35); }
+  .badge .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 6px; vertical-align: 1px; }
+  .warm { position: absolute; inset: auto 12px 12px 12px; padding: 8px 12px; border-radius: 8px; font-size: 13px;
+          background: rgba(15,26,43,.85); color: var(--yellow); }
+  .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+  .btn { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .btn:hover { background: var(--raised); }
+  .btn[aria-pressed="true"] { background: var(--sel); border-color: var(--accent); }
+  .play { min-width: 76px; }
+  .seg { display: inline-flex; gap: 4px; }
+  .time { font-family: var(--mono); color: var(--muted); }
+  .keys { color: var(--muted); font-size: 12px; margin-left: auto; }
+  kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+
+  /* panel */
+  .panel { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .card > header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .9px; margin: 0; color: var(--sky); font-weight: 600; }
+  .hint { color: var(--muted); font-size: 12px; text-align: right; }
+
+  ol.top5 { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .top5 li { display: grid; grid-template-columns: 18px minmax(0,1fr) 46px; gap: 8px; align-items: center; }
+  .top5 .rank { color: var(--muted); font-size: 12px; text-align: right; }
+  .top5 .name { position: relative; padding: 4px 8px; border-radius: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .top5 .name > span { position: relative; z-index: 1; }
+  .top5 .bar { position: absolute; inset: 0 auto 0 0; background: var(--sel); border-radius: 6px; }
+  .top5 li.hit .name { box-shadow: inset 0 0 0 1px var(--green); }
+  .top5 li.hit .name::after { content: "✓"; position: absolute; right: 8px; top: 4px; color: var(--green); z-index: 1; }
+  .top5 .pct { text-align: right; color: var(--muted); font-size: 12px; }
+  .truth { margin: 10px 0 0; font-size: 13px; color: var(--muted); min-height: 19px; }
+  .truth b { color: var(--yellow); font-weight: 600; }
+  .truth .miss { color: var(--red); }
+
+  .imm { display: flex; align-items: center; gap: 14px; }
+  .big { font-size: 34px; font-weight: 650; line-height: 1; min-width: 92px; color: var(--text); }
+  .imm .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .meter { height: 8px; border-radius: 999px; background: var(--raised); overflow: hidden; width: 100%; }
+  .meter span { display: block; height: 100%; width: 0; background: var(--sky); border-radius: 999px; }
+  .imm > div:last-child { flex: 1; }
+  .axis { position: relative; height: 30px; margin: 16px 0 4px; }
+  .axis .track { position: absolute; left: 0; right: 0; top: 11px; height: 8px; border-radius: 999px; background: var(--raised); }
+  .axis .range { position: absolute; top: 11px; height: 8px; border-radius: 999px; background: var(--accent); }
+  .axis .range.open { background: linear-gradient(90deg, var(--accent) 70%, rgba(63,143,200,0)); border-radius: 999px 0 0 999px; }
+  .axis .med { position: absolute; top: 6px; width: 2px; height: 18px; background: var(--text); border-radius: 1px; }
+  .axis .gt { position: absolute; top: 2px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent;
+              border-top: 8px solid var(--yellow); transform: translateX(-6px); }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  .itext { margin: 8px 0 0; font-size: 13px; }
+
+  .setrow { margin-bottom: 10px; }
+  .setlabel { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .setlabel b { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--raised); border: 1px solid var(--line); white-space: nowrap; }
+  .chip.top { border-color: var(--accent); }
+  .chip.hit { border-color: var(--green); color: var(--green); }
+  .chip.more { color: var(--muted); background: transparent; }
+  .loop { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+  .loop b { color: var(--text); font-weight: 600; }
+
+  /* timeline */
+  .timeline-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 10px; position: relative; }
+  .timeline-wrap h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .9px; margin: 0 0 8px; color: var(--sky); font-weight: 600; }
+  .tlhead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tlhead h2 { margin: 0 !important; }
+  .tlhead .hint { margin-left: auto; }
+  .btn.small { padding: 2px 10px; font-size: 12px; }
+  canvas { width: 100%; display: block; cursor: pointer; touch-action: none; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .tip { position: absolute; pointer-events: none; background: var(--raised); border: 1px solid var(--line); border-radius: 8px;
+         padding: 6px 10px; font-size: 12px; max-width: 320px; z-index: 5; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+
+  .facts { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+  .fact .v { font-size: 20px; font-weight: 650; }
+  .fact .k { font-size: 12px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  .err { color: var(--red); padding: 20px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><span class="dot" aria-hidden="true"></span>Digital Sixth Sense</h1>
+  <p class="sub" id="sub">Anticipating the next action in egocentric video · loading…</p>
+  <label class="toggle"><input type="checkbox" id="truth" checked> Show ground truth <kbd>t</kbd></label>
+</header>
+
+<main class="layout">
+  <section aria-label="Video">
+    <div class="videobox">
+      <video id="video" src="media/P08_14_540p.mp4" playsinline preload="auto"></video>
+      <div class="badge"><span class="live" aria-hidden="true"></span>model sees only the last 3.5 s</div>
+      <div class="warm" id="warm" hidden>Warming up: the model needs 3.5 s of history before its first prediction.</div>
+    </div>
+    <div class="controls">
+      <button class="btn play" id="play" aria-label="Play">▶ Play</button>
+      <span class="time num" id="time">0:00.0</span>
+      <span class="seg" role="group" aria-label="Playback speed">
+        <button class="btn" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button class="btn" data-rate="1" aria-pressed="true">1×</button>
+        <button class="btn" data-rate="2" aria-pressed="false">2×</button>
+      </span>
+      <span class="keys"><kbd>space</kbd> play · <kbd>h</kbd>/<kbd>l</kbd> ±0.25 s · <kbd>j</kbd>/<kbd>k</kbd> previous/next action · <kbd>[</kbd>/<kbd>]</kbd> speed</span>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Predictions at this instant">
+    <section class="card">
+      <header><h2>Next action</h2><span class="hint">top 5 · any time ahead</span></header>
+      <ol class="top5" id="top5"></ol>
+      <p class="truth" id="nextTruth"></p>
+    </section>
+    <section class="card">
+      <header><h2>When</h2><span class="hint">time to the next action start</span></header>
+      <div class="imm">
+        <div class="big num" id="p1">–</div>
+        <div><div class="label">chance an action starts within 1 s</div><div class="meter"><span id="p1bar"></span></div></div>
+      </div>
+      <div class="axis" id="axis"><div class="track"></div><div class="range" id="range"></div><div class="med" id="med"></div><div class="gt" id="gt" hidden></div></div>
+      <div class="ticks"><span>0 s</span><span>2</span><span>4</span><span>6</span><span>8 s</span></div>
+      <p class="itext" id="itext"></p>
+    </section>
+    <section class="card">
+      <header><h2>Prediction sets · 90 %</h2><span class="hint">contain the true next one 9 times in 10</span></header>
+      <div class="setrow"><div class="setlabel">verb <b class="num" id="vsz"></b></div><div class="chips" id="vchips"></div></div>
+      <div class="setrow"><div class="setlabel">noun <b class="num" id="nsz"></b></div><div class="chips" id="nchips"></div></div>
+      <p class="loop" id="loop"></p>
+    </section>
+  </aside>
+
+  <section class="timeline-wrap" aria-label="Timeline">
+    <div class="tlhead"><h2>Timeline</h2><span class="seg" role="group" aria-label="Timeline view"><button class="btn small" data-view="window" aria-pressed="true">30 s window</button><button class="btn small" data-view="whole" aria-pressed="false">whole video</button></span><span class="hint">click or drag to seek · <kbd>z</kbd> switch view</span></div>
+    <canvas id="tl" aria-label="Timeline: click or drag to seek"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--sky)"></i>P(start within 1 s)</span>
+      <span><i style="background:var(--yellow)"></i>real action starts</span>
+      <span><i style="background:var(--sel);outline:1px solid var(--blue)"></i>real actions</span>
+      <span><i style="background:var(--green)"></i><i style="background:var(--red)"></i>official top-5, 1 s before: hit / miss</span>
+      <span><i style="background:var(--sky)"></i><i style="background:var(--lilac)"></i>ACI α verb / noun (target 0.10)</span>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+  </section>
+</main>
+
+<section class="facts" id="facts" aria-label="Numbers for this video"></section>
+<p class="note" id="note"></p>
+
+<script>
+"use strict";
+const VIDEO_ID = new URLSearchParams(location.search).get("video") || "P08_14";
+const $ = (id) => document.getElementById(id);
+const video = $("video"), canvas = $("tl"), ctx = canvas.getContext("2d");
+const css = getComputedStyle(document.documentElement);
+const C = Object.fromEntries(["bg","surface","raised","line","text","muted","sky","accent","blue","red","green","yellow","lilac","sel"]
+  .map((k) => [k, css.getPropertyValue("--" + k).trim()]));
+let D = null, current = -2, showTruth = true, lanes = [], layout = null;
+
+const pretty = (s) => s.split(" ").map((w) => w.includes(":") ? w.split(":").reverse().join(" ") : w).join(" ");
+const fmtT = (t) => { const m = Math.floor(t / 60), s = t - 60 * m; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
+const pct = (p) => `${Math.round(p * 100)}%`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+fetch(`media/${VIDEO_ID}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init)
+  .catch((e) => { document.querySelector(".layout").innerHTML = `<p class="err">Could not load media/${esc(VIDEO_ID)}.json (${esc(e.message)}). Run scripts/export_demo.py and serve the demo folder over http.</p>`; });
+
+function init(data) {
+  D = data;
+  if (VIDEO_ID !== "P08_14") video.src = `media/${VIDEO_ID}_540p.mp4`;
+  $("sub").textContent = `EPIC-KITCHENS-100 validation video ${D.video} · participant ${D.participant} · never seen in training or tuning · model ${D.tag.replaceAll("_", " + ")}`;
+  // pack ground-truth segments into lanes (they overlap in EK-100)
+  const ends = [];
+  for (const s of [...D.segments].sort((a, b) => a.start - b.start)) {
+    let l = ends.findIndex((e) => e <= s.start);
+    if (l < 0) { l = ends.length; ends.push(0); }
+    ends[l] = s.stop; lanes.push({ ...s, lane: l });
+  }
+  layout = { nLanes: Math.max(1, ends.length) };
+  const S = D.summary;
+  const facts = [
+    [pct(S.protocol_top5_hit), `official protocol (1 s ahead): true action in the top 5, ${S.n_actions} actions`],
+    [S.imminence_auroc_1s.toFixed(2), "imminence AUROC at 1 s (0.5 = chance)"],
+    [`${pct(S.time_interval_coverage)}`, `"when" intervals that contain the truth (target ${pct(1 - D.alpha_time)})`],
+    [`${pct(S.verb_set_coverage)} · ${pct(S.noun_set_coverage)}`, `verb · noun sets that contain the truth (target ${pct(1 - D.alpha_what)})`],
+    [`${S.mean_verb_set.toFixed(0)} · ${S.mean_noun_set.toFixed(0)}`, `average set size, of ${D.verbs.length} verbs · ${D.nouns.length} nouns`],
+  ];
+  $("facts").innerHTML = facts.map(([v, k]) => `<div class="fact"><div class="v num">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join("");
+  $("note").textContent = `One video is a small sample: these numbers are noisy. Whole-validation results are in docs/RESULTS.md. ` +
+    `Sets are calibrated on held-out training videos and adapted online with adaptive conformal inference (γ = ${D.gamma} per confirmed action); ` +
+    `a prediction is only checked when the action it predicts actually starts.`;
+  resize();
+  video.addEventListener("loadedmetadata", () => { current = -2; tick(); });
+  requestAnimationFrame(loop);
+}
+
+/* ---------- panel ---------- */
+function stepIndex(t) { return Math.floor(t / D.step_s + 1e-6) - Math.round(D.steps[0].t / D.step_s); }
+function nextSegment(t) { return D.segments.filter((s) => s.start > t + 1e-6).sort((a, b) => a.start - b.start)[0]; }
+
+function render(i) {
+  const t = video.currentTime;
+  $("warm").hidden = i >= 0;
+  if (i < 0) { $("top5").innerHTML = ""; $("p1").textContent = "–"; $("p1bar").style.width = "0"; $("range").style.width = "0";
+    $("med").hidden = true; $("gt").hidden = true; $("itext").textContent = ""; $("vchips").innerHTML = ""; $("nchips").innerHTML = "";
+    $("vsz").textContent = ""; $("nsz").textContent = ""; $("loop").textContent = ""; $("nextTruth").textContent = ""; return; }
+  const s = D.steps[Math.min(i, D.steps.length - 1)];
+  const nx = nextSegment(s.t);
+  const truthAction = nx && nx.start - s.t <= 8 ? nx.action : null;
+
+  // top 5
+  const pmax = Math.max(0.35, s.top[0][1]);
+  $("top5").innerHTML = s.top.map(([a, p], r) => {
+    const hit = showTruth && truthAction === a ? " hit" : "";
+    return `<li class="${hit.trim()}"><span class="rank">${r + 1}</span><span class="name"><span class="bar" style="width:${(100 * p / pmax).toFixed(1)}%"></span><span>${esc(pretty(D.actions[a]))}</span></span><span class="pct num">${pct(p)}</span></li>`;
+  }).join("");
+  if (showTruth && nx) {
+    const dt = nx.start - s.t, inTop = s.top.some(([a]) => a === nx.action);
+    $("nextTruth").innerHTML = `Actually next: <b>${esc(nx.narration)}</b> in ${dt.toFixed(1)} s` +
+      (dt > 8 ? " (beyond the 8 s horizon)" : inTop ? "" : ` <span class="miss">· not in the top 5</span>`);
+  } else $("nextTruth").textContent = showTruth ? "No further actions in this video." : "";
+
+  // when
+  $("p1").textContent = pct(s.p1); $("p1bar").style.width = pct(s.p1);
+  const x = (v) => `${(100 * Math.min(v, 8) / 8).toFixed(2)}%`;
+  const r = $("range"); r.style.left = x(s.lo); r.style.width = `calc(${x(s.hi ?? 8)} - ${x(s.lo)})`;
+  r.classList.toggle("open", s.hi === null);
+  const m = $("med"); m.hidden = false; m.style.left = `calc(${x(s.med)} - 1px)`;
+  const g = $("gt");
+  if (showTruth && nx) { g.hidden = false; g.style.left = x(nx.start - s.t); } else g.hidden = true;
+  $("itext").innerHTML = s.hi === null
+    ? `From <b class="num">${s.lo.toFixed(1)} s</b>, possibly more than 8 s <span class="hint">(80% interval, open end)</span>`
+    : `Between <b class="num">${s.lo.toFixed(1)} s</b> and <b class="num">${s.hi.toFixed(1)} s</b> <span class="hint">(80% interval · median ${s.med.toFixed(1)} s)</span>`;
+
+  // sets
+  const tv = truthAction !== null ? D.segments.find((q) => q.action === truthAction).verb : null;
+  const tn = truthAction !== null ? D.segments.find((q) => q.action === truthAction).noun : null;
+  chips("vchips", s.vs, D.verbs, tv, 12); chips("nchips", s.ns, D.nouns, tn, 14);
+  $("vsz").textContent = `${s.vs.length} of ${D.verbs.length}`; $("nsz").textContent = `${s.ns.length} of ${D.nouns.length}`;
+  const cov = (c) => c[1] ? `${c[0]}/${c[1]} (${pct(c[0] / c[1])})` : "none yet";
+  $("loop").innerHTML = `Validation loop · α verb <b class="num">${s.av.toFixed(3)}</b> · α noun <b class="num">${s.an.toFixed(3)}</b><br>` +
+    `confirmed so far: verbs ${cov(s.cv)} · nouns ${cov(s.cn)}`;
+}
+
+function chips(id, ids, names, truth, maxShow) {
+  const shown = ids.slice(0, maxShow);
+  let html = shown.map((k, j) => `<span class="chip${showTruth && k === truth ? " hit" : j < 3 ? " top" : ""}">${esc(pretty(names[k]))}</span>`).join("");
+  if (ids.length > maxShow) {
+    const hidden = ids.slice(maxShow), hit = showTruth && hidden.includes(truth);
+    html += `<span class="chip more">+${hidden.length} more${hit ? ` (incl. ${esc(pretty(names[truth]))} ✓)` : ""}</span>`;
+  }
+  if (showTruth && truth !== null && !ids.includes(truth)) html += `<span class="chip" style="border-color:var(--red);color:var(--red)">${esc(pretty(names[truth]))} · outside the set</span>`;
+  $(id).innerHTML = html || `<span class="chip more">empty</span>`;
+}
+
+/* ---------- timeline ---------- */
+// Two views: a 30 s window that follows the playhead (readable) and the whole video (overview).
+const TL = { pad: 8, imm: 64, gap: 10, lane: 15, mark: 16, alpha: 44, axis: 18, win: 30 };
+let viewMode = "window", frozenView = null;
+function resize() {
+  if (!D) return;
+  const w = canvas.clientWidth, dpr = window.devicePixelRatio || 1;
+  const h = TL.imm + TL.gap + layout.nLanes * TL.lane + TL.gap + TL.mark + TL.gap + TL.alpha + TL.axis;
+  canvas.style.height = h + "px"; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+  Object.assign(layout, { w, h, dpr });
+  draw();
+}
+const dur = () => (video.duration && isFinite(video.duration) ? video.duration : D.duration);
+function currentView() {
+  if (frozenView) return frozenView;
+  if (viewMode === "whole") return { t0: 0, t1: dur() };
+  const t0 = Math.max(0, Math.min(dur() - TL.win, video.currentTime - TL.win / 3));
+  return { t0, t1: t0 + TL.win };
+}
+let V = { t0: 0, t1: 1 };
+const X = (t) => TL.pad + (layout.w - 2 * TL.pad) * (t - V.t0) / (V.t1 - V.t0);
+const T = (px) => V.t0 + (px - TL.pad) / (layout.w - 2 * TL.pad) * (V.t1 - V.t0);
+
+function draw() {
+  if (!D || !layout || !layout.w) return;
+  V = currentView();
+  const c = ctx, W = layout.w, font = css.getPropertyValue("--font"), mono = css.getPropertyValue("--mono");
+  c.setTransform(layout.dpr, 0, 0, layout.dpr, 0, 0);
+  c.clearRect(0, 0, W, layout.h);
+  c.save(); c.beginPath(); c.rect(TL.pad, 0, W - 2 * TL.pad, layout.h); c.clip();
+  const inView = (a, b) => b >= V.t0 - 1 && a <= V.t1 + 1;
+  const steps = D.steps.filter((s) => inView(s.t, s.t));
+  let y = 0;
+  // imminence area
+  c.fillStyle = C.raised; c.fillRect(TL.pad, y, W - 2 * TL.pad, TL.imm);
+  if (steps.length) {
+    c.beginPath(); c.moveTo(X(steps[0].t), y + TL.imm);
+    for (const s of steps) c.lineTo(X(s.t), y + TL.imm * (1 - s.p1));
+    c.lineTo(X(steps.at(-1).t), y + TL.imm); c.closePath();
+    c.fillStyle = "rgba(137,208,239,.30)"; c.fill();
+    c.beginPath(); steps.forEach((s, j) => (j ? c.lineTo : c.moveTo).call(c, X(s.t), y + TL.imm * (1 - s.p1)));
+    c.strokeStyle = C.sky; c.lineWidth = 1.4; c.stroke();
+  }
+  c.strokeStyle = C.yellow; c.lineWidth = 1; c.globalAlpha = .8;
+  for (const s of D.segments) if (inView(s.start, s.start)) { c.beginPath(); c.moveTo(Math.round(X(s.start)) + .5, y); c.lineTo(Math.round(X(s.start)) + .5, y + TL.imm); c.stroke(); }
+  c.globalAlpha = 1;
+  c.fillStyle = C.muted; c.font = `11px ${font}`; c.fillText("P(start ≤ 1 s)", TL.pad + 6, y + 13);
+  y += TL.imm + TL.gap;
+  // ground-truth lanes
+  layout.laneY = y;
+  c.font = `11px ${font}`;
+  for (const s of lanes) {
+    if (!inView(s.start, s.stop)) continue;
+    const x0 = X(s.start), x1 = Math.max(X(s.stop), x0 + 2), yy = y + s.lane * TL.lane;
+    c.fillStyle = C.sel; c.fillRect(x0, yy + 1, x1 - x0, TL.lane - 3);
+    c.fillStyle = C.blue; c.fillRect(x0, yy + 1, 2, TL.lane - 3);
+    if (x1 - x0 > 34) { c.save(); c.beginPath(); c.rect(x0, yy, x1 - x0 - 3, TL.lane); c.clip();
+      c.fillStyle = C.text; c.fillText(s.narration, x0 + 5, yy + TL.lane - 4); c.restore(); }
+  }
+  y += layout.nLanes * TL.lane + TL.gap;
+  // official protocol marks (1 s before each start)
+  layout.markY = y;
+  for (const m of D.marks) {
+    if (!inView(m.t, m.t)) continue;
+    c.beginPath(); c.arc(X(Math.max(0, m.t)), y + TL.mark / 2, viewMode === "window" ? 5 : 4, 0, 2 * Math.PI);
+    c.fillStyle = m.hit ? C.green : C.red; c.fill();
+  }
+  y += TL.mark + TL.gap;
+  // ACI alpha
+  const A = (a) => y + TL.alpha * (1 - Math.max(0, Math.min(0.25, a)) / 0.25);
+  c.fillStyle = C.raised; c.fillRect(TL.pad, y, W - 2 * TL.pad, TL.alpha);
+  c.setLineDash([4, 4]); c.strokeStyle = C.muted; c.lineWidth = 1; c.beginPath(); c.moveTo(TL.pad, A(D.alpha_what)); c.lineTo(W - TL.pad, A(D.alpha_what)); c.stroke(); c.setLineDash([]);
+  for (const [key, col] of [["av", C.sky], ["an", C.lilac]]) {
+    c.beginPath(); steps.forEach((s, j) => (j ? c.lineTo : c.moveTo).call(c, X(s.t), A(s[key])));
+    c.strokeStyle = col; c.lineWidth = 1.5; c.stroke();
+  }
+  c.fillStyle = C.muted; c.fillText("ACI α", TL.pad + 6, y + 12);
+  y += TL.alpha;
+  // axis
+  c.font = `11px ${mono}`;
+  const every = viewMode === "window" ? 5 : 15;
+  for (let t = Math.ceil(V.t0 / every) * every; t <= V.t1; t += every) {
+    const x = X(t); c.fillStyle = C.muted; c.fillRect(x, y + 2, 1, 4); c.fillText(fmtT(t).replace(/\.0$/, ""), x + 3, y + 15);
+  }
+  // the future is dimmed; playhead
+  const px = X(video.currentTime);
+  c.fillStyle = "rgba(15,26,43,.5)"; c.fillRect(px, 0, W - TL.pad - px, layout.h - TL.axis);
+  c.fillStyle = C.text; c.fillRect(px - 1, 0, 2, layout.h - TL.axis + 4);
+  c.restore();
+}
+
+function seekFromEvent(e) {
+  const r = canvas.getBoundingClientRect();
+  video.currentTime = Math.max(0, Math.min(dur() - 0.05, T(e.clientX - r.left)));
+}
+let dragging = false;
+canvas.addEventListener("pointerdown", (e) => { dragging = true; frozenView = currentView(); canvas.setPointerCapture(e.pointerId); seekFromEvent(e); });
+canvas.addEventListener("pointermove", (e) => { if (dragging) seekFromEvent(e); hover(e); });
+const endDrag = () => { dragging = false; frozenView = null; };
+canvas.addEventListener("pointerup", endDrag);
+canvas.addEventListener("pointercancel", endDrag);
+canvas.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+function setView(mode) {
+  viewMode = mode;
+  document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === mode)));
+  draw();
+}
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+
+function hover(e) {
+  if (!D) return;
+  const r = canvas.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const t = T(px);
+  let html = null;
+  if (py >= layout.laneY && py < layout.markY - TL.gap) {
+    const lane = Math.floor((py - layout.laneY) / TL.lane);
+    const s = lanes.find((q) => q.lane === lane && q.start <= t && q.stop >= t);
+    if (s) html = `<b>${esc(s.narration)}</b><br>${fmtT(s.start)} – ${fmtT(s.stop)} · class “${esc(pretty(D.verbs[s.verb] + " " + D.nouns[s.noun]))}”`;
+  } else if (py >= layout.markY && py < layout.markY + TL.mark) {
+    const m = D.marks.reduce((b, q) => Math.abs(Math.max(0, q.t) - t) < Math.abs(Math.max(0, b.t) - t) ? q : b);
+    if (Math.abs(X(Math.max(0, m.t)) - px) < 8) {
+      const seg = D.segments.find((q) => Math.abs(q.start - m.start) < 1e-6);
+      html = `1 s before <b>${esc(seg ? seg.narration : pretty(D.actions[m.action]))}</b> · ${m.hit ? '<span style="color:var(--green)">hit</span>' : '<span style="color:var(--red)">miss</span>'}<br>` +
+        `official top 5: ${m.top5.map((a) => esc(pretty(D.actions[a]))).join(", ")}`;
+    }
+  }
+  const tip = $("tip");
+  if (!html) { tip.hidden = true; return; }
+  tip.innerHTML = html; tip.hidden = false;
+  const wrap = canvas.parentElement.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(e.clientX - wrap.left + 12, wrap.width - 330))}px`;
+  tip.style.top = `${e.clientY - wrap.top + 14}px`;
+}
+
+/* ---------- playback ---------- */
+function tick() {
+  if (!D) return;
+  const i = stepIndex(video.currentTime);
+  if (i !== current) { current = i; render(i); }
+  $("time").textContent = `${fmtT(video.currentTime)} / ${fmtT(dur())}`;
+  draw();
+}
+function loop() { tick(); requestAnimationFrame(loop); }
+const setRate = (r) => { video.playbackRate = r; document.querySelectorAll("[data-rate]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.rate === r))); };
+const toggle = () => (video.paused ? video.play() : video.pause());
+video.addEventListener("play", () => { $("play").textContent = "❚❚ Pause"; $("play").setAttribute("aria-label", "Pause"); });
+video.addEventListener("pause", () => { $("play").textContent = "▶ Play"; $("play").setAttribute("aria-label", "Play"); });
+$("play").addEventListener("click", toggle);
+video.addEventListener("click", toggle);
+document.querySelectorAll("[data-rate]").forEach((b) => b.addEventListener("click", () => setRate(+b.dataset.rate)));
+$("truth").addEventListener("change", (e) => { showTruth = e.target.checked; current = -2; tick(); });
+window.addEventListener("resize", resize);
+document.addEventListener("keydown", (e) => {
+  if (!D || e.target.matches("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = video.currentTime, rates = [0.5, 1, 2];
+  const starts = D.segments.map((s) => s.start).sort((a, b) => a - b);
+  switch (e.key) {
+    case " ": e.preventDefault(); toggle(); break;
+    case "h": video.pause(); video.currentTime = Math.max(0, t - 0.25); break;
+    case "l": video.pause(); video.currentTime = Math.min(dur() - 0.05, t + 0.25); break;
+    // jump to 1.5 s before the previous / next action start, so its anticipation is visible
+    case "j": { const p = starts.filter((s) => s - 1.5 < t - 0.3).at(-1); if (p !== undefined) video.currentTime = Math.max(0, p - 1.5); break; }
+    case "k": { const n = starts.find((s) => s - 1.5 > t + 0.05); if (n !== undefined) video.currentTime = n - 1.5; break; }
+    case "[": setRate(rates[Math.max(0, rates.indexOf(video.playbackRate) - 1)] ?? 1); break;
+    case "]": setRate(rates[Math.min(2, rates.indexOf(video.playbackRate) + 1)] ?? 1); break;
+    case "t": $("truth").click(); break;
+    case "z": setView(viewMode === "window" ? "whole" : "window"); break;
+    default: return;
+  }
+});
+</script>
+</body>
+</html>

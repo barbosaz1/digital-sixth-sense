@@ -1,0 +1,173 @@
+{
+  "tag": "rgb_flow_obj",
+  "args": {
+    "modalities": [
+      "rgb",
+      "flow",
+      "obj"
+    ],
+    "epochs": 12,
+    "batch": 512,
+    "lr": 0.0005,
+    "seed": 0,
+    "splits": 20,
+    "tag": "rgb_flow_obj"
+  },
+  "best_epoch": 2,
+  "tune_time_nll": 2.807971715927124,
+  "n_samples": {
+    "train_sub": 237475,
+    "tune": 29944,
+    "val": 47117
+  },
+  "val_censored_pct": 28.01324362756542,
+  "results": {
+    "0.1": {
+      "marginal": {
+        "coverage": 0.9006933642441819,
+        "width": 7.491499999999999,
+        "coverage_censored": 1.0,
+        "width_imminent_lt1s": 7.491499999999999,
+        "width_far_gt4s": 7.491499999999999,
+        "mae_median_uncensored": 1.8219541246535813
+      },
+      "elapsed_oracle": {
+        "coverage": 0.9008000249564942,
+        "width": 7.447517924501762,
+        "coverage_censored": 1.0,
+        "width_imminent_lt1s": 7.491471717376712,
+        "width_far_gt4s": 7.415126940729462,
+        "mae_median_uncensored": 2.2433076832360417
+      },
+      "video_model": {
+        "coverage": 0.898742074572447,
+        "width": 6.974334979057312,
+        "coverage_censored": 0.9767877447269451,
+        "width_imminent_lt1s": 6.994610071182251,
+        "width_far_gt4s": 6.85229127407074,
+        "mae_median_uncensored": 2.05561945598241
+      },
+      "online": {
+        "static_coverage": 0.9037502387673239,
+        "static_width": 6.997295379638672,
+        "aci_coverage": 0.9002483180168517,
+        "aci_width": 6.926769368167866
+      }
+    },
+    "0.2": {
+      "marginal": {
+        "coverage": 0.7987462316397388,
+        "width": 6.951000000000005,
+        "coverage_censored": 1.0,
+        "width_imminent_lt1s": 6.951000000000005,
+        "width_far_gt4s": 6.951000000000003,
+        "mae_median_uncensored": 1.8219541246535813
+      },
+      "elapsed_oracle": {
+        "coverage": 0.7987031003298334,
+        "width": 6.866240435805276,
+        "coverage_censored": 1.0,
+        "width_imminent_lt1s": 6.955738004577062,
+        "width_far_gt4s": 6.790011639694188,
+        "mae_median_uncensored": 2.2433076832360417
+      },
+      "video_model": {
+        "coverage": 0.7951913513691659,
+        "width": 5.958656573295594,
+        "coverage_censored": 0.8921952248661386,
+        "width_imminent_lt1s": 5.792517423629761,
+        "width_far_gt4s": 5.907822918891907,
+        "mae_median_uncensored": 2.05561945598241
+      },
+      "online": {
+        "static_coverage": 0.802109641955133,
+        "static_width": 6.012644290924072,
+        "aci_coverage": 0.8006027548443237,
+        "aci_width": 5.908367177840223
+      }
+    }
+  },
+  "next_action_mcr@5_any_time": 9.352810054666469,
+  "imminence": {
+    "1.0": {
+      "positive_rate": 0.19347581552305962,
+      "auroc_video_model": 0.7276864835974213,
+      "auroc_elapsed_oracle": 0.6076758747682663,
+      "brier_video_model": 0.1400185525417328,
+      "brier_elapsed_oracle": 0.15408867066445064,
+      "brier_marginal": 0.1574777478155609
+    },
+    "2.0": {
+      "positive_rate": 0.3461383364815247,
+      "auroc_video_model": 0.737405583998805,
+      "auroc_elapsed_oracle": 0.621650504930591,
+      "brier_video_model": 0.1918686479330063,
+      "brier_elapsed_oracle": 0.21847552237386025,
+      "brier_marginal": 0.22855362501165735
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 6.342678782528031,
+      "tune_time_nll": 2.827745199203491
+    },
+    {
+      "epoch": 1,
+      "train_loss": 5.363738314986718,
+      "tune_time_nll": 2.8084068298339844
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.038773130478514,
+      "tune_time_nll": 2.807971715927124
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.876242637865191,
+      "tune_time_nll": 2.824511766433716
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.763883514468551,
+      "tune_time_nll": 2.8306901454925537
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.675564618412351,
+      "tune_time_nll": 2.8281147480010986
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.603078449003093,
+      "tune_time_nll": 2.851121187210083
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.542285633346183,
+      "tune_time_nll": 2.846550941467285
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.492034515381261,
+      "tune_time_nll": 2.8758368492126465
+    },
+    {
+      "epoch": 9,
+      "train_loss": 4.455976994863145,
+      "tune_time_nll": 2.8860690593719482
+    },
+    {
+      "epoch": 10,
+      "train_loss": 4.4324995853710405,
+      "tune_time_nll": 2.883617877960205
+    },
+    {
+      "epoch": 11,
+      "train_loss": 4.424707429144731,
+      "tune_time_nll": 2.886646032333374
+    }
+  ],
+  "runtime_min": 2.5,
+  "peak_gpu_mem_gb": 7.04
+}
