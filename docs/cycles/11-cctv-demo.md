@@ -21,10 +21,10 @@ for f in data/raw/ucf_crime/test_videos/*/*.mp4; do n=$(basename $f .mp4)
   - **recalibra os limiares para o ensemble**, um por período do horário
   - grava um JSON por vídeo (score, classes, anotação em segundos) e converte o vídeo para H.264
 - `scripts/detect_objects.py`: ganhou `--vocab`, `--out` e `--width`. A lista da demo está em
-  `configs/cctv_vocab.txt` (pessoa, mala, mochila, caixa registadora, prateleira, faca, pistola, …).
+  `configs/cctv_vocab.txt` (pessoa, mala, mochila, caixa registadora, prateleira, carro, …).
 - `demo/cctv.html`, com o mesmo desenho da demo da cozinha:
   - vídeo com moldura vermelha e "ALARM" quando o score passa o limiar
-  - caixas de objetos (pessoas a azul, armas a vermelho)
+  - caixas de objetos (pessoas a azul, o resto em azul mais claro)
   - cartões:
     - **Anomaly now:** score e limiar
     - **Store clock:** a hora muda o limiar
@@ -41,6 +41,11 @@ for f in data/raw/ucf_crime/test_videos/*/*.mp4; do n=$(basename $f .mp4)
   limiar. Na prática, viria do relógio da câmara.
 - **Sem som** nos vídeos convertidos (`-an`): não é usado e reduz o que fica guardado.
 - **Normais escolhidos ao acaso** (seed 0), não escolhidos a dedo para a demo ficar bonita.
+- **Sem armas no vocabulário.** A primeira versão tinha "knife" e "handgun", a vermelho. Vi três casos
+  a olho (Burglary037, Stealing058, Shoplifting005): os três eram falsos (um objeto escuro nas mãos,
+  uma mão na porta de um carro, telemóveis num expositor). Num sistema de segurança, desenhar uma "arma"
+  sobre uma pessoa inocente é pior do que não desenhar nada. Tirei as duas classes e corri a deteção
+  de novo. As caixas antigas ficaram em `.cache/bak/cctv_objects_v1/`.
 
 ## D. Números destes 50 vídeos (ensemble das 3 seeds)
 Limiares: aberto 0,544 (α 0,02) · a fechar 0,371 (α 0,05) · fechado 0,094 (α 0,20).

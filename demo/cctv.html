@@ -151,7 +151,7 @@
         <button class="btn" data-rate="4" aria-pressed="false">4×</button>
       </span>
       <label><span class="hint">Video </span><select id="pick" aria-label="Choose a video"></select></label>
-      <span class="keys" id="objLegend" hidden><i class="sw" style="border-color:var(--sky)"></i>person <i class="sw" style="border-color:rgba(137,208,239,.55)"></i>object <i class="sw" style="border-color:var(--red)"></i>weapon</span>
+      <span class="keys" id="objLegend" hidden><i class="sw" style="border-color:var(--sky)"></i>person <i class="sw" style="border-color:rgba(137,208,239,.55)"></i>object</span>
       <span class="keys"><kbd>space</kbd> play · <kbd>h</kbd>/<kbd>l</kbd> ±1 s · <kbd>a</kbd> next alarm · <kbd>,</kbd>/<kbd>.</kbd> hour · <kbd>n</kbd>/<kbd>p</kbd> video</span>
     </div>
   </section>
@@ -203,7 +203,6 @@ const C = Object.fromEntries(["bg","surface","raised","line","text","muted","sky
 const fmtT = (t) => { const m = Math.floor(t / 60), s = t - 60 * m; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
 const pct = (p) => `${Math.round(p * 100)}%`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const WEAPONS = new Set(["knife", "handgun"]);
 const CLS_NAME = { RoadAccidents: "Road accident", Shoplifting: "Shoplifting", Stealing: "Stealing", Burglary: "Burglary", Robbery: "Robbery" };
 
 let IDX = null, D = null, OBJ = null, hour = 10, showTruth = true, showObjects = true, current = -2, viewMode = "whole", frozenView = null;
@@ -389,12 +388,12 @@ function drawBoxes() {
   const ox = (r.width - vw) / 2, oy = (r.height - vh) / 2;
   bctx.font = `600 11px ${css.getPropertyValue("--font")}`; bctx.lineWidth = 2;
   for (const [x0, y0, x1, y1, l, sc] of OBJ.frames[i].b) {
-    const name = OBJ.labels[l], col = WEAPONS.has(name) ? C.red : name === "person" ? C.sky : "rgba(137,208,239,.55)";
+    const name = OBJ.labels[l], col = name === "person" ? C.sky : "rgba(137,208,239,.55)";
     const X0 = ox + x0 * vw, Y0 = oy + y0 * vh, W = (x1 - x0) * vw, H = (y1 - y0) * vh;
     bctx.strokeStyle = col; bctx.strokeRect(X0, Y0, W, H);
     const text = `${name} ${Math.round(sc * 100)}%`, tw = bctx.measureText(text).width + 10, ty = Y0 >= 18 ? Y0 - 18 : Y0;
-    bctx.fillStyle = WEAPONS.has(name) ? C.red : "rgba(15,26,43,.85)"; bctx.fillRect(X0 - 1, ty, tw, 18);
-    bctx.fillStyle = WEAPONS.has(name) ? C.bg : C.text; bctx.fillText(text, X0 + 4, ty + 13);
+    bctx.fillStyle = "rgba(15,26,43,.85)"; bctx.fillRect(X0 - 1, ty, tw, 18);
+    bctx.fillStyle = C.text; bctx.fillText(text, X0 + 4, ty + 13);
   }
 }
 
