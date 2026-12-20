@@ -12,6 +12,7 @@ dependencies = ["numpy", "pandas"]
 [project.optional-dependencies]
 train = ["torch", "lmdb", "tqdm"]
 dev = ["pytest"]
+vision = ["transformers>=4.45", "scipy"]   # OWLv2 object boxes in the demo (cycle 9)
 
 [tool.setuptools.packages.find]
 where = ["src"]
