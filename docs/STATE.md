@@ -15,7 +15,7 @@
   9. caixas de objetos com OWLv2 na demo (issue #2)
   10. furtos e anomalias em câmaras (UCF-Crime), alarme conformal por horário (issue #3)
   11. demo de câmaras com vídeos reais (`demo/cctv.html`, issue #4)
-- Testes: `.venv/bin/python -m pytest`, 41 verdes.
+- Testes: `.venv/bin/python -m pytest`, 49 verdes.
 - Pipeline completo: `scripts/overnight.sh` (registo em `logs/overnight.log`).
 - Resultados: `docs/RESULTS.md`, gerado automaticamente. Figuras: `docs/figures/`.
 - Bugs conhecidos: nenhum aberto. Os bugs corrigidos estão nos documentos dos ciclos.
@@ -25,7 +25,7 @@
 - Dados: 223 GB de LMDB no NVMe. Podem ir para o SSD de arquivo (só mover, ~1,5 h por USB 2.0).
 
 ## Aprendizagem
-- Lições escritas: 01–11 (`docs/lessons/`). O utilizador ainda não leu as lições 02–11.
+- Lições escritas: 01–12 (`docs/lessons/`). O utilizador ainda não leu as lições 02–12.
 - Avaliação: um único exame final, secreto, com tempo, 0–200. Nenhuma pergunta foi escrita ou
   guardada.
 
@@ -35,8 +35,14 @@
 - Pesquisa dirigida de novidade: nada encontrado que junte conformal e antecipação de ações.
   Ainda falta o Scholar e a leitura dos PDFs próximos antes de afirmar novidade.
 
+## Aplicação (ciclo 12, issue #10)
+- `./start_app.sh` → http://127.0.0.1:8770. Guia: `docs/APP.md`. Estado em `data/app/` (fora do git).
+- Câmaras de demonstração já adicionadas (vídeos de teste em ciclo): Loja · Caixa, Entrada, Armazém,
+  Rua. Podem ser removidas na página Câmaras.
+- Falta testar com uma câmara IP real, uma webcam real e no Windows.
+
 ## Próxima sessão (decisões do utilizador)
-1. Ler as lições 02–11 e os documentos dos ciclos. Perguntar o que não estiver claro.
+1. Ler as lições 02–12 e os documentos dos ciclos. Perguntar o que não estiver claro.
 2. Ver as demos: `.venv/bin/python scripts/serve_demo.py` → http://127.0.0.1:8765 (cozinha) e
    /cctv.html (câmaras).
 3. Escolher a direção seguinte:

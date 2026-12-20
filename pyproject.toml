@@ -13,6 +13,7 @@ dependencies = ["numpy", "pandas"]
 train = ["torch", "lmdb", "tqdm"]
 dev = ["pytest"]
 vision = ["transformers>=4.45", "scipy"]   # OWLv2 object boxes in the demo (cycle 9)
+app = ["torch", "transformers>=4.45", "pillow"]   # the CCTV app (cycle 12); also needs ffmpeg on the system
 
 [tool.setuptools.packages.find]
 where = ["src"]

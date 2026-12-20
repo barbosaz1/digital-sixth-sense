@@ -21,6 +21,8 @@ investigação marcadas "utilizador" foram tomadas por ele.
 | 2026-12-20 | OWLv2 como detetor; features CLIP + alguns vídeos do UCF-Crime; hora como contexto configurável | **Utilizador** (entre opções propostas pela IA) |
 | 2026-12-20 | Download dos vídeos de teste do UCF-Crime (7,84 GB) | **Utilizador** (autorizou) |
 | 2026-12-20 | Ciclos 8–11: pesquisa, ensemble, deteção de objetos, modelo e demo de câmaras, análises | IA |
+| 2026-12-20 | Aplicação com interface gráfica para qualquer câmara, upload e câmara do dispositivo; estilo das 3 referências do Pinterest; aplicação web local; PT e EN; download do CLIP | **Utilizador** |
+| 2026-12-20 | Ciclo 12: aplicação (servidor, interface, validação das features, testes, guia) | IA |
 
 Código escrito ou alterado pelo utilizador: nenhum até agora.
 Experiências corridas pelo utilizador: nenhuma até agora.

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sixth Sense · CCTV</title>
+  <meta name="description" content="Local AI video surveillance: uploads, this device's camera and IP cameras.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ececf0'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2308080a' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ff4b3e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <nav class="rail" aria-label="Main">
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ececf0"/><circle cx="16" cy="16" r="7" fill="none" stroke="#08080a" stroke-width="2.5"/><circle cx="16" cy="16" r="2.5" fill="#ff4b3e"/></svg>
+    </div>
+    <div id="nav"></div>
+    <div class="bottom">
+      <button class="lang" id="lang" type="button" aria-label="Language">PT</button>
+      <span class="dot" id="model-dot" title=""></span>
+    </div>
+  </nav>
+  <main>
+    <header class="top">
+      <h1 id="title"></h1>
+      <div class="spacer"></div>
+      <span class="chip" id="period-chip"></span>
+      <span class="chip clock" id="clock"></span>
+    </header>
+    <div id="view"></div>
+  </main>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="sr" id="announce" aria-live="assertive"></div>
+  <dialog id="modal"><div class="dh"><strong id="modal-title"></strong><span style="flex:1"></span><button class="btn sm ghost" id="modal-close" type="button">Esc</button></div><div class="db" id="modal-body"></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
