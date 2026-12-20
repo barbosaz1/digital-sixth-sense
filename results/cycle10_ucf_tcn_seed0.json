@@ -1,0 +1,2792 @@
+{
+  "tag": "tcn",
+  "seed": 0,
+  "args": {
+    "seed": 0,
+    "tag": "tcn",
+    "d_model": 256,
+    "dropout": 0.3,
+    "input_dropout": 0.2,
+    "lr": 0.0002,
+    "wd": 0.01,
+    "epochs": 30,
+    "batch": 16,
+    "max_len": 2048,
+    "smooth": 3,
+    "window_sec": 60.0
+  },
+  "best_epoch": 10,
+  "tune_video_auc": 0.9776234567901234,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 3.0801642047034368,
+      "tune_video_auc": 0.8851851851851852
+    },
+    {
+      "epoch": 1,
+      "loss": 2.366548874643114,
+      "tune_video_auc": 0.9501543209876543
+    },
+    {
+      "epoch": 2,
+      "loss": 1.8656079133351644,
+      "tune_video_auc": 0.9561728395061728
+    },
+    {
+      "epoch": 3,
+      "loss": 1.6362884468502468,
+      "tune_video_auc": 0.9740740740740741
+    },
+    {
+      "epoch": 4,
+      "loss": 1.4849960168202718,
+      "tune_video_auc": 0.9703703703703703
+    },
+    {
+      "epoch": 5,
+      "loss": 1.3533973667356702,
+      "tune_video_auc": 0.9717592592592592
+    },
+    {
+      "epoch": 6,
+      "loss": 1.280523419380188,
+      "tune_video_auc": 0.9748456790123456
+    },
+    {
+      "epoch": 7,
+      "loss": 1.200797775056627,
+      "tune_video_auc": 0.975462962962963
+    },
+    {
+      "epoch": 8,
+      "loss": 1.0883748928705852,
+      "tune_video_auc": 0.9774691358024692
+    },
+    {
+      "epoch": 9,
+      "loss": 1.0286392132441202,
+      "tune_video_auc": 0.970679012345679
+    },
+    {
+      "epoch": 10,
+      "loss": 0.9160302983389961,
+      "tune_video_auc": 0.9776234567901234
+    },
+    {
+      "epoch": 11,
+      "loss": 0.8622483445538415,
+      "tune_video_auc": 0.967283950617284
+    },
+    {
+      "epoch": 12,
+      "loss": 0.8000230921639336,
+      "tune_video_auc": 0.9646604938271605
+    },
+    {
+      "epoch": 13,
+      "loss": 0.716053573290507,
+      "tune_video_auc": 0.9686728395061729
+    },
+    {
+      "epoch": 14,
+      "loss": 0.6533619059456719,
+      "tune_video_auc": 0.971141975308642
+    },
+    {
+      "epoch": 15,
+      "loss": 0.5924592203564114,
+      "tune_video_auc": 0.9662037037037037
+    },
+    {
+      "epoch": 16,
+      "loss": 0.5570412503348456,
+      "tune_video_auc": 0.9671296296296297
+    },
+    {
+      "epoch": 17,
+      "loss": 0.4888483918375439,
+      "tune_video_auc": 0.9692901234567901
+    },
+    {
+      "epoch": 18,
+      "loss": 0.46555980543295544,
+      "tune_video_auc": 0.9660493827160493
+    },
+    {
+      "epoch": 19,
+      "loss": 0.4264168252547582,
+      "tune_video_auc": 0.9688271604938271
+    },
+    {
+      "epoch": 20,
+      "loss": 0.4133602516518699,
+      "tune_video_auc": 0.9680555555555556
+    },
+    {
+      "epoch": 21,
+      "loss": 0.37864681482315066,
+      "tune_video_auc": 0.9614197530864198
+    },
+    {
+      "epoch": 22,
+      "loss": 0.3630627238088184,
+      "tune_video_auc": 0.9643518518518519
+    },
+    {
+      "epoch": 23,
+      "loss": 0.3319061163398955,
+      "tune_video_auc": 0.9617283950617284
+    },
+    {
+      "epoch": 24,
+      "loss": 0.3333916160795424,
+      "tune_video_auc": 0.9632716049382716
+    },
+    {
+      "epoch": 25,
+      "loss": 0.3068727422091696,
+      "tune_video_auc": 0.9628086419753087
+    },
+    {
+      "epoch": 26,
+      "loss": 0.3137489580445819,
+      "tune_video_auc": 0.9634259259259259
+    },
+    {
+      "epoch": 27,
+      "loss": 0.3023260608315468,
+      "tune_video_auc": 0.9638888888888889
+    },
+    {
+      "epoch": 28,
+      "loss": 0.3034888247648875,
+      "tune_video_auc": 0.9637345679012346
+    },
+    {
+      "epoch": 29,
+      "loss": 0.2763916257354948,
+      "tune_video_auc": 0.9637345679012346
+    }
+  ],
+  "minutes": 8.5,
+  "receptive_field_s": 33.6,
+  "n_params": 1122318,
+  "splits": {
+    "train": [
+      1329,
+      729
+    ],
+    "tune": [
+      161,
+      81
+    ],
+    "cal": [
+      120,
+      0
+    ],
+    "test": [
+      290,
+      140
+    ]
+  },
+  "calibration_windows": 747,
+  "frame": {
+    "all": {
+      "auc": 0.8521532596801951,
+      "ap": 0.2613931999625935,
+      "videos": 290
+    },
+    "anomalous_videos_only": {
+      "auc": 0.63311083684809,
+      "ap": 0.2665870152214504,
+      "videos": 140
+    },
+    "theft_family_plus_normal": {
+      "auc": 0.9311067065405996,
+      "ap": 0.38909215670594494,
+      "videos": 194
+    },
+    "per_class_plus_normal": {
+      "Abuse": {
+        "auc": 0.9991619639520015,
+        "ap": 0.12750412536837658,
+        "videos": 152
+      },
+      "Arrest": {
+        "auc": 0.9541798958091777,
+        "ap": 0.23450059336168613,
+        "videos": 155
+      },
+      "Arson": {
+        "auc": 0.9806728572605216,
+        "ap": 0.3381350267390355,
+        "videos": 159
+      },
+      "Assault": {
+        "auc": 0.9800659949377519,
+        "ap": 0.3545663629577132,
+        "videos": 153
+      },
+      "Burglary": {
+        "auc": 0.9705726471812672,
+        "ap": 0.33958968633346714,
+        "videos": 163
+      },
+      "Explosion": {
+        "auc": 0.9083520197313564,
+        "ap": 0.05976684929635016,
+        "videos": 171
+      },
+      "Fighting": {
+        "auc": 0.9848433592072439,
+        "ap": 0.4005421593028927,
+        "videos": 155
+      },
+      "RoadAccidents": {
+        "auc": 0.8681673371220782,
+        "ap": 0.0240418173378545,
+        "videos": 173
+      },
+      "Robbery": {
+        "auc": 0.9687959515623118,
+        "ap": 0.6739075281816609,
+        "videos": 155
+      },
+      "Shooting": {
+        "auc": 0.9637240336583988,
+        "ap": 0.1740288451565705,
+        "videos": 173
+      },
+      "Shoplifting": {
+        "auc": 0.9061918803776724,
+        "ap": 0.12343609715579561,
+        "videos": 171
+      },
+      "Stealing": {
+        "auc": 0.9929440038045494,
+        "ap": 0.4462334802145489,
+        "videos": 155
+      },
+      "Vandalism": {
+        "auc": 0.9947974831282211,
+        "ap": 0.33474561374692635,
+        "videos": 155
+      }
+    }
+  },
+  "pre_onset_10s": {
+    "auc": 0.9484302921603005,
+    "videos": 89
+  },
+  "pre_onset_10s_theft": {
+    "auc": 0.9509932366236729,
+    "videos": 34
+  },
+  "classification": {
+    "acc13": 0.4142857142857143,
+    "theft_vs_other_acc": 0.7142857142857143,
+    "theft_videos": 44,
+    "theft_recall": 0.9090909090909091,
+    "theft_predictions": [
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Arson"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Robbery"
+      ],
+      [
+        "Burglary",
+        "Vandalism"
+      ],
+      [
+        "Burglary",
+        "Burglary"
+      ],
+      [
+        "Burglary",
+        "Explosion"
+      ],
+      [
+        "Robbery",
+        "Robbery"
+      ],
+      [
+        "Robbery",
+        "Burglary"
+      ],
+      [
+        "Robbery",
+        "Robbery"
+      ],
+      [
+        "Robbery",
+        "Stealing"
+      ],
+      [
+        "Robbery",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Vandalism"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Shoplifting",
+        "Burglary"
+      ],
+      [
+        "Shoplifting",
+        "Robbery"
+      ],
+      [
+        "Shoplifting",
+        "Shoplifting"
+      ],
+      [
+        "Stealing",
+        "Burglary"
+      ],
+      [
+        "Stealing",
+        "Stealing"
+      ],
+      [
+        "Stealing",
+        "Stealing"
+      ],
+      [
+        "Stealing",
+        "Burglary"
+      ],
+      [
+        "Stealing",
+        "Robbery"
+      ]
+    ]
+  },
+  "alarm": {
+    "0.01": {
+      "threshold": 0.8496634562810262,
+      "false_alarms_normal_test": {
+        "windows_with_alarm": 0.0221606648199446,
+        "alarm_onsets_per_hour": 1.8336049785153357,
+        "hours": 5.999111111111111
+      },
+      "early_warning": {
+        "videos": 140,
+        "detected": 0.65,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.65,
+        "alarm_in_10s_before_onset": 0.5357142857142857
+      },
+      "early_warning_theft": {
+        "videos": 44,
+        "detected": 0.6136363636363636,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.5681818181818182,
+        "alarm_in_10s_before_onset": 0.5
+      },
+      "theft_rows": [
+        {
+          "video": "Burglary005_x264",
+          "label": "Burglary",
+          "onset_s": 156.8,
+          "first_alarm_s": 9.066666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary017_x264",
+          "label": "Burglary",
+          "onset_s": 4.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 11.733333333333333
+        },
+        {
+          "video": "Burglary018_x264",
+          "label": "Burglary",
+          "onset_s": 24.0,
+          "first_alarm_s": 8.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary021_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary024_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 9.6,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 8.0
+        },
+        {
+          "video": "Burglary032_x264",
+          "label": "Burglary",
+          "onset_s": 42.666666666666664,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary033_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 1.6,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary035_x264",
+          "label": "Burglary",
+          "onset_s": 0.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary037_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary061_x264",
+          "label": "Burglary",
+          "onset_s": 139.73333333333332,
+          "first_alarm_s": 101.33333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 4.266666666666667
+        },
+        {
+          "video": "Burglary076_x264",
+          "label": "Burglary",
+          "onset_s": 52.8,
+          "first_alarm_s": 43.733333333333334,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary079_x264",
+          "label": "Burglary",
+          "onset_s": 258.1333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary092_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery048_x264",
+          "label": "Robbery",
+          "onset_s": 14.933333333333334,
+          "first_alarm_s": 15.466666666666667,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.5333333333333333
+        },
+        {
+          "video": "Robbery050_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery102_x264",
+          "label": "Robbery",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": 10.666666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery106_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery137_x264",
+          "label": "Robbery",
+          "onset_s": 4.266666666666667,
+          "first_alarm_s": 4.266666666666667,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting001_x264",
+          "label": "Shoplifting",
+          "onset_s": 51.2,
+          "first_alarm_s": 18.133333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting004_x264",
+          "label": "Shoplifting",
+          "onset_s": 73.06666666666666,
+          "first_alarm_s": 65.6,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting005_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.0,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting007_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.133333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting010_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting015_x264",
+          "label": "Shoplifting",
+          "onset_s": 66.66666666666667,
+          "first_alarm_s": 4.266666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting016_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting017_x264",
+          "label": "Shoplifting",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 9.066666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 1.0666666666666667
+        },
+        {
+          "video": "Shoplifting020_x264",
+          "label": "Shoplifting",
+          "onset_s": 77.86666666666666,
+          "first_alarm_s": 61.86666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting021_x264",
+          "label": "Shoplifting",
+          "onset_s": 68.8,
+          "first_alarm_s": 5.333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting022_x264",
+          "label": "Shoplifting",
+          "onset_s": 8.533333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting027_x264",
+          "label": "Shoplifting",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting028_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 21.866666666666667,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 3.2
+        },
+        {
+          "video": "Shoplifting029_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 46.93333333333333,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 13.333333333333334
+        },
+        {
+          "video": "Shoplifting031_x264",
+          "label": "Shoplifting",
+          "onset_s": 3.7333333333333334,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting033_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting034_x264",
+          "label": "Shoplifting",
+          "onset_s": 244.79999999999998,
+          "first_alarm_s": 57.6,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting037_x264",
+          "label": "Shoplifting",
+          "onset_s": 37.86666666666667,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting039_x264",
+          "label": "Shoplifting",
+          "onset_s": 72.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting044_x264",
+          "label": "Shoplifting",
+          "onset_s": 368.5333333333333,
+          "first_alarm_s": 119.46666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 3.2
+        },
+        {
+          "video": "Shoplifting049_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Stealing019_x264",
+          "label": "Stealing",
+          "onset_s": 90.66666666666667,
+          "first_alarm_s": 10.133333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing036_x264",
+          "label": "Stealing",
+          "onset_s": 41.6,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Stealing058_x264",
+          "label": "Stealing",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 8.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing062_x264",
+          "label": "Stealing",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing079_x264",
+          "label": "Stealing",
+          "onset_s": 84.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        }
+      ]
+    },
+    "0.02": {
+      "threshold": 0.6748214364051819,
+      "false_alarms_normal_test": {
+        "windows_with_alarm": 0.036011080332409975,
+        "alarm_onsets_per_hour": 4.333975403763521,
+        "hours": 5.999111111111111
+      },
+      "early_warning": {
+        "videos": 140,
+        "detected": 0.6928571428571428,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.7357142857142858,
+        "alarm_in_10s_before_onset": 0.65
+      },
+      "early_warning_theft": {
+        "videos": 44,
+        "detected": 0.6818181818181818,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.6818181818181818,
+        "alarm_in_10s_before_onset": 0.6590909090909091
+      },
+      "theft_rows": [
+        {
+          "video": "Burglary005_x264",
+          "label": "Burglary",
+          "onset_s": 156.8,
+          "first_alarm_s": 6.933333333333334,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary017_x264",
+          "label": "Burglary",
+          "onset_s": 4.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 4.8
+        },
+        {
+          "video": "Burglary018_x264",
+          "label": "Burglary",
+          "onset_s": 24.0,
+          "first_alarm_s": 7.466666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary021_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary024_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 5.866666666666666,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 4.266666666666667
+        },
+        {
+          "video": "Burglary032_x264",
+          "label": "Burglary",
+          "onset_s": 42.666666666666664,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary033_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 1.0666666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary035_x264",
+          "label": "Burglary",
+          "onset_s": 0.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary037_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary061_x264",
+          "label": "Burglary",
+          "onset_s": 139.73333333333332,
+          "first_alarm_s": 11.2,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary076_x264",
+          "label": "Burglary",
+          "onset_s": 52.8,
+          "first_alarm_s": 21.866666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary079_x264",
+          "label": "Burglary",
+          "onset_s": 258.1333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary092_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery048_x264",
+          "label": "Robbery",
+          "onset_s": 14.933333333333334,
+          "first_alarm_s": 1.6,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery050_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery102_x264",
+          "label": "Robbery",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": 5.866666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery106_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery137_x264",
+          "label": "Robbery",
+          "onset_s": 4.266666666666667,
+          "first_alarm_s": 3.7333333333333334,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting001_x264",
+          "label": "Shoplifting",
+          "onset_s": 51.2,
+          "first_alarm_s": 17.066666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting004_x264",
+          "label": "Shoplifting",
+          "onset_s": 73.06666666666666,
+          "first_alarm_s": 56.53333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting005_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.0,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting007_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.133333333333333,
+          "first_alarm_s": 17.6,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting010_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting015_x264",
+          "label": "Shoplifting",
+          "onset_s": 66.66666666666667,
+          "first_alarm_s": 2.1333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 4.8
+        },
+        {
+          "video": "Shoplifting016_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting017_x264",
+          "label": "Shoplifting",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 4.266666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting020_x264",
+          "label": "Shoplifting",
+          "onset_s": 77.86666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting021_x264",
+          "label": "Shoplifting",
+          "onset_s": 68.8,
+          "first_alarm_s": 3.2,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting022_x264",
+          "label": "Shoplifting",
+          "onset_s": 8.533333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting027_x264",
+          "label": "Shoplifting",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting028_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 19.2,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.5333333333333333
+        },
+        {
+          "video": "Shoplifting029_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 46.4,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 12.8
+        },
+        {
+          "video": "Shoplifting031_x264",
+          "label": "Shoplifting",
+          "onset_s": 3.7333333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting033_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting034_x264",
+          "label": "Shoplifting",
+          "onset_s": 244.79999999999998,
+          "first_alarm_s": 56.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting037_x264",
+          "label": "Shoplifting",
+          "onset_s": 37.86666666666667,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting039_x264",
+          "label": "Shoplifting",
+          "onset_s": 72.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting044_x264",
+          "label": "Shoplifting",
+          "onset_s": 368.5333333333333,
+          "first_alarm_s": 68.8,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting049_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 1.6
+        },
+        {
+          "video": "Stealing019_x264",
+          "label": "Stealing",
+          "onset_s": 90.66666666666667,
+          "first_alarm_s": 9.066666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing036_x264",
+          "label": "Stealing",
+          "onset_s": 41.6,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Stealing058_x264",
+          "label": "Stealing",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 8.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing062_x264",
+          "label": "Stealing",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing079_x264",
+          "label": "Stealing",
+          "onset_s": 84.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        }
+      ]
+    },
+    "0.05": {
+      "threshold": 0.3719259897867839,
+      "false_alarms_normal_test": {
+        "windows_with_alarm": 0.06925207756232687,
+        "alarm_onsets_per_hour": 11.501703956141652,
+        "hours": 5.999111111111111
+      },
+      "early_warning": {
+        "videos": 140,
+        "detected": 0.7428571428571429,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.8071428571428572,
+        "alarm_in_10s_before_onset": 0.7071428571428572
+      },
+      "early_warning_theft": {
+        "videos": 44,
+        "detected": 0.75,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.75,
+        "alarm_in_10s_before_onset": 0.7272727272727273
+      },
+      "theft_rows": [
+        {
+          "video": "Burglary005_x264",
+          "label": "Burglary",
+          "onset_s": 156.8,
+          "first_alarm_s": 5.333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary017_x264",
+          "label": "Burglary",
+          "onset_s": 4.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 1.0666666666666667
+        },
+        {
+          "video": "Burglary018_x264",
+          "label": "Burglary",
+          "onset_s": 24.0,
+          "first_alarm_s": 6.4,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary021_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary024_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary032_x264",
+          "label": "Burglary",
+          "onset_s": 42.666666666666664,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary033_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.5333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary035_x264",
+          "label": "Burglary",
+          "onset_s": 0.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary037_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary061_x264",
+          "label": "Burglary",
+          "onset_s": 139.73333333333332,
+          "first_alarm_s": 3.2,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary076_x264",
+          "label": "Burglary",
+          "onset_s": 52.8,
+          "first_alarm_s": 5.866666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary079_x264",
+          "label": "Burglary",
+          "onset_s": 258.1333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary092_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery048_x264",
+          "label": "Robbery",
+          "onset_s": 14.933333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery050_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery102_x264",
+          "label": "Robbery",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": 5.333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery106_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 3.2
+        },
+        {
+          "video": "Robbery137_x264",
+          "label": "Robbery",
+          "onset_s": 4.266666666666667,
+          "first_alarm_s": 3.2,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting001_x264",
+          "label": "Shoplifting",
+          "onset_s": 51.2,
+          "first_alarm_s": 16.53333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting004_x264",
+          "label": "Shoplifting",
+          "onset_s": 73.06666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting005_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.0,
+          "first_alarm_s": 31.466666666666665,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting007_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.133333333333333,
+          "first_alarm_s": 4.266666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting010_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting015_x264",
+          "label": "Shoplifting",
+          "onset_s": 66.66666666666667,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 3.2
+        },
+        {
+          "video": "Shoplifting016_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting017_x264",
+          "label": "Shoplifting",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting020_x264",
+          "label": "Shoplifting",
+          "onset_s": 77.86666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting021_x264",
+          "label": "Shoplifting",
+          "onset_s": 68.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting022_x264",
+          "label": "Shoplifting",
+          "onset_s": 8.533333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting027_x264",
+          "label": "Shoplifting",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting028_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 11.733333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting029_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 35.733333333333334,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 2.1333333333333333
+        },
+        {
+          "video": "Shoplifting031_x264",
+          "label": "Shoplifting",
+          "onset_s": 3.7333333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting033_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting034_x264",
+          "label": "Shoplifting",
+          "onset_s": 244.79999999999998,
+          "first_alarm_s": 28.266666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting037_x264",
+          "label": "Shoplifting",
+          "onset_s": 37.86666666666667,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting039_x264",
+          "label": "Shoplifting",
+          "onset_s": 72.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting044_x264",
+          "label": "Shoplifting",
+          "onset_s": 368.5333333333333,
+          "first_alarm_s": 24.53333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting049_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing019_x264",
+          "label": "Stealing",
+          "onset_s": 90.66666666666667,
+          "first_alarm_s": 8.533333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing036_x264",
+          "label": "Stealing",
+          "onset_s": 41.6,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Stealing058_x264",
+          "label": "Stealing",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 7.466666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing062_x264",
+          "label": "Stealing",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing079_x264",
+          "label": "Stealing",
+          "onset_s": 84.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        }
+      ]
+    },
+    "0.1": {
+      "threshold": 0.1479968031247457,
+      "false_alarms_normal_test": {
+        "windows_with_alarm": 0.11080332409972299,
+        "alarm_onsets_per_hour": 16.669136168321234,
+        "hours": 5.999111111111111
+      },
+      "early_warning": {
+        "videos": 140,
+        "detected": 0.85,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.8357142857142857,
+        "alarm_in_10s_before_onset": 0.7642857142857142
+      },
+      "early_warning_theft": {
+        "videos": 44,
+        "detected": 0.8409090909090909,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.7954545454545454,
+        "alarm_in_10s_before_onset": 0.7954545454545454
+      },
+      "theft_rows": [
+        {
+          "video": "Burglary005_x264",
+          "label": "Burglary",
+          "onset_s": 156.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary017_x264",
+          "label": "Burglary",
+          "onset_s": 4.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary018_x264",
+          "label": "Burglary",
+          "onset_s": 24.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary021_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary024_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary032_x264",
+          "label": "Burglary",
+          "onset_s": 42.666666666666664,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary033_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary035_x264",
+          "label": "Burglary",
+          "onset_s": 0.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary037_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary061_x264",
+          "label": "Burglary",
+          "onset_s": 139.73333333333332,
+          "first_alarm_s": 2.1333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary076_x264",
+          "label": "Burglary",
+          "onset_s": 52.8,
+          "first_alarm_s": 2.6666666666666665,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary079_x264",
+          "label": "Burglary",
+          "onset_s": 258.1333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary092_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery048_x264",
+          "label": "Robbery",
+          "onset_s": 14.933333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery050_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Robbery102_x264",
+          "label": "Robbery",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery106_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery137_x264",
+          "label": "Robbery",
+          "onset_s": 4.266666666666667,
+          "first_alarm_s": 2.6666666666666665,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting001_x264",
+          "label": "Shoplifting",
+          "onset_s": 51.2,
+          "first_alarm_s": 16.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting004_x264",
+          "label": "Shoplifting",
+          "onset_s": 73.06666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting005_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.0,
+          "first_alarm_s": 30.4,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 6.4
+        },
+        {
+          "video": "Shoplifting007_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.133333333333333,
+          "first_alarm_s": 1.0666666666666667,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting010_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting015_x264",
+          "label": "Shoplifting",
+          "onset_s": 66.66666666666667,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting016_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting017_x264",
+          "label": "Shoplifting",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting020_x264",
+          "label": "Shoplifting",
+          "onset_s": 77.86666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting021_x264",
+          "label": "Shoplifting",
+          "onset_s": 68.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting022_x264",
+          "label": "Shoplifting",
+          "onset_s": 8.533333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting027_x264",
+          "label": "Shoplifting",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting028_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 11.2,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting029_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 33.6,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting031_x264",
+          "label": "Shoplifting",
+          "onset_s": 3.7333333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting033_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": 22.933333333333334,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 2.1333333333333333
+        },
+        {
+          "video": "Shoplifting034_x264",
+          "label": "Shoplifting",
+          "onset_s": 244.79999999999998,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting037_x264",
+          "label": "Shoplifting",
+          "onset_s": 37.86666666666667,
+          "first_alarm_s": 24.53333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting039_x264",
+          "label": "Shoplifting",
+          "onset_s": 72.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting044_x264",
+          "label": "Shoplifting",
+          "onset_s": 368.5333333333333,
+          "first_alarm_s": 0.5333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting049_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing019_x264",
+          "label": "Stealing",
+          "onset_s": 90.66666666666667,
+          "first_alarm_s": 8.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing036_x264",
+          "label": "Stealing",
+          "onset_s": 41.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 2.6666666666666665
+        },
+        {
+          "video": "Stealing058_x264",
+          "label": "Stealing",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 6.933333333333334,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing062_x264",
+          "label": "Stealing",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing079_x264",
+          "label": "Stealing",
+          "onset_s": 84.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        }
+      ]
+    },
+    "0.2": {
+      "threshold": 0.021031647299726803,
+      "false_alarms_normal_test": {
+        "windows_with_alarm": 0.21329639889196675,
+        "alarm_onsets_per_hour": 27.504074677730035,
+        "hours": 5.999111111111111
+      },
+      "early_warning": {
+        "videos": 140,
+        "detected": 0.9357142857142857,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.9071428571428571,
+        "alarm_in_10s_before_onset": 0.8642857142857143
+      },
+      "early_warning_theft": {
+        "videos": 44,
+        "detected": 0.9318181818181818,
+        "median_delay_s": 0.0,
+        "alarm_before_onset": 0.8863636363636364,
+        "alarm_in_10s_before_onset": 0.8636363636363636
+      },
+      "theft_rows": [
+        {
+          "video": "Burglary005_x264",
+          "label": "Burglary",
+          "onset_s": 156.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary017_x264",
+          "label": "Burglary",
+          "onset_s": 4.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary018_x264",
+          "label": "Burglary",
+          "onset_s": 24.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary021_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary024_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary032_x264",
+          "label": "Burglary",
+          "onset_s": 42.666666666666664,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary033_x264",
+          "label": "Burglary",
+          "onset_s": 1.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary035_x264",
+          "label": "Burglary",
+          "onset_s": 0.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary037_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary061_x264",
+          "label": "Burglary",
+          "onset_s": 139.73333333333332,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary076_x264",
+          "label": "Burglary",
+          "onset_s": 52.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary079_x264",
+          "label": "Burglary",
+          "onset_s": 258.1333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Burglary092_x264",
+          "label": "Burglary",
+          "onset_s": 8.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 2.6666666666666665
+        },
+        {
+          "video": "Robbery048_x264",
+          "label": "Robbery",
+          "onset_s": 14.933333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery050_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": 20.266666666666666,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 4.266666666666667
+        },
+        {
+          "video": "Robbery102_x264",
+          "label": "Robbery",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery106_x264",
+          "label": "Robbery",
+          "onset_s": 16.0,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Robbery137_x264",
+          "label": "Robbery",
+          "onset_s": 4.266666666666667,
+          "first_alarm_s": 2.1333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting001_x264",
+          "label": "Shoplifting",
+          "onset_s": 51.2,
+          "first_alarm_s": 14.933333333333334,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting004_x264",
+          "label": "Shoplifting",
+          "onset_s": 73.06666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting005_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.0,
+          "first_alarm_s": 14.4,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting007_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.133333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting010_x264",
+          "label": "Shoplifting",
+          "onset_s": 24.53333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting015_x264",
+          "label": "Shoplifting",
+          "onset_s": 66.66666666666667,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting016_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting017_x264",
+          "label": "Shoplifting",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting020_x264",
+          "label": "Shoplifting",
+          "onset_s": 77.86666666666666,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting021_x264",
+          "label": "Shoplifting",
+          "onset_s": 68.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting022_x264",
+          "label": "Shoplifting",
+          "onset_s": 8.533333333333333,
+          "first_alarm_s": 10.666666666666666,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": true,
+          "delay_s": 2.1333333333333333
+        },
+        {
+          "video": "Shoplifting027_x264",
+          "label": "Shoplifting",
+          "onset_s": 35.733333333333334,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting028_x264",
+          "label": "Shoplifting",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 8.533333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting029_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 9.6,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting031_x264",
+          "label": "Shoplifting",
+          "onset_s": 3.7333333333333334,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 5.333333333333333
+        },
+        {
+          "video": "Shoplifting033_x264",
+          "label": "Shoplifting",
+          "onset_s": 20.8,
+          "first_alarm_s": 12.266666666666666,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting034_x264",
+          "label": "Shoplifting",
+          "onset_s": 244.79999999999998,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting037_x264",
+          "label": "Shoplifting",
+          "onset_s": 37.86666666666667,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting039_x264",
+          "label": "Shoplifting",
+          "onset_s": 72.53333333333333,
+          "first_alarm_s": null,
+          "alarm_before_onset": false,
+          "alarm_in_last_window_before_onset": false,
+          "detected_in_event": false,
+          "delay_s": null
+        },
+        {
+          "video": "Shoplifting044_x264",
+          "label": "Shoplifting",
+          "onset_s": 368.5333333333333,
+          "first_alarm_s": 0.5333333333333333,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Shoplifting049_x264",
+          "label": "Shoplifting",
+          "onset_s": 33.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing019_x264",
+          "label": "Stealing",
+          "onset_s": 90.66666666666667,
+          "first_alarm_s": 6.4,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing036_x264",
+          "label": "Stealing",
+          "onset_s": 41.6,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing058_x264",
+          "label": "Stealing",
+          "onset_s": 18.666666666666668,
+          "first_alarm_s": 6.4,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing062_x264",
+          "label": "Stealing",
+          "onset_s": 11.733333333333333,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        },
+        {
+          "video": "Stealing079_x264",
+          "label": "Stealing",
+          "onset_s": 84.8,
+          "first_alarm_s": 0.0,
+          "alarm_before_onset": true,
+          "alarm_in_last_window_before_onset": true,
+          "detected_in_event": true,
+          "delay_s": 0.0
+        }
+      ]
+    }
+  }
+}

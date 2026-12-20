@@ -1,0 +1,8 @@
+{
+  "_comment": "Example store. alpha = tolerated fraction of normal minutes with an alarm in that period. Open: busy, staff present, so few false alarms. Closed: any activity matters, so more sensitive.",
+  "periods": [
+    {"name": "open", "start": 9, "end": 20, "alpha": 0.02},
+    {"name": "closing", "start": 20, "end": 22, "alpha": 0.05},
+    {"name": "closed", "start": 22, "end": 9, "alpha": 0.2}
+  ]
+}

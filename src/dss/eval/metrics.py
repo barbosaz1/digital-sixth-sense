@@ -59,3 +59,29 @@ def anticipation_report(action_probs: np.ndarray, actions: np.ndarray, verbs: np
         report[f"{name}_mcr@{k}"] = 100 * mean_class_topk_recall(probs, y, k)
         report[f"{name}_top{k}"] = 100 * topk_recall(probs, y, k)
     return report
+
+
+def roc_auc(y: np.ndarray, s: np.ndarray) -> float:
+    """Area under the ROC curve = P(score of a random positive > score of a random negative), ties
+    counting 1/2 (Mann-Whitney U with average ranks). Same value as sklearn's roc_auc_score."""
+    from scipy.stats import rankdata
+
+    y = np.asarray(y).astype(bool)
+    r = rankdata(np.asarray(s, dtype=np.float64))
+    n1, n0 = int(y.sum()), int((~y).sum())
+    if n1 == 0 or n0 == 0:
+        raise ValueError("AUC needs both classes")
+    return float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+
+
+def average_precision(y: np.ndarray, s: np.ndarray) -> float:
+    """AP = sum over distinct thresholds of (recall step) * precision, as sklearn's average_precision_score."""
+    y = np.asarray(y).astype(np.float64)
+    s = np.asarray(s, dtype=np.float64)
+    o = np.argsort(-s, kind="mergesort")
+    y, s = y[o], s[o]
+    last = np.r_[np.flatnonzero(np.diff(s)), len(s) - 1]      # last index of each group of tied scores
+    tp = np.cumsum(y)[last]
+    prec = tp / (last + 1)
+    rec = tp / y.sum()
+    return float(np.sum(np.diff(np.r_[0.0, rec]) * prec))
