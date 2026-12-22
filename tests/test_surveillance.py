@@ -103,3 +103,21 @@ def test_auc_and_ap_known_values():
     assert roc_auc(y, s) == pytest.approx(0.75)            # sklearn docs example
     assert average_precision(y, s) == pytest.approx(0.8333333)
     assert roc_auc([0, 1], [0.5, 0.5]) == pytest.approx(0.5)   # a tie counts 1/2
+
+
+def test_zero_shot_anchor_starts_at_clip_and_scene_memory_streams():
+    """Untrained, the anchored model IS the zero-shot score; the scene memory is the same live and in batch."""
+    import torch
+
+    from dss.surveillance import inputs
+    from dss.surveillance.model import CausalAnomalyNet
+    rng = np.random.default_rng(0)
+    text = rng.normal(size=(4, 512)).astype(np.float32)
+    text /= np.linalg.norm(text, axis=1, keepdims=True)
+    x = rng.normal(size=(20, 512)).astype(np.float32)
+    f = torch.from_numpy(inputs.build(x, None, text))[None]
+    net = CausalAnomalyNet(in_dim=516, zs_text=torch.from_numpy(text), zs_normal=torch.tensor([True, False, True, False])).eval()
+    with torch.no_grad():
+        assert torch.allclose(net(f)[0], net.zs_logit(f))
+    ema = inputs.EMA(5.0)
+    np.testing.assert_allclose(np.stack([ema.step(v) for v in x]), inputs.ema_delta(x, 5.0), atol=1e-5)
