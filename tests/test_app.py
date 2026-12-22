@@ -59,9 +59,12 @@ def test_sample_file_picks_frame_floor_k_step(tmp_path, fps, seconds, expected):
 class FakeEngine:
     """The real Engine's scoring path without CLIP: features are given directly."""
 
-    def __init__(self):
+    def __init__(self, text=None):
         torch.manual_seed(0)
-        self.models = [CausalAnomalyNet(in_dim=8, d=16).eval() for _ in range(2)]
+        self.text = text
+        zs = {} if text is None else {"zs_text": torch.from_numpy(text), "zs_normal": torch.tensor([True, False, False])}
+        d = 8 if text is None else text.shape[1] + len(text)
+        self.models = [CausalAnomalyNet(in_dim=d, d=16, **zs).eval() for _ in range(2)]
         self.smooth = 3
         self.classes = [str(i) for i in range(13)]
         self.raw_scores = eng_mod.Engine.raw_scores.__get__(self)
@@ -74,10 +77,14 @@ class FakeEngine:
         return np.asarray(frames, np.float32)
 
 
-def test_streaming_equals_whole_video():
+@pytest.mark.parametrize("with_text", [False, True])
+def test_streaming_equals_whole_video(with_text):
     """Pushing frames one by one gives exactly the scores of the whole-file analysis (causal model)."""
-    e = FakeEngine()
-    feats = np.random.default_rng(0).normal(size=(200, 8)).astype(np.float32)   # longer than the 128 buffer
+    rng = np.random.default_rng(0)
+    text = rng.normal(size=(3, 512)).astype(np.float32)
+    text /= np.linalg.norm(text, axis=1, keepdims=True)
+    e = FakeEngine(text if with_text else None)
+    feats = rng.normal(size=(200, 512 if with_text else 8)).astype(np.float32)   # longer than the 128 buffer
     whole, _ = e.scores(feats)
     s = Stream(e)
     live = [s.push(f, float(i))[0] for i, f in enumerate(feats)]

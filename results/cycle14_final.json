@@ -1,0 +1,89 @@
+{
+ "frozen_members": [
+  "zs_text_s0",
+  "zs_text_s1",
+  "zs_text_s2",
+  "zs_text_s3",
+  "zs_text_s4",
+  "zs_text_e8_s0",
+  "zs_text_e8_s1",
+  "zs_text_e8_s2",
+  "zs_text_e8_s3",
+  "zs_text_e8_s4"
+ ],
+ "videos": {
+  "final": 200,
+  "official": 290
+ },
+ "frozen": {
+  "final": {
+   "auc": 0.8805277630848304,
+   "ap": 0.27834498313073447,
+   "auc_anomalous_only": 0.6836645780380055,
+   "auc_theft": 0.9492041669318427,
+   "video_auc": 0.9428571428571428,
+   "antic_within_5s_from_p": 0.5528611722701425,
+   "antic_videos": 48,
+   "antic_vs_normal_5s_from_p": 0.8979094451576229,
+   "antic_within_10s_from_p": 0.5299168377887069,
+   "antic_vs_normal_10s_from_p": 0.9004144312041199
+  },
+  "official": {
+   "auc": 0.8534667997131029,
+   "ap": 0.2841999835522602,
+   "auc_anomalous_only": 0.655075434865603,
+   "auc_theft": 0.9173288472190968,
+   "video_auc": 0.9501428571428572,
+   "antic_within_5s_from_p": 0.5714535376720112,
+   "antic_videos": 71,
+   "antic_vs_normal_5s_from_p": 0.8866212822528791,
+   "antic_within_10s_from_p": 0.5418167604529505,
+   "antic_vs_normal_10s_from_p": 0.9001298335748655
+  },
+  "normal_windows_in_alarm": {
+   "0.02": 0.03180212014134275,
+   "0.05": 0.045936395759717315,
+   "0.2": 0.18374558303886926
+  }
+ },
+ "cycle10": {
+  "final": {
+   "auc": 0.8822944686305572,
+   "ap": 0.2616370541875705,
+   "auc_anomalous_only": 0.6698340688665869,
+   "auc_theft": 0.9557472576586465,
+   "video_auc": 0.9561904761904761,
+   "antic_within_5s_from_p": 0.5846549889382912,
+   "antic_videos": 48,
+   "antic_vs_normal_5s_from_p": 0.9453304409322432,
+   "antic_within_10s_from_p": 0.5817224163609548,
+   "antic_vs_normal_10s_from_p": 0.949834093258889
+  },
+  "official": {
+   "auc": 0.8454295416052902,
+   "ap": 0.2472650776812905,
+   "auc_anomalous_only": 0.6168692532640784,
+   "auc_theft": 0.9271462222303761,
+   "video_auc": 0.9656190476190476,
+   "antic_within_5s_from_p": 0.6072582399336168,
+   "antic_videos": 71,
+   "antic_vs_normal_5s_from_p": 0.9446901264251111,
+   "antic_within_10s_from_p": 0.5759193326150294,
+   "antic_vs_normal_10s_from_p": 0.9550372532575735
+  }
+ },
+ "auc_ci95": {
+  "frozen": [
+   0.82,
+   0.9239
+  ],
+  "cycle10": [
+   0.818,
+   0.9295
+  ],
+  "difference": [
+   -0.0172,
+   0.015
+  ]
+ }
+}

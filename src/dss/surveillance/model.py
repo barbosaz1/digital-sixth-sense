@@ -22,36 +22,70 @@ from torch import nn
 
 
 class CausalBlock(nn.Module):
-    def __init__(self, d: int, kernel: int, dilation: int, dropout: float):
+    def __init__(self, d: int, kernel: int, dilation: int, dropout: float, causal: bool = True):
         super().__init__()
         self.pad = (kernel - 1) * dilation
+        self.causal = causal
         self.norm = nn.LayerNorm(d)
         self.conv = nn.Conv1d(d, d, kernel, dilation=dilation)
         self.drop = nn.Dropout(dropout)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:            # x (B, T, D)
         h = self.norm(x).transpose(1, 2)
-        h = self.conv(F.pad(h, (self.pad, 0))).transpose(1, 2)     # pad only on the left (the past)
+        pad = (self.pad, 0) if self.causal else (self.pad // 2, self.pad - self.pad // 2)
+        h = self.conv(F.pad(h, pad)).transpose(1, 2)               # causal: pad only on the left (the past)
         return x + self.drop(F.gelu(h))
 
 
 class CausalAnomalyNet(nn.Module):
     def __init__(self, in_dim: int = 512, d: int = 256, n_classes: int = 13, kernel: int = 3,
-                 dilations: tuple[int, ...] = (1, 2, 4, 8, 16), dropout: float = 0.3, input_dropout: float = 0.2):
+                 dilations: tuple[int, ...] = (1, 2, 4, 8, 16), dropout: float = 0.3, input_dropout: float = 0.2,
+                 causal: bool = True, n_ahead: int = 0, monotone: bool = False,
+                 zs_text: torch.Tensor | None = None, zs_normal: torch.Tensor | None = None):
         super().__init__()
         self.inp = nn.Sequential(nn.Dropout(input_dropout), nn.Linear(in_dim, d))
-        self.blocks = nn.ModuleList(CausalBlock(d, kernel, dl, dropout) for dl in dilations)
+        self.blocks = nn.ModuleList(CausalBlock(d, kernel, dl, dropout, causal) for dl in dilations)
         self.norm = nn.LayerNorm(d)
         self.anomaly = nn.Linear(d, 1)
         self.cls = nn.Linear(d, n_classes)
+        # anticipation (cycle 13): one logit per horizon, "an anomaly is under way within the next H s"
+        self.ahead = nn.Linear(d, n_ahead) if n_ahead else None
+        # monotone (cycle 13): horizons as a discrete hazard, P(<=H_j) = 1 - prod_{i<=j} (1 - h_i), so the
+        # chance of "within 5 s" can never exceed "within 10 s". The head then returns probabilities' logits.
+        self.monotone = monotone
         self.receptive_field = 1 + (kernel - 1) * sum(dilations)
+        # zero-shot anchor (cycle 14): CLIP with no training beats our trained models on never-seen video
+        # in AP, so the anomaly logit starts AT the zero-shot logit, log p(crime prompts) - log p(normal
+        # prompts) of the raw frame, and the network learns only a correction (zero-initialised head).
+        self.zs = zs_text is not None
+        if self.zs:
+            self.register_buffer("zs_text", zs_text.float())
+            self.register_buffer("zs_normal", zs_normal.bool())
+            self.zs_w = nn.Parameter(torch.ones(()))
+            nn.init.zeros_(self.anomaly.weight)
+            nn.init.zeros_(self.anomaly.bias)
 
-    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    def zs_logit(self, x: torch.Tensor) -> torch.Tensor:
+        lp = torch.log_softmax(100.0 * F.normalize(x[..., :512], dim=-1) @ self.zs_text.T, -1)
+        return torch.logsumexp(lp[..., ~self.zs_normal], -1) - torch.logsumexp(lp[..., self.zs_normal], -1)
+
+    def forward(self, x: torch.Tensor, with_ahead: bool = False):
         h = self.inp(x)
         for b in self.blocks:
             h = b(h)
         h = self.norm(h)
-        return self.anomaly(h).squeeze(-1), self.cls(h)            # (B, T), (B, T, C)
+        a = self.anomaly(h).squeeze(-1)
+        if self.zs:
+            a = a + self.zs_w * self.zs_logit(x)
+        out = (a, self.cls(h))                                     # (B, T), (B, T, C)
+        if with_ahead:
+            z = self.ahead(h) if self.ahead is not None else None
+            if z is not None and self.monotone:
+                log_surv = torch.cumsum(F.logsigmoid(-z), -1)                    # log prod (1 - h_i)
+                p = (-torch.expm1(log_surv)).clamp(1e-6, 1 - 1e-6)
+                z = torch.log(p) - torch.log1p(-p)                               # back to logits
+            return (*out, z)
+        return out
 
 
 def topk_k(lengths: torch.Tensor) -> torch.Tensor:

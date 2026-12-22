@@ -31,9 +31,10 @@ Ponto de partida declarado: já usou scikit-learn (regressão, classificação, 
 | 2026-12-20 | 4 | Supervisão fraca e MIL, modelos causais (TCN), alarme conformal por janelas, viés de cena | `src/dss/surveillance/`, `scripts/analyze_ucf.py` |
 | 2026-12-20 | 4 | Do modelo ao operador: tempo causal na interface, limiar por período, mostrar limites | `demo/cctv.html` |
 | 2026-12-20 | 4 | Diferença treino/produção, validar features, streaming causal = vídeo inteiro, modelo de ameaça de uma app de câmaras | `src/dss/app/`, `scripts/validate_app_features.py` |
+| 2026-12-22 | 4 | Generalização entre conjuntos, zero-shot com CLIP, aprender só a correção, treinar menos, variância entre sementes, um teste gasta-se | `src/dss/surveillance/model.py`, `scripts/final_eval.py` |
 
 ## Perguntas que fiz / temas pouco claros
-- (nenhuma ainda; o utilizador ainda não leu as lições 02–11)
+- (nenhuma ainda; o utilizador ainda não leu as lições 02–14)
 
 ## Exame final
 - Por fazer.

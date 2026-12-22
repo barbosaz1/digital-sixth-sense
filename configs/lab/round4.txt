@@ -1,0 +1,15 @@
+# rest of round 2 (interrupted at 01:00) + round 3, in one queue
+--name scene8_225 --scene 8 225
+--name scene56_900 --scene 56 900
+--name scene225_text --scene 225 --text
+--name scene225_wema --scene 225 --wema 0.999
+--name stu --scene 225 --teacher teachcv0_s0 teachcv1_s0 --ahead 5 10 --monotone
+--name stu_kd05 --scene 225 --teacher teachcv0_s0 teachcv1_s0 --kd 0.5 --ahead 5 10 --monotone
+--name stu_free --scene 225 --teacher teachcv0_s0 teachcv1_s0 --ahead 5 10
+--name stu_noahead --scene 225 --teacher teachcv0_s0 teachcv1_s0
+--name scene225 --scene 225 --seed 1
+--name scene225 --scene 225 --seed 2
+--name text --text --seed 1
+--name text --text --seed 2
+--name dil32 --dilations 1 2 4 8 16 32 --seed 1
+--name dil32 --dilations 1 2 4 8 16 32 --seed 2

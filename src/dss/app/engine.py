@@ -1,13 +1,14 @@
 """The model behind the CCTV app: raw RGB frames in, anomaly score and event type out.
 
-Features. The cycle-10 model was trained on VadCLIP's released UCF-Crime features. We checked
+Features. The models were trained on VadCLIP's released UCF-Crime features. We checked
 (docs/cycles/12-cctv-app.md) that those are CLIP ViT-B/16 image embeddings of ONE frame every 16
 (frame 16 i, 30 fps), resized to 340x256 and centre-cropped to 224x224. Cosine similarity between
 our features and the released ones is ~0.99. So the app samples one frame every 16/30 s = 0.533 s
 from any source, whatever its frame rate, and builds the same features.
 
-Scores. Mean of the 3 seeds of the causal TCN (probabilities and class softmax), then the mean of
-the last 3 scores, exactly as in the demo. Alarm thresholds come from the conformal calibration
+Scores. Mean of the bundle's causal TCNs (probabilities and class softmax), then the mean of the
+last 3 scores. Since cycle 14 each network also reads the frame's similarity to CLIP text prompts and
+starts from CLIP's zero-shot answer (docs/cycles/14-unseen-video.md); both come from the same features. Alarm thresholds come from the conformal calibration
 stored in the bundle (window maxima on held-out normal videos), one per period of the schedule.
 
 Everything is causal: the score for a frame only uses that frame and the ones before it, so the
@@ -27,7 +28,7 @@ import torch
 from PIL import Image
 
 from dss import paths
-from dss.surveillance import alarm
+from dss.surveillance import alarm, inputs
 from dss.surveillance.model import CausalAnomalyNet
 
 SNIPPET_SEC = 16 / 30                       # one model step = one sampled frame every 0.533 s
@@ -44,8 +45,18 @@ def crop_224(rgb: np.ndarray) -> np.ndarray:
     return np.asarray(img)[16:240, 58:282]
 
 
+def load_net(m: dict, text: np.ndarray | None = None, text_normal: np.ndarray | None = None) -> CausalAnomalyNet:
+    """One network of the bundle. m: {"args", "state", "in_dim"?, "zs_anchor"?}; the defaults are cycle 10's."""
+    a = m["args"]
+    zs = {"zs_text": torch.from_numpy(text), "zs_normal": torch.from_numpy(text_normal)} if m.get("zs_anchor") else {}
+    net = CausalAnomalyNet(in_dim=m.get("in_dim", 512), d=a["d_model"], dropout=a["dropout"],
+                           input_dropout=a["input_dropout"], **zs)
+    net.load_state_dict(m["state"])
+    return net.eval()
+
+
 class Engine:
-    """Loads CLIP + the 3 TCNs once. Thread-safe: cameras and uploads share one GPU."""
+    """Loads CLIP + the TCNs once. Thread-safe: cameras and uploads share one GPU."""
 
     def __init__(self, bundle: Path = BUNDLE, device: str | None = None):
         if not Path(bundle).exists():
@@ -59,12 +70,8 @@ class Engine:
         self.smooth: int = b["smooth"]
         self.window_s: float = b["window_s"]
         self.info = {k: b[k] for k in ("model", "calibration") if k in b}
-        self.models = []
-        for m in b["models"]:
-            a = m["args"]
-            net = CausalAnomalyNet(d=a["d_model"], dropout=a["dropout"], input_dropout=a["input_dropout"])
-            net.load_state_dict(m["state"])
-            self.models.append(net.to(self.device).eval())
+        self.text: np.ndarray | None = b.get("text")            # CLIP text prompts (N, 512), or None (cycle 10)
+        self.models = [load_net(m, self.text, b.get("text_normal")).to(self.device) for m in b["models"]]
         os.environ.setdefault("HF_HOME", str(paths.DATA_ROOT / "models" / "hf"))
         cached = list((Path(os.environ["HF_HOME"]) / "hub" / "models--openai--clip-vit-base-patch16").glob("snapshots/*/*.bin"))
         if cached:
@@ -101,7 +108,7 @@ class Engine:
     @torch.no_grad()
     def raw_scores(self, feats: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """(T, 512) -> ensemble probability (T,) BEFORE smoothing, class probabilities (T, C)."""
-        x = torch.from_numpy(np.asarray(feats, np.float32))[None].to(self.device)
+        x = torch.from_numpy(inputs.build(np.asarray(feats, np.float32), None, self.text))[None].to(self.device)
         ps, cs = [], []
         with self.lock:
             for m in self.models:

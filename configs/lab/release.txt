@@ -1,0 +1,10 @@
+--name zs_text --zs-anchor --text
+--name zs_text --zs-anchor --text --seed 1
+--name zs_text --zs-anchor --text --seed 2
+--name zs_text --zs-anchor --text --seed 3
+--name zs_text --zs-anchor --text --seed 4
+--name zs_text_e8 --zs-anchor --text --epochs 8
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 1
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 2
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 3
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 4

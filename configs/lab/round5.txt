@@ -1,0 +1,9 @@
+# round 5: confirm the multi-scale scene with more seeds, try 4 scales and the best scene with k32
+--name scene56_900 --scene 56 900 --seed 1
+--name scene56_900 --scene 56 900 --seed 2
+--name scene8_225 --scene 8 225 --seed 1
+--name scene8_225 --scene 8 225 --seed 2
+--name scene4x --scene 8 56 225 900
+--name scene56_900_k32 --scene 56 900 --k-div 32
+--name scene4x --scene 8 56 225 900 --seed 1
+--name scene4x --scene 8 56 225 900 --seed 2

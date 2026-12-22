@@ -28,7 +28,6 @@ scripts/install_app_launcher.sh
 | Telemóvel | Android: uma app como «IP Webcam» e o endereço que ela mostra, por exemplo `http://192.168.1.20:8080/video`. |
 | USB | `/dev/video0`, `/dev/video1`… (Linux). |
 | Endereço completo | Tudo o que o ffmpeg abre: `rtsp://`, `rtsps://`, `http(s)://` (MJPEG ou HLS `.m3u8`), `rtmp://`, `srt://`, `udp://`. |
-| Vídeo de demonstração | Vídeos de teste do UCF-Crime tocados em ciclo, para experimentar sem câmara. |
 
 Se o teste falhar:
 - confirme o IP e a porta (normalmente 554)
@@ -104,7 +103,7 @@ O botão "Remover" de uma análise apaga só a cópia da aplicação, nunca o fi
 - **Viés de cena:** reage também ao tipo de sítio (por exemplo, uma loja vazia à noite).
 - **Treino:** foi treinado com CCTV de baixa resolução (UCF-Crime). Noutros sítios, verifique antes de
   confiar.
-- **Velocidade:** com GPU (RTX 3060) dá para ~17 câmaras a tempo real. Só com CPU (4 threads), ~1
+- **Velocidade:** com GPU (RTX 3060) dá para ~14 câmaras em tempo real. Só com CPU (4 threads), ~1
   câmara.
 
-Como funciona por dentro e a validação: `docs/cycles/12-cctv-app.md`.
+Como funciona por dentro e a validação: `docs/cycles/12-cctv-app.md`. O modelo atual: `docs/cycles/14-unseen-video.md`.

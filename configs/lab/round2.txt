@@ -1,0 +1,10 @@
+--name teachcv0 --noncausal --scene 225 --nfolds 2 --fold 0
+--name teachcv1 --noncausal --scene 225 --nfolds 2 --fold 1
+--name base --seed 1
+--name scene225 --scene 225 --seed 1
+--name base --seed 2
+--name scene225 --scene 225 --seed 2
+--name scene8_225 --scene 8 225
+--name scene56_900 --scene 56 900
+--name scene225_text --scene 225 --text
+--name scene225_wema --scene 225 --wema 0.999
