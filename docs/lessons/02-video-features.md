@@ -28,7 +28,7 @@ Ajuda nos **verbos** (o movimento), que foi onde o Markov falhou no ciclo 1.
 ## 3. Porque não treinamos a rede de imagem
 Treinar uma CNN sobre 20 milhões de frames precisa de semanas de GPU. Com features congeladas, o
 custo pesado já foi pago, e nós treinamos só a parte **temporal**: como os vetores evoluem e o que
-vem a seguir. É a estratégia de computação definida no `PROMPT.md`. A limitação é que não podemos
+vem a seguir. É a estratégia de computação definida no início do projeto. A limitação é que não podemos
 melhorar o que a rede de imagem "vê".
 
 ## 4. Amostragem temporal

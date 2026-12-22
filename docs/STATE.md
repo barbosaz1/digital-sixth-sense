@@ -21,9 +21,8 @@
 - Pipeline completo: `scripts/overnight.sh` (registo em `logs/overnight.log`).
 - Resultados: `docs/RESULTS.md`, gerado automaticamente. Figuras: `docs/figures/`.
 - Bugs conhecidos: nenhum aberto. Os bugs corrigidos estão nos documentos dos ciclos.
-- Git: repositório privado `barbosaz1/digital-sixth-sense`, conta do utilizador. Fluxo: issue → ramo →
-  PR → merge local (o merge pelo GitHub punha o email privado nos commits). Aberta: issue #5
-  (features Omnivore, bloqueada).
+- Git: repositório público `barbosaz1/digital-sixth-sense`. Fluxo: issue → ramo → PR → merge local. Os números
+  de issues e PRs até ao #14 são do repositório privado anterior.
 - Dados: 223 GB de LMDB no NVMe. Podem ir para o SSD de arquivo (só mover, ~1,5 h por USB 2.0).
 
 ## Aprendizagem
@@ -51,5 +50,4 @@
    - (a) confirmar o ganho em vídeos nunca vistos num conjunto novo (o XD-Violence já foi usado para escolher)
    - (b) features melhores para o EK-100 (issue #5, quando o servidor do KIT voltar)
    - (c) conformal por grupos para as classes raras
-4. Decidir se as referências antigas dos PRs #6 e #7 no GitHub devem ser apagadas (pedido ao suporte
-   do GitHub).
+

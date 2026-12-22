@@ -175,7 +175,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[train,dev]"   # torch with 
 
 ## How this project is run
 
-It follows a build–teach–verify protocol (`docs/PROMPT.md`): every development cycle has a lesson
+It follows a build–teach–verify protocol: every development cycle has a lesson
 (`docs/lessons/`), the implementation, a technical walkthrough and verified results
 (`docs/cycles/`). Decisions are recorded as ADRs (`docs/decisions/`). Authorship is tracked
 honestly in `docs/AUTHORSHIP.md`: the implementation was written by an AI pair-engineer

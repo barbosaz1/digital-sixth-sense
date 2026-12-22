@@ -1,7 +1,7 @@
 # Registo de aprendizagem
 
 Regra (desde 2026-12-20): não há perguntas de avaliação durante o projeto. Há um único exame
-final, secreto, com tempo limite e nota de 0 a 200 (ver `docs/PROMPT.md`, secção 4b). Este
+final, secreto, com tempo limite e nota de 0 a 200. Este
 ficheiro regista o que foi ensinado, mas nunca o conteúdo do exame.
 
 Ponto de partida declarado: já usou scikit-learn (regressão, classificação, K-Means, métricas).
