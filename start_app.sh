@@ -8,7 +8,7 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg is missing. Ubuntu: sudo apt inst
 PY=.venv/bin/python
 [ -x "$PY" ] || { echo "No .venv found. See docs/APP.md (Install)."; exit 1; }
 if [ ! -f data/app/model/cctv_bundle.pt ]; then
-  echo "The model bundle is missing: building it from the cycle-10 checkpoints…"
+  echo "The model bundle is missing: building it from the trained checkpoints…"
   "$PY" scripts/build_app_model.py
 fi
 exec "$PY" -m dss.app --open "$@"

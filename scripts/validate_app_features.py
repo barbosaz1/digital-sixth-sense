@@ -1,4 +1,4 @@
-"""Cycle 12 (issue #10): does the app, reading raw video, give the same scores as the released features?
+"""Cycles 12 and 14 (issues #10, #12): does the app, reading raw video, give the same scores as the released features?
 
 For every UCF-Crime test video on disk (the 50 of the demo), compare:
   features  our CLIP features (ffmpeg sampling + centre crop) vs VadCLIP's released centre crop (__0):
@@ -6,7 +6,7 @@ For every UCF-Crime test video on disk (the 50 of the demo), compare:
             FLIPPED horizontally, which is what cycles 10-11 were evaluated on; we report both.
   scores    the smoothed ensemble score from our features vs from the released features (__0 and __5)
   alarms    time in alarm per period, and theft videos with an alarm during the annotated event
-Output: results/cycle12_app_features.json
+Output: results/cycle14_app_features.json (cycle 12: cycle12_app_features.json)
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ def main() -> None:
         summary[f"normal_time_in_alarm_{k}"] = {"ref": round(float(np.mean([r[f"alarm_{k}_ref"] for r in normal])), 4),
                                                 "app": round(float(np.mean([r[f"alarm_{k}_app"] for r in normal])), 4),
                                                 "flip": round(float(np.mean([r[f"alarm_{k}_flip"] for r in normal])), 4)}
-    out = paths.RESULTS / "cycle12_app_features.json"
+    out = paths.RESULTS / "cycle14_app_features.json"
     out.write_text(json.dumps({"summary": summary, "videos": rows}, indent=1))
     print(json.dumps(summary, indent=1))
 

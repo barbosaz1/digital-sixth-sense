@@ -628,11 +628,10 @@ const BRANDS = {
   generic: { label: "ONVIF / RTSP", port: 554, path: () => "/" },
 };
 VIEWS.cameras = (root) => {
-  const allowFiles = S.status?.allow_files;
   root.innerHTML = `<div class="grid cols-2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
     <section class="panel"><div class="ph">${icon("live", 16)} ${t("cam_list")}</div><div id="cam-list"></div></section>
     <section class="panel"><div class="ph">${icon("plus", 16)} ${t("add_camera")}</div>
-      <div class="seg" id="kind" role="group">${["ip", "phone", "usb", "url", ...(allowFiles ? ["demo"] : [])].map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${t("kind_" + k)}</button>`).join("")}</div>
+      <div class="seg" id="kind" role="group">${["ip", "phone", "usb", "url"].map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${t("kind_" + k)}</button>`).join("")}</div>
       <div class="grid" style="margin-top:16px;gap:12px">
         <label class="f">${t("name")}<input class="in" id="c-name" placeholder="${getLang() === "pt" ? "Entrada, Caixa, Armazém…" : "Entrance, Till, Storage…"}" maxlength="60"></label>
         <div id="c-fields" class="grid" style="gap:12px"></div>
@@ -640,7 +639,7 @@ VIEWS.cameras = (root) => {
         <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="c-test" type="button">${icon("check", 15)} ${t("test")}</button><button class="btn primary" id="c-add" type="button">${icon("plus", 15)} ${t("add")}</button></div>
         <div id="c-result" class="sub" aria-live="polite"></div>
       </div></section></div>`;
-  let kind = "ip", demo = [];
+  let kind = "ip";
   const F = (id) => $("#" + id)?.value?.trim() ?? "";
   const fields = () => {
     const box = $("#c-fields"), help = $("#c-help");
@@ -657,12 +656,7 @@ VIEWS.cameras = (root) => {
       preview();
     } else if (kind === "phone") { box.innerHTML = `<label class="f">${t("address")}<input class="in mono" id="c-url" placeholder="http://192.168.1.20:8080/video"></label>`; help.textContent = t("phone_help"); }
     else if (kind === "usb") { box.innerHTML = `<label class="f">${t("address")}<input class="in mono" id="c-url" value="/dev/video0"></label>`; help.textContent = t("usb_help"); }
-    else if (kind === "url") { box.innerHTML = `<label class="f">${t("address")}<input class="in mono" id="c-url" placeholder="rtsp://user:password@192.168.1.10:554/stream"></label>`; help.textContent = t("url_help"); }
-    else {
-      box.innerHTML = `<label class="f">${t("kind_demo")}<select class="in" id="c-url">${demo.map((d) => `<option value="${esc(d.path)}">${esc(d.name)}</option>`).join("")}</select></label>`;
-      help.textContent = t("demo_help");
-      $("#c-url").onchange = () => { if (!F("c-name")) $("#c-name").placeholder = $("#c-url").selectedOptions[0]?.text || ""; };
-    }
+    else { box.innerHTML = `<label class="f">${t("address")}<input class="in mono" id="c-url" placeholder="rtsp://user:password@192.168.1.10:554/stream"></label>`; help.textContent = t("url_help"); }
     $("#c-result").textContent = "";
   };
   const build = (mask) => {
@@ -683,14 +677,13 @@ VIEWS.cameras = (root) => {
   };
   $("#c-add").onclick = async () => {
     const url = build(false); if (!url) return result(t("address") + "?", true);
-    const name = F("c-name") || (kind === "demo" ? $("#c-url").selectedOptions[0]?.text : "") || (kind === "ip" ? F("c-ip") : "Camera");
+    const name = F("c-name") || (kind === "ip" ? F("c-ip") : "Camera");
     result(`<span class="dot warn pulse"></span> ${t("connecting")}…`);
     try { await api.post("/api/cameras", { name, url }); result(`<span class="dot ok"></span> ${t("saved")}`); $("#c-name").value = ""; if ($("#c-pass")) $("#c-pass").value = ""; list(); }
     catch (e) { result(esc(e.message), true); }
   };
   const list = async () => {
-    const r = await api.get("/api/cameras"); demo = r.demo_videos || [];
-    if (kind === "demo") fields();
+    const r = await api.get("/api/cameras");
     $("#cam-list").innerHTML = r.cameras.length ? `<div class="scroll-x"><table><thead><tr><th>${t("name")}</th><th>${t("address")}</th><th>${t("enabled")}</th><th></th></tr></thead><tbody>${r.cameras.map((c) => {
       const tr = S.tracks.find((x) => x.id === c.id);
       return `<tr data-id="${esc(c.id)}"><td><span class="dot ${tr?.status === "live" ? "ok" : tr?.status === "error" ? "bad" : c.enabled ? "warn" : ""}" title="${esc(tr?.error || "")}"></span> <b>${esc(c.name)}</b>${tr?.error ? `<div class="sub" style="color:var(--red)">${esc(tr.error)}</div>` : ""}</td>
@@ -827,12 +820,12 @@ VIEWS.about = (root) => {
   const pt = getLang() === "pt";
   const steps = pt ? [
     ["Imagem", "De 0,53 em 0,53 s (1 imagem em cada 16, a 30 fps) a aplicação tira uma imagem da câmara ou do vídeo."],
-    ["Descrição", "Um modelo de visão (CLIP ViT-B/16) transforma a imagem em 512 números que descrevem a cena."],
-    ["Anomalia", "Uma rede causal (TCN) olha para os últimos ~34 s e dá um score de 0 a 1. Só usa o passado: funciona ao vivo."],
+    ["Descrição", "Um modelo de visão (CLIP ViT-B/16) transforma a imagem em 512 números que descrevem a cena e compara-a com frases como «um assalto» ou «uma rua normal»."],
+    ["Anomalia", "Dez redes causais (TCN) olham para os últimos ~34 s e a média delas dá um score de 0 a 1. Só usam o passado: funciona ao vivo."],
     ["Alarme", "Se o score passa o limiar do período atual (aberto, a fechar, fechado), há alarme e fica registado."]]
     : [["Frame", "Every 0.53 s (1 frame in 16 at 30 fps) the app takes one frame from the camera or video."],
-      ["Description", "A vision model (CLIP ViT-B/16) turns the frame into 512 numbers that describe the scene."],
-      ["Anomaly", "A causal network (TCN) looks at the last ~34 s and gives a score from 0 to 1. It only uses the past, so it works live."],
+      ["Description", "A vision model (CLIP ViT-B/16) turns the frame into 512 numbers that describe the scene and compares it with phrases such as “a robbery” or “a normal street”."],
+      ["Anomaly", "Ten causal networks (TCN) look at the last ~34 s and their average gives a score from 0 to 1. They only use the past, so it works live."],
       ["Alarm", "If the score passes the threshold of the current period (open, closing, closed), an alarm is raised and logged."]];
   root.innerHTML = `<div class="grid">
     <section class="panel"><div class="steps">${steps.map(([h, p], i) => `<div class="step"><div class="n">0${i + 1}</div><h4>${h}</h4><p>${p}</p></div>`).join("")}</div></section>
@@ -840,8 +833,9 @@ VIEWS.about = (root) => {
       <h3 style="margin-top:0">O que a «previsão» quer dizer</h3>
       <p>O modelo deteta o que está a acontecer <b>agora</b>, com base nos últimos segundos. Às vezes o score sobe antes do evento (por exemplo, quando alguém se aproxima de uma caixa), mas isto não é uma previsão garantida do futuro. A <b>tendência</b> diz se o risco está a subir ou a descer nos últimos 10 s. O <b>tipo provável</b> só tem sentido durante um alarme.</p>
       <h3>Quão bom é</h3>
-      <ul><li>Testado em 290 vídeos de câmaras reais que o modelo nunca viu (UCF-Crime): AUC 0,84 em todas as anomalias e 0,92 em furtos e roubos.</li>
-      <li>Num horário de loja fechada, 38 de 44 vídeos de furto dão alarme durante o evento, com ~5% do tempo em alarme em vídeos normais.</li>
+      <ul><li>Testado em 200 vídeos de câmaras reais que nunca serviram para treinar nem para escolher (UCF-Crime): AUC 0,88 em todas as anomalias e 0,95 em furtos e roubos (1 é perfeito, 0,5 é ao acaso).</li>
+      <li>Em 800 vídeos de outro tipo (XD-Violence: filmes, notícias, internet), sem treinar neles: AUC 0,85.</li>
+      <li>Num horário de loja fechada, 36 de 44 vídeos de furto dão alarme durante o evento. Em vídeos normais, conte com um alarme falso em cerca de 18% dos minutos.</li>
       <li>A aplicação calcula as mesmas descrições a partir do vídeo bruto (semelhança 0,99 com as originais) e os mesmos alarmes nesses vídeos.</li></ul>
       <h3>Limites conhecidos</h3>
       <ul><li><b>Viés de cena:</b> o modelo também reage ao tipo de sítio (por exemplo, uma loja à noite), não só ao momento do furto.</li>
@@ -853,8 +847,9 @@ VIEWS.about = (root) => {
       <h3 style="margin-top:0">What the “prediction” means</h3>
       <p>The model detects what is happening <b>now</b>, from the last few seconds. Sometimes the score rises before the event (for example, when someone approaches a till), but it is not a guaranteed forecast. The <b>trend</b> says whether the risk is rising or falling over the last 10 s. The <b>likely type</b> only makes sense during an alarm.</p>
       <h3>How good it is</h3>
-      <ul><li>Tested on 290 real CCTV videos the model never saw (UCF-Crime): AUC 0.84 on all anomalies and 0.92 on theft and robbery.</li>
-      <li>With the closed-store schedule, 38 of 44 theft videos raise an alarm during the event, with ~5% of the time in alarm on normal videos.</li>
+      <ul><li>Tested on 200 real CCTV videos never used for training or for choosing the model (UCF-Crime): AUC 0.88 on all anomalies and 0.95 on theft and robbery (1 is perfect, 0.5 is chance).</li>
+      <li>On 800 videos of another kind (XD-Violence: films, news, internet), without training on them: AUC 0.85.</li>
+      <li>With the closed-store schedule, 36 of 44 theft videos raise an alarm during the event. On normal video, expect a false alarm in about 18% of the minutes.</li>
       <li>The app computes the same descriptions from raw video (0.99 similarity with the originals) and the same alarms on those videos.</li></ul>
       <h3>Known limits</h3>
       <ul><li><b>Scene bias:</b> the model also reacts to the kind of place (e.g. a shop at night), not only to the moment of the theft.</li>
