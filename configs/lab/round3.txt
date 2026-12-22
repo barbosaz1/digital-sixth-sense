@@ -1,0 +1,12 @@
+# round 3: causal students distilled from the cross-fitted non-causal teacher (needs teachcv0/1 from round 2)
+--name stu --scene 225 --teacher teachcv0_s0 teachcv1_s0 --ahead 5 10 --monotone
+--name stu_kd05 --scene 225 --teacher teachcv0_s0 teachcv1_s0 --kd 0.5 --ahead 5 10 --monotone
+--name stu_free --scene 225 --teacher teachcv0_s0 teachcv1_s0 --ahead 5 10
+--name stu_noahead --scene 225 --teacher teachcv0_s0 teachcv1_s0
+# repeat with the right flag (round 2 had them without --scene), and more seeds for the XD winners
+--name scene225 --scene 225 --seed 1
+--name scene225 --scene 225 --seed 2
+--name text --text --seed 1
+--name text --text --seed 2
+--name dil32 --dilations 1 2 4 8 16 32 --seed 1
+--name dil32 --dilations 1 2 4 8 16 32 --seed 2

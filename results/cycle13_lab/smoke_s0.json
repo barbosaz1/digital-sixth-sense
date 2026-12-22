@@ -1,0 +1,105 @@
+{
+ "name": "smoke",
+ "seed": 0,
+ "args": {
+  "name": "smoke",
+  "seed": 0,
+  "d_model": 256,
+  "dropout": 0.3,
+  "input_dropout": 0.2,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "lr": 0.0002,
+  "wd": 0.01,
+  "epochs": 1,
+  "batch": 16,
+  "max_len": 2048,
+  "k_div": 16,
+  "scene": [
+   8.0,
+   225.0
+  ],
+  "text": true,
+  "noncausal": false,
+  "teacher": [],
+  "fold": 0,
+  "nfolds": 2,
+  "monotone": true,
+  "wema": 0.99,
+  "kd": 1.0,
+  "ahead": [
+   5.0,
+   10.0
+  ],
+  "tta": [
+   5
+  ]
+ },
+ "best_epoch": 0,
+ "minutes": 1.8,
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 3.1972685076973657,
+   "auc": 0.6030875065897696,
+   "auc_anomalous_only": 0.5271552558429425,
+   "auc_theft": 0.5113244245047781
+  }
+ ],
+ "in_dim": 1552,
+ "dev_last_epoch": {
+  "auc": 0.6030875065897696,
+  "auc_anomalous_only": 0.5271552558429425,
+  "auc_theft": 0.5113244245047781,
+  "ap": 0.14362849238275804
+ },
+ "dev": {
+  "auc": 0.6030875065897696,
+  "ap": 0.14362849238275804,
+  "auc_anomalous_only": 0.5271552558429425,
+  "auc_theft": 0.5113244245047781,
+  "video_auc": 0.7150617283950618,
+  "antic_within_5s_from_p": 0.6543680994413746,
+  "antic_videos": 23,
+  "antic_vs_normal_5s_from_p": 0.5961071039112897,
+  "antic_within_10s_from_p": 0.699876611165148,
+  "antic_vs_normal_10s_from_p": 0.6398669550324793,
+  "antic_within_5s_head": 0.4463000769176438,
+  "antic_vs_normal_5s_head": 0.5318677492675364,
+  "antic_within_10s_head": 0.42200427015881065,
+  "antic_vs_normal_10s_head": 0.5208424802752284,
+  "normal_time_in_alarm": {
+   "0.02": 0.00733120491900201,
+   "0.05": 0.028024122029088328,
+   "0.2": 0.07638642544637578
+  }
+ },
+ "final": {
+  "auc": 0.7551565027489774,
+  "ap": 0.14515904234345084,
+  "auc_anomalous_only": 0.5725008385823426,
+  "auc_theft": 0.8465948483207556,
+  "video_auc": 0.7482706766917293,
+  "antic_within_5s_from_p": 0.6575914404215057,
+  "antic_videos": 48,
+  "antic_vs_normal_5s_from_p": 0.7275447424604471,
+  "antic_within_10s_from_p": 0.6600737326028386,
+  "antic_vs_normal_10s_from_p": 0.7998744872294041,
+  "antic_within_5s_head": 0.42418158132615313,
+  "antic_vs_normal_5s_head": 0.5531439189049476,
+  "antic_within_10s_head": 0.38237267936316766,
+  "antic_vs_normal_10s_head": 0.5469752475968265,
+  "normal_time_in_alarm": {
+   "0.02": 0.00021849736242469643,
+   "0.05": 0.0011549146299591098,
+   "0.2": 0.012922558291974903
+  }
+ },
+ "dev_videos": 90,
+ "final_videos": 200
+}

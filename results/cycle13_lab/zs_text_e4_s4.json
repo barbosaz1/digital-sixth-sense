@@ -1,0 +1,114 @@
+{
+ "name": "zs_text_e4",
+ "seed": 4,
+ "args": {
+  "name": "zs_text_e4",
+  "seed": 4,
+  "d_model": 256,
+  "dropout": 0.3,
+  "input_dropout": 0.2,
+  "dilations": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "lr": 0.0002,
+  "wd": 0.01,
+  "epochs": 4,
+  "batch": 16,
+  "max_len": 2048,
+  "k_div": 16,
+  "scene": [],
+  "text": true,
+  "cut": 0.0,
+  "noncausal": false,
+  "teacher": [],
+  "fold": -1,
+  "nfolds": 0,
+  "monotone": false,
+  "zs_anchor": true,
+  "wema": 0.0,
+  "kd": 1.0,
+  "ahead": [],
+  "tta": [
+   5
+  ]
+ },
+ "best_epoch": 3,
+ "minutes": 1.7,
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 3.662279070748223,
+   "auc": 0.7335484877137471,
+   "auc_anomalous_only": 0.6384282874524236,
+   "auc_theft": 0.6749907201057349
+  },
+  {
+   "epoch": 1,
+   "loss": 2.634663218922085,
+   "auc": 0.7438534794101826,
+   "auc_anomalous_only": 0.6364007563114427,
+   "auc_theft": 0.6947197274374081
+  },
+  {
+   "epoch": 2,
+   "loss": 2.096281819873386,
+   "auc": 0.7430031910003876,
+   "auc_anomalous_only": 0.6290381302386878,
+   "auc_theft": 0.6947405730445289
+  },
+  {
+   "epoch": 3,
+   "loss": 1.9175859636730619,
+   "auc": 0.7492430429588846,
+   "auc_anomalous_only": 0.6302257653453333,
+   "auc_theft": 0.7097350155801068
+  }
+ ],
+ "in_dim": 528,
+ "dev_last_epoch": {
+  "auc": 0.7492430429588846,
+  "auc_anomalous_only": 0.6302257653453333,
+  "auc_theft": 0.7097350155801068,
+  "ap": 0.3100487793800848
+ },
+ "dev": {
+  "auc": 0.7492430429588846,
+  "ap": 0.3100487793800848,
+  "auc_anomalous_only": 0.6302257653453333,
+  "auc_theft": 0.7097350155801068,
+  "video_auc": 0.9022222222222223,
+  "antic_within_5s_from_p": 0.5976952571187161,
+  "antic_videos": 23,
+  "antic_vs_normal_5s_from_p": 0.7824796683877918,
+  "antic_within_10s_from_p": 0.5810684003266289,
+  "antic_vs_normal_10s_from_p": 0.8175048326970374,
+  "normal_time_in_alarm": {
+   "0.02": 0.0009459619250325174,
+   "0.05": 0.01844625753813409,
+   "0.2": 0.11883646683221
+  }
+ },
+ "final": {
+  "auc": 0.8440853802942572,
+  "ap": 0.2336519365034997,
+  "auc_anomalous_only": 0.6272836351158653,
+  "auc_theft": 0.9225011887601406,
+  "video_auc": 0.9010526315789473,
+  "antic_within_5s_from_p": 0.507779740398803,
+  "antic_videos": 48,
+  "antic_vs_normal_5s_from_p": 0.8430223984600788,
+  "antic_within_10s_from_p": 0.49416031272926797,
+  "antic_vs_normal_10s_from_p": 0.8489717849489704,
+  "normal_time_in_alarm": {
+   "0.02": 0.0007179199051097169,
+   "0.05": 0.005556075787370852,
+   "0.2": 0.07987639292068546
+  }
+ },
+ "dev_videos": 90,
+ "final_videos": 200
+}

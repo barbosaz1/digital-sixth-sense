@@ -1,0 +1,13 @@
+# round 7: is the seed-2 result of zs_text (best epoch 3, best on XD) luck, or does short training generalise better?
+--name zs_text --zs-anchor --text --seed 3
+--name zs_text --zs-anchor --text --seed 4
+--name zs_text_e4 --zs-anchor --text --epochs 4
+--name zs_text_e4 --zs-anchor --text --epochs 4 --seed 1
+--name zs_text_e4 --zs-anchor --text --epochs 4 --seed 2
+--name zs_text_e4 --zs-anchor --text --epochs 4 --seed 3
+--name zs_text_e4 --zs-anchor --text --epochs 4 --seed 4
+--name zs_text_e8 --zs-anchor --text --epochs 8
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 1
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 2
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 3
+--name zs_text_e8 --zs-anchor --text --epochs 8 --seed 4

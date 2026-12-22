@@ -1,0 +1,5 @@
+# rest of round 5 (hung on shared memory 2026-12-21); run ONE at a time
+--name scene56_900_k32 --scene 56 900 --k-div 32
+--name scene4x --scene 8 56 225 900
+--name scene4x --scene 8 56 225 900 --seed 1
+--name scene4x --scene 8 56 225 900 --seed 2

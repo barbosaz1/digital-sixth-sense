@@ -1,0 +1,7 @@
+# round 6: zero-shot anchor (the anomaly logit starts at CLIP zero-shot; the TCN learns a correction)
+--name zs --zs-anchor
+--name zs_text --zs-anchor --text
+--name zs --zs-anchor --seed 1
+--name zs_text --zs-anchor --text --seed 1
+--name zs --zs-anchor --seed 2
+--name zs_text --zs-anchor --text --seed 2

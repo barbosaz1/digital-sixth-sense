@@ -1,0 +1,10 @@
+# round 1 (seed 0): one idea at a time against the cycle-10 configuration
+--name base
+--name tta2 --tta 0 5
+--name scene56 --scene 56
+--name scene225 --scene 225
+--name text --text
+--name k8 --k-div 8
+--name k32 --k-div 32
+--name dil32 --dilations 1 2 4 8 16 32
+--name teacher --noncausal
