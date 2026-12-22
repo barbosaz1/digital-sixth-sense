@@ -23,6 +23,10 @@ investigação marcadas "utilizador" foram tomadas por ele.
 | 2026-12-20 | Ciclos 8–11: pesquisa, ensemble, deteção de objetos, modelo e demo de câmaras, análises | IA |
 | 2026-12-20 | Aplicação com interface gráfica para qualquer câmara, upload e câmara do dispositivo; estilo das 3 referências do Pinterest; aplicação web local; PT e EN; download do CLIP | **Utilizador** |
 | 2026-12-20 | Ciclo 12: aplicação (servidor, interface, validação das features, testes, guia) | IA |
+| 2026-12-21 | Pedir previsão do que vem a seguir além das anomalias, comparação com a concorrência e só câmaras reais | **Utilizador** |
+| 2026-12-21 | Downloads do UCA e das features do XD-Violence | **Utilizador** (autorizou) |
+| 2026-12-22 | Ciclos 13–14: pesquisa, experiências, escolha do modelo, teste final, integração na aplicação | IA |
+| 2026-12-22 | Decisão de preparar a versão pública | **Utilizador** (licença MIT proposta pela IA) |
 
 Código escrito ou alterado pelo utilizador: nenhum até agora.
 Experiências corridas pelo utilizador: nenhuma até agora.

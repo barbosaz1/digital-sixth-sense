@@ -1,6 +1,6 @@
 # Estado do projeto — Digital Sixth Sense
 
-Última atualização: 2026-12-20, fim da tarde (ciclos 8–11)
+Última atualização: 2026-12-22 (ciclos 13–14 e preparação da versão pública)
 
 ## Desenvolvimento
 - Feito e verificado (ciclos 1–6):
@@ -15,7 +15,9 @@
   9. caixas de objetos com OWLv2 na demo (issue #2)
   10. furtos e anomalias em câmaras (UCF-Crime), alarme conformal por horário (issue #3)
   11. demo de câmaras com vídeos reais (`demo/cctv.html`, issue #4)
-- Testes: `.venv/bin/python -m pytest`, 49 verdes.
+  12. aplicação de câmaras (issue #10)
+  13. e 14. vídeos nunca vistos e próximo evento (issues #12 e #13): `docs/cycles/14-unseen-video.md`
+- Testes: `.venv/bin/python -m pytest`, 51 verdes.
 - Pipeline completo: `scripts/overnight.sh` (registo em `logs/overnight.log`).
 - Resultados: `docs/RESULTS.md`, gerado automaticamente. Figuras: `docs/figures/`.
 - Bugs conhecidos: nenhum aberto. Os bugs corrigidos estão nos documentos dos ciclos.
@@ -25,7 +27,7 @@
 - Dados: 223 GB de LMDB no NVMe. Podem ir para o SSD de arquivo (só mover, ~1,5 h por USB 2.0).
 
 ## Aprendizagem
-- Lições escritas: 01–12 (`docs/lessons/`). O utilizador ainda não leu as lições 02–12.
+- Lições escritas: 01–12 e 14 (`docs/lessons/`; a 14 cobre os ciclos 13 e 14). O utilizador ainda não leu as lições 02–14.
 - Avaliação: um único exame final, secreto, com tempo, 0–200. Nenhuma pergunta foi escrita ou
   guardada.
 
@@ -37,16 +39,16 @@
 
 ## Aplicação (ciclo 12, issue #10)
 - `./start_app.sh` → http://127.0.0.1:8770. Guia: `docs/APP.md`. Estado em `data/app/` (fora do git).
-- Câmaras de demonstração já adicionadas (vídeos de teste em ciclo): Loja · Caixa, Entrada, Armazém,
-  Rua. Podem ser removidas na página Câmaras.
+- As câmaras de demonstração foram tiradas a pedido do utilizador: só há câmaras reais.
+- Modelo: 10 redes do ciclo 14. O anterior está em `data/app/model/cctv_bundle.cycle10.pt`.
 - Falta testar com uma câmara IP real, uma webcam real e no Windows.
 
 ## Próxima sessão (decisões do utilizador)
-1. Ler as lições 02–12 e os documentos dos ciclos. Perguntar o que não estiver claro.
+1. Ler as lições 02–14 e os documentos dos ciclos. Perguntar o que não estiver claro.
 2. Ver as demos: `.venv/bin/python scripts/serve_demo.py` → http://127.0.0.1:8765 (cozinha) e
    /cctv.html (câmaras).
 3. Escolher a direção seguinte:
-   - (a) reduzir o viés de cena no UCF-Crime (por exemplo, normalizar o score pela própria câmara)
+   - (a) confirmar o ganho em vídeos nunca vistos num conjunto novo (o XD-Violence já foi usado para escolher)
    - (b) features melhores para o EK-100 (issue #5, quando o servidor do KIT voltar)
    - (c) conformal por grupos para as classes raras
 4. Decidir se as referências antigas dos PRs #6 e #7 no GitHub devem ser apagadas (pedido ao suporte

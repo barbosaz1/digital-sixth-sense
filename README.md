@@ -11,7 +11,7 @@ against what really happened and re-calibrates on the fly (adaptive conformal in
 Benchmark: EPIC-KITCHENS-100 action anticipation (100 h of kitchen video, 3806 verb–noun actions).
 Hardware: a single RTX 3060 (12 GB), 16 GB RAM.
 
-> Status: research prototype (cycles 1–12 done, 2026-12-20). All numbers below were produced by the code
+> Status: research prototype (cycles 1–14 done, 2026-12-22). All numbers below were produced by the code
 > in this repository on the author's machine; nothing is copied from papers except where labelled.
 > Full tables: [`docs/RESULTS.md`](docs/RESULTS.md).
 
@@ -29,7 +29,7 @@ Hardware: a single RTX 3060 (12 GB), 16 GB RAM.
 | Live demo | plays a held-out video beside what the system predicts every 0.25 s, from the past only: next action, imminence, conformal sets, the online validation loop | `scripts/export_demo.py`, `demo/index.html` |
 | Search & ensemble | random hyperparameter search chosen on the tune split only, seed ensembles (mean log-probabilities) | `scripts/hparam_search.py`, `scripts/ensemble_preds.py` |
 | Object boxes | open-vocabulary detection (OWLv2) drawn over the demo videos; objects the model expects next are highlighted | `scripts/detect_objects.py` |
-| CCTV anomaly & theft | causal TCN on UCF-Crime CLIP features (weak labels, MIL), conformal alarm threshold, opening-hours schedule | `src/dss/surveillance/`, `scripts/train_ucf.py` |
+| CCTV anomaly & theft | causal TCNs that start from CLIP's zero-shot answer and learn a correction (weak labels, MIL), conformal alarm threshold, opening-hours schedule | `src/dss/surveillance/`, `scripts/ucf_lab.py` |
 | CCTV demo | real UCF-Crime test videos with the live score, alarm by hour of day, likely class and object boxes | `scripts/export_cctv_demo.py`, `demo/cctv.html` |
 | CCTV app | local web app for anyone: upload a video, use this device's camera, or connect IP / USB / phone cameras; live alarms, event log, schedule (PT/EN) | `src/dss/app/`, `start_app.sh`, [`docs/APP.md`](docs/APP.md) |
 
@@ -67,19 +67,32 @@ the analysis. EK-100 validation, τ_a = 1 s, mean top-5 recall (%), mean ± std 
    action (within seed noise). Averaging 5 seeds adds +0.4 action, +1.8 verb and +1.0 on unseen
    actions.
 
-### Second scenario: theft and anomalies on security cameras (UCF-Crime, official test set, 3 seeds)
+### Second scenario: theft and anomalies on security cameras
 
-| Causal model, past only | Frame AUC | Theft family AUC | AUC inside anomalous videos |
+All models are causal (they see the past only) and trained on UCF-Crime with video-level labels.
+
+| Model | UCF-Crime, 200 held-out videos: AUC | same, theft family | XD-Violence, no training there: AUC / AP |
 |---|---|---|---|
-| TCN + MIL on VadCLIP CLIP features | 0.838 ± 0.012 | 0.922 ± 0.008 | 0.609 ± 0.022 |
+| TCN on CLIP features (cycle 10, 3 seeds) | 0.882 | 0.956 | 0.779 / 0.403 |
+| **+ zero-shot start + text prompts, 10 networks (cycle 14)** | 0.881 | 0.949 | **0.849 / 0.603** |
+| ABD-CLIP (published) | – | – | 0.811 / 0.527 |
 
-- The conformal alarm keeps false alarms near the chosen budget (0.02 → 0.030, 0.05 → 0.053, 0.20 →
-  0.179 of normal minutes), and the budget follows the store's opening hours.
-- **Scene bias, measured:** anomalous videos score high long before the event (AUC 0.93 against normal
+- **No gain on familiar footage, a clear one on unfamiliar footage.** On UCF-Crime the two models tie (paired 95 % CI
+  of the difference −0.017 to +0.015). On XD-Violence (films, news, internet) the new one is much better.
+- **Read the XD-Violence column with care:** it was looked at while choosing the model (the number of epochs came from
+  it), so it is optimistic. A claim to beat other methods needs a dataset we have never used.
+- On all 290 official UCF-Crime test videos the model gets 0.853, but 90 of them were used for model choices. Offline
+  methods that see the whole video do better: VadCLIP reports 0.880 with the same features, recent work up to ~0.92.
+- **Predicting the next event is still weak:** 20 % right at 2 s against 15 % by chance, and most of that is
+  recognising the present. Warning *before* an anomaly is close to chance (AUC 0.55 within the same video). Neither is
+  in the app. Details and failed ideas: [`docs/cycles/14-unseen-video.md`](docs/cycles/14-unseen-video.md).
+
+- The conformal alarm keeps false alarms near the chosen budget (0.02 → 0.032, 0.05 → 0.046, 0.20 →
+  0.184 of normal minutes), and the budget follows the store's opening hours.
+- **Scene bias, measured on the cycle-10 model:** anomalous videos score high long before the event (AUC 0.93 against normal
   videos), so "alarms before the event" are not reported as early warning. Compared within the same
   video, theft scores do rise about 12 s before the annotated start; other classes do not. Only 21
   videos: a lead, not a conclusion.
-- Offline methods with the same features reach 0.880 (VadCLIP); the gap is the price of running live.
 
 <p align="center"><img src="docs/figures/ucf_onset_profile.png" width="560" alt="Anomaly score minus the video median around the annotated start: theft videos rise about 12 seconds before the start, other anomalies only at the start"></p>
 
@@ -123,8 +136,11 @@ It shows:
 
 Everything stays on the machine (127.0.0.1 by default; `--lan` adds an access token).
 
+**The trained weights are not in this repository.** To run the app you must first download VadCLIP's UCF-Crime
+features and train the 10 networks (`docs/cycles/14-unseen-video.md`).
+
 ```bash
-.venv/bin/python scripts/build_app_model.py   # once: the 3 cycle-10 models + their conformal calibration
+.venv/bin/python scripts/build_app_model.py   # once: the 10 trained networks + their conformal calibration
 ./start_app.sh                                # http://127.0.0.1:8770
 ```
 
@@ -132,12 +148,13 @@ Everything stays on the machine (127.0.0.1 by default; `--lan` adds an access to
 videos:
 - **features:** mean cosine 0.989 with VadCLIP's released features
 - **scores:** median correlation 0.969
-- **alarms:** the same as with the released features, within noise
+- **alarms:** the same as with the released features, within noise (36 of 44 theft videos at the closed-store setting)
 
 Getting there exposed two traps: the official test list uses the *mirrored* crop, and ffmpeg's `fps`
 filter sometimes picks the neighbouring frame.
 
-One live step takes 31 ms on the RTX 3060 (~17 cameras in real time) and 521 ms on 4 CPU threads.
+One live step takes 37 ms on the RTX 3060 (~14 cameras in real time). On 4 CPU threads the smaller cycle-12 model
+took 521 ms, so expect one camera at most.
 Guide: [`docs/APP.md`](docs/APP.md). Details: [`docs/cycles/12-cctv-app.md`](docs/cycles/12-cctv-app.md).
 
 ## Reproduce
@@ -166,7 +183,24 @@ honestly in `docs/AUTHORSHIP.md`: the implementation was written by an AI pair-e
 
 ## Data and licences
 
+The code is under the [MIT licence](LICENSE). That does not cover the datasets, features or pretrained models, which
+keep their own terms and are **not redistributed here**. Weights trained on them inherit those limits: treat them as
+research-only.
+
 EPIC-KITCHENS-100 annotations and RU-LSTM features are © their authors, CC BY-NC 4.0
 (non-commercial). Cite: Damen et al., *Rescaling Egocentric Vision*, IJCV 2022; Furnari &
 Farinella, *Rolling-Unrolling LSTMs for Action Anticipation from First-Person Video*, TPAMI 2020.
-No data is redistributed in this repository.
+
+| Used for the cameras | Terms | Cite |
+|---|---|---|
+| UCF-Crime videos | no licence found on the official page: treated as research-only | Sultani, Chen & Shah, *Real-world Anomaly Detection in Surveillance Videos*, CVPR 2018 |
+| XD-Violence (test features) | not confirmed: treated as research-only | Wu et al., *Not only Look, but also Listen*, ECCV 2020 |
+| VadCLIP CLIP features | code Apache-2.0; features extracted from the two datasets above | Wu et al., *VadCLIP*, AAAI 2024 |
+| UCA captions | Apache-2.0, "exclusively for academic and research purposes" | Yuan et al., *Towards Surveillance Video-and-Language Understanding*, CVPR 2024 |
+| CLIP ViT-B/16 | MIT (code) | Radford et al., ICML 2021 |
+
+## Responsible use
+
+This is a research prototype, not a security product. It misses events and raises false alarms, and it reacts to the
+kind of place as well as to what happens there. Do not use it to accuse or act against a person without a human
+checking the video. It does not identify people or faces. Follow local data-protection and CCTV law.
